@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writer's Vocabulary Notebook</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f4;
+      --border: #dadce0;
+      --text: #202124;
+      --text-secondary: #5f6368;
+      --accent: #1a73e8;
+      --accent-soft: #e8f0fe;
+      --success: #188038;
+      --success-soft: #e6f4ea;
+      --danger: #d93025;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .app-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .main-col { min-width: 0; }
+
+    /* Top-right vertical icon rail */
+    .nav-rail {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      box-shadow: var(--shadow);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header.page-header {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header.page-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    header.page-header .subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Translate-style two-pane card */
+    .translate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pane {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 210px;
+    }
+
+    .pane + .pane {
+      border-left: 1px solid var(--border);
+      background: #fbfcfd;
+    }
+
+    .pane-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .word-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      font-family: inherit;
+      padding: 4px 0;
+    }
+
+    .word-input::placeholder { color: #9aa0a6; font-weight: 400; }
+
+    .phonetic {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      min-height: 20px;
+    }
+
+    .translation-main {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 4px 0;
+      min-height: 44px;
+    }
+
+    .translation-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .pane-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #eceff1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-subtle); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { background: #1557b0; border-color: #1557b0; }
+
+    .btn-saved {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a8dab5;
+    }
+
+    .btn-icon {
+      padding: 7px 10px;
+    }
+
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Sections below translator */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .origin-text {
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .sense-item {
+      padding: 16px 0;
+      border-top: 1px solid #eceff1;
+    }
+
+    .sense-item:first-of-type { border-top: none; padding-top: 4px; }
+
+    .pos-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .def-text {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .sample-quote {
+      margin: 6px 0 12px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .user-sentence-box {
+      margin: 6px 0 10px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--success);
+      background: var(--success-soft);
+      color: #135c2b;
+      font-size: 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .sentence-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    /* Saved Words page */
+    .saved-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .saved-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .saved-word-title {
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .saved-word-title:hover { color: var(--accent); }
+
+    .saved-zh {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-left: 10px;
+      font-weight: 500;
+    }
+
+    .saved-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Practice page */
+    .practice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-word {
+      font-size: 32px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .practice-meta {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin: 4px 0 16px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .feedback.ok { color: var(--success); }
+    .feedback.warn { color: #b06000; }
+
+    .practice-history {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #eceff1;
+    }
+
+    .status-bar {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pill:hover, .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 48px;
+      }
+      .nav-rail {
+        position: static;
+        flex-direction: row;
+        justify-content: flex-end;
+        order: -1;
+      }
+      .translate-card { grid-template-columns: 1fr; }
+      .pane + .pane { border-left: none; border-top: 1px solid var(--border); }
+      .sentence-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-col">
+      <!-- PAGE 1: LOOKUP -->
+      <section id="view-lookup">
+        <header class="page-header">
+          <h1>Writer's Vocabulary</h1>
+          <span class="subtitle">Type any English word and press Enter</span>
+        </header>
+
+        <div class="pill-row" id="quick-pills"></div>
+
+        <div class="translate-card">
+          <div class="pane">
+            <div class="pane-top">
+              <span>English</span>
+              <span id="lookup-status" style="font-weight:400; text-transform:none;"></span>
+            </div>
+            <input
+              id="word-input"
+              class="word-input"
+              type="text"
+              placeholder="Enter a word..."
+              autocomplete="off"
+              spellcheck="true"
+            />
+            <div id="word-phonetic" class="phonetic"></div>
+            <div class="pane-footer">
+              <button class="btn" id="btn-pronounce" type="button" title="Pronounce word">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                Pronounce
+              </button>
+              <button class="btn btn-primary" id="btn-lookup" type="button">Translate</button>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-top">
+              <span>Chinese</span>
+              <span id="translation-source" style="font-weight:400; text-transform:none;"></span>
+            </div>
+            <div id="word-chinese" class="translation-main"></div>
+            <div id="word-pinyin" class="translation-sub"></div>
+            <div class="pane-footer">
+              <button class="btn" id="btn-save-word" type="button">Save word</button>
+              <button class="btn" id="btn-practice-toggle" type="button">Add to Practice</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="origin-card">
+          <h2 class="section-title">Word Origin</h2>
+          <p class="origin-text" id="word-origin"></p>
+        </div>
+
+        <div class="card" id="explanations-card">
+          <h2 class="section-title">
+            <span>Explanations &amp; Your Sentences</span>
+          </h2>
+          <div id="senses-list"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SAVED WORDS -->
+      <section id="view-saved" class="hidden">
+        <header class="page-header">
+          <h1>Saved Words</h1>
+          <span class="subtitle">Use the top-right Practice icon on any word to add it to Practice</span>
+        </header>
+        <div id="saved-list"></div>
+      </section>
+
+      <!-- PAGE 3: PRACTICE -->
+      <section id="view-practice" class="hidden">
+        <header class="page-header">
+          <h1>Practice</h1>
+          <span class="subtitle" id="practice-counter"></span>
+        </header>
+        <div id="practice-stage"></div>
+      </section>
+    </main>
+
+    <!-- Top-right vertically displayed icons -->
+    <aside class="nav-rail" aria-label="Navigation">
+      <button class="nav-btn active" id="nav-lookup" type="button" title="Lookup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Lookup</span>
+      </button>
+
+      <button class="nav-btn" id="nav-saved" type="button" title="Saved Words">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Saved</span>
+        <span class="badge" id="badge-saved">0</span>
+      </button>
+
+      <button class="nav-btn" id="nav-practice" type="button" title="Practice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Practice</span>
+        <span class="badge" id="badge-practice">0</span>
+      </button>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "writers_vocab_notebook_v1";
+
+    const STARTER_WORDS = {
+      ephemeral: {
+        word: "ephemeral",
+        phonetic: "/ɪˈfem.ər.əl/",
+        audioUrl: "",
+        chinese: "短暫的；轉瞬即逝的",
+        origin: "From Greek ephēmeros (epi- 'on' + hēmera 'day'), literally meaning 'lasting only a day'. First used in biology for mayflies and blossoms before widening to describe any brief moment.",
+        senses: [
+          {
+            id: "ephemeral-0",
+            pos: "adjective",
+            definition: "Lasting for a very short time; fleeting and easy to miss.",
+            example: "The gold light on the harbour was ephemeral, fading into slate blue within minutes.",
+            userSentence: ""
+          },
+          {
+            id: "ephemeral-1",
+            pos: "adjective",
+            definition: "Describing trends, fame, or moods that arrive quickly and vanish just as fast.",
+            example: "Most internet trends feel ephemeral compared with stories people still quote decades later.",
+            userSentence: ""
+          }
+        ],
+        saved: true,
+        forPractice: true,
+        practiceSentences: []
+      },
+      luminous: {
+        word: "luminous",
+        phonetic: "/ˈluː.mɪ.nəs/",
+        audioUrl: "",
+        chinese: "發光的；明亮清晰的",
+        origin: "From Latin luminosus, from lumen ('light'). Entered English in the 15th century to describe objects that glow in the dark, and later to praise vivid, clear writing.",
+        senses: [
+          {
+            id: "luminous-0",
+            pos: "adjective",
+            definition: "Giving off a steady, soft light, especially in the dark.",
+            example: "Lanterns drifted across the dark water like luminous stepping stones.",
+            userSentence: ""
+          },
+          {
+            id: "luminous-1",
+            pos: "adjective",
+            definition: "Full of clarity, intelligence, or quiet beauty.",
+            example: "Her final paragraph was so luminous that every reader pictured the exact room.",
+            userSentence: ""
+          }
+        ],
+        saved: true,
+        forPractice: true,
+        practiceSentences: []
+      },
+      resilient: {
+        word: "resilient",
+        phonetic: "/rɪˈzɪl.jənt/",
+        audioUrl: "",
+        chinese: "有韌性的；能迅速恢復的",
+        origin: "From Latin resilire ('to spring back', from re- 'back' + salire 'to leap'). First used for springy wood or rubber before describing people who recover from setbacks.",
+        senses: [
+          {
+            id: "resilient-0",
+            pos: "adjective",
+            definition: "Able to recover quickly from difficulty, disappointment, or pressure.",
+            example: "After two rejected drafts, she stayed resilient and rewrote the opening from scratch.",
+            userSentence: ""
+          }
+        ],
+        saved: true,
+        forPractice: false,
+        practiceSentences: []
+      }
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(STARTER_WORDS));
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    let store = loadStore();
+    let currentView = "lookup";
+    let currentWordKey = Object.keys(store)[0] || "ephemeral";
+    let practiceIndex = 0;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pronounce(entry) {
+      if (!entry) return;
+      if (entry.audioUrl) {
+        const audio = new Audio(entry.audioUrl);
+        audio.play().catch(() => speakFallback(entry.word));
+      } else {
+        speakFallback(entry.word);
+      }
+    }
+
+    function speakFallback(word) {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    async function lookupWord(rawWord) {
+      const cleaned = rawWord.trim().toLowerCase();
+      if (!cleaned) return;
+
+      if (store[cleaned]) {
+        currentWordKey = cleaned;
+        renderAll();
+        return;
+      }
+
+      const statusEl = document.getElementById("lookup-status");
+      statusEl.textContent = "Translating...";
+
+      let chinese = "";
+      let phonetic = "";
+      let audioUrl = "";
+      let origin = "";
+      let senses = [];
+
+      try {
+        const [transRes, dictRes] = await Promise.allSettled([
+          fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleaned) + "&langpair=en|zh-TW").then((r) => r.json()),
+          fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(cleaned)).then((r) => (r.ok ? r.json() : null))
+        ]);
+
+        if (transRes.status === "fulfilled" && transRes.value && transRes.value.responseData) {
+          chinese = transRes.value.responseData.translatedText || "";
+        }
+
+        if (dictRes.status === "fulfilled" && Array.isArray(dictRes.value) && dictRes.value.length > 0) {
+          const item = dictRes.value[0];
+          phonetic = item.phonetic || "";
+          if (Array.isArray(item.phonetics)) {
+            for (const p of item.phonetics) {
+              if (!phonetic && p.text) phonetic = p.text;
+              if (!audioUrl && p.audio) audioUrl = p.audio;
+            }
+          }
+          origin = item.origin || "";
+          let count = 0;
+          if (Array.isArray(item.meanings)) {
+            for (const m of item.meanings) {
+              const defs = Array.isArray(m.definitions) ? m.definitions.slice(0, 2) : [];
+              for (const d of defs) {
+                senses.push({
+                  id: cleaned + "-" + count++,
+                  pos: m.partOfSpeech || "word",
+                  definition: d.definition || "",
+                  example: d.example || "",
+                  userSentence: ""
+                });
+              }
+            }
+          }
+        }
+      } catch (err) {
+        statusEl.textContent = "Could not reach dictionary right now.";
+      }
+
+      if (!chinese) chinese = "（暫無翻譯，請檢查網路）";
+      if (!origin) {
+        origin = "No etymology note was returned for this word. You can still study its meanings and write your own sentences below.";
+      }
+      if (senses.length === 0) {
+        senses.push({
+          id: cleaned + "-0",
+          pos: "note",
+          definition: "No English dictionary definition found for \"" + cleaned + "\". Write how you saw it used in your reading.",
+          example: "",
+          userSentence: ""
+        });
+      }
+
+      store[cleaned] = {
+        word: cleaned,
+        phonetic,
+        audioUrl,
+        chinese,
+        origin,
+        senses,
+        saved: false,
+        forPractice: false,
+        practiceSentences: []
+      };
+      currentWordKey = cleaned;
+      saveStore();
+      statusEl.textContent = "";
+      renderAll();
+    }
+
+    function updateBadges() {
+      const entries = Object.values(store);
+      document.getElementById("badge-saved").textContent = entries.filter((e) => e.saved).length;
+      document.getElementById("badge-practice").textContent = entries.filter((e) => e.forPractice).length;
+    }
+
+    function renderQuickPills() {
+      const wrap = document.getElementById("quick-pills");
+      const keys = Object.keys(store).slice(0, 10);
+      wrap.innerHTML = keys.map((k) => {
+        const active = k === currentWordKey ? " active" : "";
+        return '<button class="pill' + active + '" data-word="' + escapeHtml(k) + '" type="button">' + escapeHtml(store[k].word) + "</button>";
+      }).join("");
+      wrap.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentWordKey = btn.dataset.word;
+          renderAll();
+        });
+      });
+    }
+
+    function renderLookup() {
+      const entry = store[currentWordKey];
+      if (!entry) return;
+
+      document.getElementById("word-input").value = entry.word;
+      document.getElementById("word-phonetic").textContent = entry.phonetic || "";
+      document.getElementById("word-chinese").textContent = entry.chinese || "";
+      document.getElementById("word-origin").textContent = entry.origin || "";
+
+      const saveBtn = document.getElementById("btn-save-word");
+      saveBtn.textContent = entry.saved ? "Saved ✓" : "Save word";
+      saveBtn.className = entry.saved ? "btn btn-saved" : "btn";
+
+      const pracBtn = document.getElementById("btn-practice-toggle");
+      pracBtn.textContent = entry.forPractice ? "In Practice ✓" : "Add to Practice";
+      pracBtn.className = entry.forPractice ? "btn btn-saved" : "btn";
+
+      const sensesEl = document.getElementById("senses-list");
+      sensesEl.innerHTML = entry.senses.map((s, idx) => {
+        const sampleHtml = s.example
+          ? '<div class="sample-quote">Sample: ' + escapeHtml(s.example) + "</div>"
+          : "";
+        const userHtml = s.userSentence
+          ? '<div class="user-sentence-box">Your sentence: ' + escapeHtml(s.userSentence) + "</div>"
+          : "";
+        return (
+          '<div class="sense-item">' +
+            '<span class="pos-tag">' + escapeHtml(s.pos) + "</span>" +
+            '<p class="def-text">' + escapeHtml(s.definition) + "</p>" +
+            sampleHtml +
+            userHtml +
+            '<div class="sentence-form">' +
+              '<input class="text-input sense-input" data-idx="' + idx + '" type="text" placeholder="Type your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..." value="' + escapeHtml(s.userSentence || "") + '" />' +
+              '<button class="btn btn-primary sense-save" data-idx="' + idx + '" type="button">Save</button>' +
+            "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      sensesEl.querySelectorAll(".sense-save").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const inp = sensesEl.querySelector('.sense-input[data-idx="' + idx + '"]');
+          entry.senses[idx].userSentence = inp.value.trim();
+          entry.saved = true;
+          saveStore();
+          renderAll();
+        });
+      });
+
+      sensesEl.querySelectorAll(".sense-input").forEach((inp) => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const idx = Number(inp.dataset.idx);
+            entry.senses[idx].userSentence = inp.value.trim();
+            entry.saved = true;
+            saveStore();
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderSaved() {
+      const container = document.getElementById("saved-list");
+      const saved = Object.values(store).filter((e) => e.saved);
+
+      if (saved.length === 0) {
+        container.innerHTML = '<div class="empty-box">No saved words yet. Look up a word and click <strong>Save word</strong>.</div>';
+        return;
+      }
+
+      container.innerHTML = saved.map((entry) => {
+        const userSent = (entry.senses.find((s) => s.userSentence) || {}).userSentence;
+        const sampleSent = (entry.senses.find((s) => s.example) || {}).example;
+        const preview = userSent
+          ? '<div class="user-sentence-box" style="margin-top:10px;">Your sentence: ' + escapeHtml(userSent) + "</div>"
+          : (sampleSent ? '<div class="sample-quote" style="margin-top:10px;">Sample: ' + escapeHtml(sampleSent) + "</div>" : "");
+
+        return (
+          '<div class="saved-card">' +
+            '<div class="saved-head">' +
+              '<div>' +
+                '<span class="saved-word-title" data-open="' + escapeHtml(entry.word) + '">' + escapeHtml(entry.word) + "</span>" +
+                '<span class="saved-zh">' + escapeHtml(entry.chinese) + "</span>" +
+              "</div>" +
+              '<div class="saved-actions">' +
+                '<button class="btn ' + (entry.forPractice ? "btn-saved" : "") + '" data-toggle-practice="' + escapeHtml(entry.word) + '" type="button" title="Save for practice">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
+                  (entry.forPractice ? "For Practice ✓" : "Save for Practice") +
+                "</button>" +
+                '<button class="btn btn-icon" data-remove="' + escapeHtml(entry.word) + '" type="button" title="Remove from saved">✕</button>' +
+              "</div>" +
+            "</div>" +
+            preview +
+          "</div>"
+        );
+      }).join("");
+
+      container.querySelectorAll("[data-open]").forEach((el) => {
+        el.addEventListener("click", () => {
+          currentWordKey = el.dataset.open;
+          setView("lookup");
+        });
+      });
+
+      container.querySelectorAll("[data-toggle-practice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.togglePractice;
+          store[key].forPractice = !store[key].forPractice;
+          saveStore();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.remove;
+          store[key].saved = false;
+          store[key].forPractice = false;
+          saveStore();
+          renderAll();
+        });
+      });
+    }
+
+    function renderPractice() {
+      const stage = document.getElementById("practice-stage");
+      const counter = document.getElementById("practice-counter");
+      const list = Object.values(store).filter((e) => e.forPractice);
+
+      if (list.length === 0) {
+        counter.textContent = "";
+        stage.innerHTML = '<div class="empty-box">No words queued for practice yet. Go to <strong>Saved Words</strong> and click <strong>Save for Practice</strong> on any word.</div>';
+        return;
+      }
+
+      const idx = ((practiceIndex % list.length) + list.length) % list.length;
+      const entry = list[idx];
+      counter.textContent = "Word " + (idx + 1) + " of " + list.length;
+
+      const userSent = (entry.senses.find((s) => s.userSentence) || {}).userSentence;
+      const sampleSent = (entry.senses.find((s) => s.example) || {}).example;
+      const referenceHtml = userSent
+        ? '<div class="user-sentence-box">Sentence you wrote: ' + escapeHtml(userSent) + "</div>"
+        : (sampleSent ? '<div class="sample-quote">Sample sentence: ' + escapeHtml(sampleSent) + "</div>" : "");
+
+      const historyHtml = (entry.practiceSentences && entry.practiceSentences.length > 0)
+        ? '<div class="practice-history"><strong>Your new practice sentences:</strong>' +
+          entry.practiceSentences.map((s) => '<div class="user-sentence-box" style="margin-top:8px;">' + escapeHtml(s) + "</div>").join("") +
+          "</div>"
+        : "";
+
+      stage.innerHTML =
+        '<div class="practice-card">' +
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">' +
+            '<div>' +
+              '<h2 class="practice-word">' + escapeHtml(entry.word) + "</h2>" +
+              '<div class="practice-meta">' + escapeHtml(entry.phonetic ? entry.phonetic + " · " : "") + escapeHtml(entry.chinese) + "</div>" +
+            "</div>" +
+            '<div style="display:flex; gap:8px;">' +
+              '<button class="btn" id="prac-pronounce" type="button">Pronounce</button>' +
+              '<button class="btn" id="prac-prev" type="button">Prev</button>' +
+              '<button class="btn" id="prac-next" type="button">Next</button>' +
+            "</div>" +
+          "</div>" +
+          referenceHtml +
+          '<div class="sentence-form" style="margin-top:16px;">' +
+            '<input id="prac-input" class="text-input" type="text" placeholder="Write another fresh sentence with &quot;' + escapeHtml(entry.word) + '&quot;..." />' +
+            '<button class="btn btn-primary" id="prac-submit" type="button">Save sentence</button>' +
+          "</div>" +
+          '<div id="prac-feedback" class="feedback"></div>' +
+          historyHtml +
+        "</div>";
+
+      document.getElementById("prac-pronounce").addEventListener("click", () => pronounce(entry));
+      document.getElementById("prac-prev").addEventListener("click", () => { practiceIndex -= 1; renderPractice(); });
+      document.getElementById("prac-next").addEventListener("click", () => { practiceIndex += 1; renderPractice(); });
+
+      const submitPractice = () => {
+        const inp = document.getElementById("prac-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        const stem = entry.word.toLowerCase().slice(0, Math.max(4, entry.word.length - 2));
+        const used = val.toLowerCase().includes(stem);
+        entry.practiceSentences = entry.practiceSentences || [];
+        entry.practiceSentences.unshift(val);
+        saveStore();
+        renderPractice();
+        const fb = document.getElementById("prac-feedback");
+        fb.className = "feedback " + (used ? "ok" : "warn");
+        fb.textContent = used
+          ? 'Saved! Great job using "' + entry.word + '" in a new sentence.'
+          : 'Saved — double-check that you included "' + entry.word + '".';
+      };
+
+      document.getElementById("prac-submit").addEventListener("click", submitPractice);
+      document.getElementById("prac-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitPractice();
+      });
+    }
+
+    function setView(v) {
+      currentView = v;
+      ["lookup", "saved", "practice"].forEach((name) => {
+        document.getElementById("view-" + name).classList.toggle("hidden", name !== v);
+        document.getElementById("nav-" + name).classList.toggle("active", name === v);
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      updateBadges();
+      renderQuickPills();
+      if (currentView === "lookup") renderLookup();
+      if (currentView === "saved") renderSaved();
+      if (currentView === "practice") renderPractice();
+    }
+
+    // Wire events
+    document.getElementById("nav-lookup").addEventListener("click", () => setView("lookup"));
+    document.getElementById("nav-saved").addEventListener("click", () => setView("saved"));
+    document.getElementById("nav-practice").addEventListener("click", () => setView("practice"));
+
+    document.getElementById("btn-lookup").addEventListener("click", () => {
+      lookupWord(document.getElementById("word-input").value);
+    });
+    document.getElementById("word-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") lookupWord(e.target.value);
+    });
+    document.getElementById("btn-pronounce").addEventListener("click", () => {
+      pronounce(store[currentWordKey]);
+    });
+    document.getElementById("btn-save-word").addEventListener("click", () => {
+      const entry = store[currentWordKey];
+      if (!entry) return;
+      entry.saved = !entry.saved;
+      if (!entry.saved) entry.forPractice = false;
+      saveStore();
+      renderAll();
+    });
+    document.getElementById("btn-practice-toggle").addEventListener("click", () => {
+      const entry = store[currentWordKey];
+      if (!entry) return;
+      entry.forPractice = !entry.forPractice;
+      if (entry.forPractice) entry.saved = true;
+      saveStore();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
