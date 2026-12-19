@@ -870,7 +870,7 @@
     let store = loadStore();
     saveStore();
     let currentView = "lookup";
-    let currentWordKey = Object.keys(store)[0] || "ephemeral";
+    let currentWordKey = "";
     let practiceIndex = 0;
 
     function escapeHtml(str) {
@@ -1026,18 +1026,43 @@
     }
 
     function renderLookup() {
-      const entry = store[currentWordKey];
-      if (!entry) return;
+      const entry = currentWordKey ? store[currentWordKey] : null;
+      const originCard = document.getElementById("origin-card");
+      const explanationsCard = document.getElementById("explanations-card");
+      const saveBtn = document.getElementById("btn-save-word");
+      const pracBtn = document.getElementById("btn-practice-toggle");
+      const pronBtn = document.getElementById("btn-pronounce");
+
+      if (!entry) {
+        document.getElementById("word-input").value = "";
+        document.getElementById("word-phonetic").textContent = "";
+        document.getElementById("word-chinese").textContent = "";
+        document.getElementById("word-origin").textContent = "";
+        document.getElementById("senses-list").innerHTML = "";
+        originCard.classList.add("hidden");
+        explanationsCard.classList.add("hidden");
+        saveBtn.classList.add("hidden");
+        pracBtn.classList.add("hidden");
+        pronBtn.disabled = true;
+        pronBtn.style.opacity = "0.45";
+        return;
+      }
+
+      originCard.classList.remove("hidden");
+      explanationsCard.classList.remove("hidden");
+      saveBtn.classList.remove("hidden");
+      pracBtn.classList.remove("hidden");
+      pronBtn.disabled = false;
+      pronBtn.style.opacity = "1";
+
       document.getElementById("word-input").value = entry.word;
       document.getElementById("word-phonetic").textContent = entry.phonetic || "";
       document.getElementById("word-chinese").textContent = entry.chinese || "";
       document.getElementById("word-origin").textContent = entry.origin || "";
 
-      const saveBtn = document.getElementById("btn-save-word");
       saveBtn.textContent = entry.saved ? "Saved ✓" : "Save word";
       saveBtn.className = entry.saved ? "btn btn-saved" : "btn";
 
-      const pracBtn = document.getElementById("btn-practice-toggle");
       pracBtn.textContent = entry.forPractice ? "In Practice ✓" : "Add to Practice";
       pracBtn.className = entry.forPractice ? "btn btn-saved" : "btn";
 
@@ -1497,6 +1522,12 @@
     });
     document.getElementById("word-input").addEventListener("keydown", (e) => {
       if (e.key === "Enter") lookupWord(e.target.value);
+    });
+    document.getElementById("word-input").addEventListener("input", (e) => {
+      if (!e.target.value.trim() && currentWordKey) {
+        currentWordKey = "";
+        renderAll();
+      }
     });
     document.getElementById("btn-pronounce").addEventListener("click", () => {
       pronounce(store[currentWordKey]);
