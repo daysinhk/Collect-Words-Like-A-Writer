@@ -310,8 +310,15 @@
 
     .sentence-form {
       display: flex;
+      align-items: flex-end;
       gap: 8px;
       margin-top: 8px;
+    }
+
+    textarea.text-input {
+      resize: vertical;
+      min-height: 84px;
+      line-height: 1.5;
     }
 
     .text-input {
@@ -555,7 +562,7 @@
       }
       .translate-card { grid-template-columns: 1fr; }
       .pane + .pane { border-left: none; border-top: 1px solid var(--border); }
-      .sentence-form { flex-direction: column; }
+      .sentence-form { flex-direction: column; align-items: stretch; }
       .saved-head { flex-direction: column; }
       .saved-actions { width: 100%; justify-content: flex-end; }
       .nav-btn { width: 64px; height: 52px; }
@@ -1081,32 +1088,36 @@
             sampleHtml +
             userHtml +
             '<div class="sentence-form">' +
-              '<input class="text-input sense-input" data-idx="' + idx + '" type="text" placeholder="Type your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..." value="' + escapeHtml(s.userSentence || "") + '" />' +
+              '<textarea class="text-input sense-input" data-idx="' + idx + '" rows="3" placeholder="Type your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
               '<button class="btn btn-primary sense-save" data-idx="' + idx + '" type="button">Save</button>' +
             "</div>" +
           "</div>"
         );
       }).join("");
 
+      const saveSenseSentence = (idx, inp) => {
+        const val = inp.value.trim();
+        if (!val) return;
+        entry.senses[idx].userSentence = val;
+        entry.saved = true;
+        inp.value = "";
+        saveStore();
+        renderAll();
+      };
+
       sensesEl.querySelectorAll(".sense-save").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.idx);
           const inp = sensesEl.querySelector('.sense-input[data-idx="' + idx + '"]');
-          entry.senses[idx].userSentence = inp.value.trim();
-          entry.saved = true;
-          saveStore();
-          renderAll();
+          saveSenseSentence(idx, inp);
         });
       });
 
       sensesEl.querySelectorAll(".sense-input").forEach((inp) => {
         inp.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            const idx = Number(inp.dataset.idx);
-            entry.senses[idx].userSentence = inp.value.trim();
-            entry.saved = true;
-            saveStore();
-            renderAll();
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            saveSenseSentence(Number(inp.dataset.idx), inp);
           }
         });
       });
@@ -1461,7 +1472,7 @@
           "</div>" +
           referenceHtml +
           '<div class="sentence-form" style="margin-top:16px;">' +
-            '<input id="prac-input" class="text-input" type="text" placeholder="Write another fresh sentence with &quot;' + escapeHtml(entry.word) + '&quot;..." />' +
+            '<textarea id="prac-input" class="text-input" rows="3" placeholder="Write another fresh sentence with &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
             '<button class="btn btn-primary" id="prac-submit" type="button">Save sentence</button>' +
           "</div>" +
           '<div id="prac-feedback" class="feedback"></div>' +
@@ -1491,7 +1502,10 @@
 
       document.getElementById("prac-submit").addEventListener("click", submitPractice);
       document.getElementById("prac-input").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") submitPractice();
+        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+          e.preventDefault();
+          submitPractice();
+        }
       });
     }
 
