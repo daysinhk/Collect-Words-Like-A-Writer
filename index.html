@@ -752,6 +752,7 @@
       .nav-btn { width: 64px; height: 52px; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -1077,6 +1078,11 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
       } catch (e) {}
     }
+
+    // Remember the browser's saved copy exactly as it was before this page loaded,
+    // so a browser that never used the old app is not mistaken for one that did.
+    let legacyRawAtStart = null;
+    try { legacyRawAtStart = localStorage.getItem(STORAGE_KEY); } catch (e) {}
 
     let store = loadStore();
 
@@ -2017,6 +2023,1185 @@
       if (currentView === "practice") renderPractice();
     }
 
+
+    // =====================================================================
+    // ===== SUPABASE CONFIGURATION — paste your project's values here =====
+    // =====================================================================
+    // Supabase dashboard -> Project Settings (or the "Connect" button) ->
+    //   Project URL            looks like  https://abcdefghijklm.supabase.co
+    //   anon public key  -or-  publishable key (starts with sb_publishable_)
+    // The anon / publishable key is designed to be public. It is safe in this file.
+    // NEVER paste the service_role key or a secret key (sb_secret_...) here.
+    const SUPABASE_URL = "https://zeefgdgnenquwgsxlmul.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_VGy_lj0TFJTfL43vIlj64A_J39mRRXR";
+    // Address Supabase sends people back to after confirming an email or resetting a password.
+    // Add the same address in Supabase: Authentication -> URL Configuration -> Redirect URLs.
+    const APP_REDIRECT_URL = "https://daysinhk.github.io/Collect-Words-Like-A-Writer/";
+    // =====================================================================
+
+    const cloud = {
+      configured: false,
+      sb: null,
+      user: null,
+      meta: null,
+      status: "local",
+      statusDetail: "",
+      lastSyncAt: 0,
+      syncing: false,
+      rerun: false,
+      timer: null,
+      applying: false,
+      lastSeen: null,
+      authMode: "signin",
+      recovery: false,
+      authBusy: false,
+      notice: null,          // { text, kind } shown on the sign-in screen
+      accountNotice: null,   // { text, kind } shown in the account panel
+      legacySnapshot: null,
+      legacyRaw: null,
+      legacyMine: false,
+      pulledMigration: false
+    };
+
+    const CLOUD_PREFIX = STORAGE_KEY + "__cloud_";
+    const LEGACY_BACKUP_KEY = STORAGE_KEY + "__before_cloud_backup";
+    const LEGACY_OWNER_KEY = STORAGE_KEY + "__cloud_legacy_owner";
+    const LAST_USER_KEY = STORAGE_KEY + "__cloud_last_user";
+
+    function cloudConfigured() {
+      return /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(String(SUPABASE_URL).trim().replace(/\/+$/, "")) &&
+        String(SUPABASE_ANON_KEY).trim().length > 20 &&
+        !/PASTE_/.test(SUPABASE_URL + SUPABASE_ANON_KEY);
+    }
+
+    function legacyClaimedByOther() {
+      try { return !!localStorage.getItem(LEGACY_OWNER_KEY); } catch (e) { return false; }
+    }
+
+    function userStoreKey(uid) { return CLOUD_PREFIX + "store_" + uid; }
+    function userMetaKey(uid) { return CLOUD_PREFIX + "meta_" + uid; }
+
+    // The browser copy as the original app itself would show it on this page load
+    // (built-in words merged once, save order filled in, Chinese simplified).
+    // Read-only: the stored copy is not written.
+    function normalizeLegacy(parsed) {
+      const baked = cloneJSON(BAKED_WORDS);
+      let existing = parsed && typeof parsed === "object" && !Array.isArray(parsed) && Object.keys(parsed).length ? cloneJSON(parsed) : null;
+      let out;
+      if (!existing) {
+        Object.keys(baked).forEach((k) => { baked[k].key = k; });
+        out = baked;
+      } else {
+        Object.keys(existing).forEach((k) => { const e = existing[k]; if (e && typeof e === "object" && !e.key) e.key = k; });
+        let alreadyMerged = false;
+        try { alreadyMerged = localStorage.getItem(STORAGE_KEY + "_baked") === String(BAKED_VERSION); } catch (e) {}
+        Object.keys(baked).forEach((k) => {
+          const cur = existing[k];
+          if (!cur) { if (!alreadyMerged) { baked[k].key = k; existing[k] = baked[k]; } return; }
+          const b = baked[k];
+          if (!cur.chinese) cur.chinese = b.chinese;
+          if (!cur.origin) cur.origin = b.origin;
+          if (!Array.isArray(cur.senses) || cur.senses.length === 0) cur.senses = b.senses;
+          if (!Array.isArray(cur.practiceSentences)) cur.practiceSentences = [];
+        });
+        out = existing;
+      }
+      let maxSeq = 0;
+      Object.values(out).forEach((e) => { if (e && typeof e.savedSeq === "number" && e.savedSeq > maxSeq) maxSeq = e.savedSeq; });
+      const missing = Object.keys(out).filter((k) => out[k] && typeof out[k] === "object" && typeof out[k].savedSeq !== "number");
+      const bakedOrder = Object.keys(BAKED_WORDS);
+      missing.sort((a, b) => {
+        const ia = bakedOrder.indexOf(a), ib = bakedOrder.indexOf(b);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (ia >= 0) return -1;
+        if (ib >= 0) return 1;
+        return 0;
+      });
+      missing.forEach((k) => { out[k].savedSeq = ++maxSeq; });
+      Object.values(out).forEach((e) => { if (e && typeof e === "object" && e.chinese) e.chinese = toSimplified(e.chinese); });
+      return out;
+    }
+
+    function legacyKeys(parsed) {
+      const set = new Set();
+      if (parsed && typeof parsed === "object") Object.keys(parsed).forEach((k) => { set.add(String(k).toLowerCase()); const e = parsed[k]; if (e && e.key) set.add(String(e.key).toLowerCase()); });
+      return set;
+    }
+
+    function readJSON(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function writeJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+
+    function cloneJSON(x) { return JSON.parse(JSON.stringify(x)); }
+
+    // Stable stringify (sorted keys) so two equal records always compare equal.
+    function stableStringify(v) {
+      if (v === null || typeof v !== "object") return JSON.stringify(v === undefined ? null : v);
+      if (Array.isArray(v)) return "[" + v.map(stableStringify).join(",") + "]";
+      const keys = Object.keys(v).filter((k) => v[k] !== undefined).sort();
+      return "{" + keys.map((k) => JSON.stringify(k) + ":" + stableStringify(v[k])).join(",") + "}";
+    }
+
+    // The comparable form of a word record. "updatedAt" is ignored so that the
+    // timestamp itself never counts as a change.
+    function canonEntry(e) {
+      if (!e || typeof e !== "object") return "";
+      const c = {};
+      Object.keys(e).forEach((k) => { if (k !== "updatedAt") c[k] = e[k]; });
+      return stableStringify(c);
+    }
+
+    function snapshotStore(s) {
+      const out = {};
+      Object.keys(s || {}).forEach((k) => { if (s[k] && typeof s[k] === "object") out[k] = canonEntry(s[k]); });
+      return out;
+    }
+
+    function newMeta() {
+      return { v: 1, base: {}, baseRev: {}, deleted: {}, conflicts: [], migratedLocal: false, lastSyncAt: 0 };
+    }
+
+    function loadMeta(uid) {
+      const m = readJSON(userMetaKey(uid));
+      const out = newMeta();
+      if (m && typeof m === "object") {
+        if (m.base && typeof m.base === "object") out.base = m.base;
+        if (m.baseRev && typeof m.baseRev === "object") out.baseRev = m.baseRev;
+        if (m.deleted && typeof m.deleted === "object") out.deleted = m.deleted;
+        if (Array.isArray(m.conflicts)) out.conflicts = m.conflicts;
+        out.migratedLocal = !!m.migratedLocal;
+        out.lastSyncAt = Number(m.lastSyncAt) || 0;
+      }
+      return out;
+    }
+    function saveMeta() {
+      if (cloud.user && cloud.meta) writeJSON(userMetaKey(cloud.user.id), cloud.meta);
+    }
+
+    // ---------- Change tracking wrapped around the app's own saveStore ----------
+    const __appSaveStore = saveStore;
+    saveStore = function () {
+      try {
+        if (cloud.user && !cloud.applying) stampLocalChanges();
+      } catch (e) {}
+      if (cloud.user) {
+        writeJSON(userStoreKey(cloud.user.id), store);
+      } else if (cloud.configured && legacyClaimedByOther()) {
+        // Signed out, and this browser's old words were already copied into an account:
+        // leave that copy untouched.
+      } else {
+        __appSaveStore();
+      }
+      try {
+        if (cloud.user && !cloud.applying) scheduleSync(1500);
+      } catch (e) {}
+    };
+
+    function stampLocalChanges() {
+      const now = Date.now();
+      const seen = cloud.lastSeen || {};
+      const next = {};
+      Object.keys(store).forEach((k) => {
+        const e = store[k];
+        if (!e || typeof e !== "object") return;
+        const c = canonEntry(e);
+        next[k] = c;
+        if (seen[k] !== c) e.updatedAt = now;
+      });
+      // A word that disappeared from this account's list is remembered as deleted,
+      // so the deletion is sent to the cloud instead of the word coming back.
+      Object.keys(seen).forEach((k) => {
+        if (!(k in next) && cloud.meta) cloud.meta.deleted[k] = now;
+      });
+      Object.keys(next).forEach((k) => { if (cloud.meta && cloud.meta.deleted[k]) delete cloud.meta.deleted[k]; });
+      cloud.lastSeen = next;
+      saveMeta();
+    }
+
+    function pendingChanges() {
+      if (!cloud.user || !cloud.meta) return { puts: [], dels: [] };
+      const base = cloud.meta.base;
+      const puts = [];
+      const dels = [];
+      Object.keys(store).forEach((k) => {
+        const e = store[k];
+        if (!e || typeof e !== "object") return;
+        if (!(k in base) || base[k] !== canonEntry(e)) puts.push(k);
+      });
+      Object.keys(cloud.meta.deleted).forEach((k) => {
+        if (!(k in store)) dels.push(k);
+      });
+      Object.keys(base).forEach((k) => {
+        if (!(k in store) && dels.indexOf(k) < 0) dels.push(k);
+      });
+      return { puts: puts, dels: dels };
+    }
+
+    // ---------- Merging ----------
+    function tsOf(e) { return e && typeof e.updatedAt === "number" ? e.updatedAt : 0; }
+
+    function sentenceListOf(e) {
+      const out = [];
+      (Array.isArray(e && e.senses) ? e.senses : []).forEach((s) => { if (s && s.userSentence) out.push(String(s.userSentence)); });
+      (Array.isArray(e && e.practiceSentences) ? e.practiceSentences : []).forEach((t) => { if (t) out.push(String(t)); });
+      return out;
+    }
+
+    // Combine two versions of the same word. The newer version supplies the fields;
+    // sentences are never dropped: a sentence from the older version that is no longer
+    // anywhere in the newer one was either edited or written separately, so it is kept
+    // with the practice sentences and listed as a conflict for the user to review.
+    function mergeEntries(local, remote) {
+      const lt = tsOf(local), rt = tsOf(remote);
+      let winner, loser;
+      if (rt > lt) { winner = remote; loser = local; }
+      else if (lt > rt) { winner = local; loser = remote; }
+      else { winner = remote; loser = local; } // tie: keep the cloud copy's fields
+      const merged = cloneJSON(winner);
+      const conflicts = [];
+      const present = new Set(sentenceListOf(merged));
+
+      // Saved sentences on each meaning.
+      const loserSenses = Array.isArray(loser.senses) ? loser.senses : [];
+      if (!Array.isArray(merged.senses)) merged.senses = [];
+      loserSenses.forEach((ls, i) => {
+        if (!ls || !ls.userSentence) return;
+        const text = String(ls.userSentence);
+        let target = ls.id ? merged.senses.find((s) => s && s.id === ls.id) : null;
+        if (!target && merged.senses[i] && merged.senses[i].pos === ls.pos) target = merged.senses[i];
+        if (target && !target.userSentence) { target.userSentence = text; present.add(text); return; }
+        if (present.has(text)) return;
+        keepExtraSentence(merged, text);
+        present.add(text);
+        conflicts.push(text);
+      });
+
+      // Practice sentences: union, newest first as in the app.
+      const winPrac = Array.isArray(merged.practiceSentences) ? merged.practiceSentences.slice() : [];
+      const losePrac = Array.isArray(loser.practiceSentences) ? loser.practiceSentences : [];
+      const seenPrac = new Set(winPrac.map(String));
+      losePrac.forEach((t) => {
+        if (!t || seenPrac.has(String(t))) return;
+        seenPrac.add(String(t));
+        winPrac.push(t);
+      });
+      merged.practiceSentences = winPrac;
+      sentenceListOf(merged).forEach((t) => present.add(t));
+
+      // Keep the saved order / date if the newer version does not have one.
+      if (typeof merged.savedSeq !== "number" && typeof loser.savedSeq === "number") merged.savedSeq = loser.savedSeq;
+      if (typeof merged.savedAt !== "number" && typeof loser.savedAt === "number") merged.savedAt = loser.savedAt;
+      merged.updatedAt = Math.max(lt, rt) || Date.now();
+      return { entry: merged, keptFromOlder: conflicts };
+    }
+
+    function keepExtraSentence(entry, text) {
+      if (!Array.isArray(entry.practiceSentences)) entry.practiceSentences = [];
+      if (entry.practiceSentences.map(String).indexOf(text) < 0) entry.practiceSentences.push(text);
+    }
+
+    // Merge a set of records from this browser (or a backup file) into the account.
+    // Existing account records are never replaced; missing words are added and
+    // sentences missing from the account are filled in or kept.
+    function mergeSourceIntoStore(source, label, opts) {
+      const keepAccountSavedFlag = !!(opts && opts.keepAccountSavedFlag);
+      const report = { added: 0, filled: 0, kept: 0, skippedDeleted: 0 };
+      if (!source || typeof source !== "object") return report;
+      let maxSeq = 0;
+      Object.values(store).forEach((e) => { if (e && typeof e.savedSeq === "number" && e.savedSeq > maxSeq) maxSeq = e.savedSeq; });
+      const sourceKeys = Object.keys(source);
+      // Keep the source's own order for words that have no savedSeq.
+      sourceKeys.forEach((k0) => {
+        const src = source[k0];
+        if (!src || typeof src !== "object") return;
+        const k = String(src.key || k0).toLowerCase();
+        const cur = store[k];
+        if (!cur) {
+          if (cloud.meta && cloud.meta.deleted[k]) { report.skippedDeleted++; return; }
+          const copy = cloneJSON(src);
+          copy.key = k;
+          if (!Array.isArray(copy.practiceSentences)) copy.practiceSentences = [];
+          if (copy.saved && typeof copy.savedSeq !== "number") copy.savedSeq = ++maxSeq;
+          if (typeof copy.updatedAt !== "number") copy.updatedAt = typeof copy.savedAt === "number" ? copy.savedAt : 0;
+          store[k] = copy;
+          report.added++;
+          return;
+        }
+        let changed = false;
+        const present = new Set(sentenceListOf(cur));
+        const srcSenses = Array.isArray(src.senses) ? src.senses : [];
+        if (!Array.isArray(cur.senses)) cur.senses = [];
+        srcSenses.forEach((ss, i) => {
+          if (!ss || !ss.userSentence) return;
+          const text = String(ss.userSentence);
+          if (present.has(text)) return;
+          let target = ss.id ? cur.senses.find((s) => s && s.id === ss.id) : null;
+          if (!target && cur.senses[i] && !cur.senses[i].userSentence) target = cur.senses[i];
+          if (!target) target = cur.senses.find((s) => s && !s.userSentence && s.definition === ss.definition);
+          if (target && !target.userSentence) {
+            target.userSentence = text;
+            report.filled++;
+          } else {
+            // The account has a different sentence here: keep both, and remember it for review.
+            keepExtraSentence(cur, text);
+            if (cloud.meta) cloud.meta.conflicts.push({ word: cur.word || k, kept: text, current: (target && target.userSentence) || "", from: label, at: Date.now() });
+            report.kept++;
+          }
+          present.add(text);
+          changed = true;
+        });
+        const srcPrac = Array.isArray(src.practiceSentences) ? src.practiceSentences : [];
+        if (!Array.isArray(cur.practiceSentences)) cur.practiceSentences = [];
+        srcPrac.forEach((t) => {
+          if (!t || present.has(String(t))) return;
+          cur.practiceSentences.push(t);
+          present.add(String(t));
+          report.filled++;
+          changed = true;
+        });
+        // A word saved in the browser copy but not in the account becomes saved.
+        if (src.saved && !cur.saved && !keepAccountSavedFlag) {
+          cur.saved = true;
+          if (typeof src.savedSeq === "number" && typeof cur.savedSeq !== "number") cur.savedSeq = src.savedSeq;
+          if (typeof cur.savedSeq !== "number") cur.savedSeq = ++maxSeq;
+          if (typeof src.savedAt === "number" && typeof cur.savedAt !== "number") cur.savedAt = src.savedAt;
+          report.filled++;
+          changed = true;
+        } else {
+          if (typeof cur.savedSeq !== "number" && typeof src.savedSeq === "number") { cur.savedSeq = src.savedSeq; changed = true; }
+          if (typeof cur.savedAt !== "number" && typeof src.savedAt === "number") { cur.savedAt = src.savedAt; changed = true; }
+        }
+        // Fill gaps in dictionary details only.
+        ["chinese", "phonetic", "audioUrl", "origin"].forEach((f) => {
+          if (!cur[f] && src[f]) { cur[f] = src[f]; changed = true; }
+        });
+        if ((!Array.isArray(cur.senses) || cur.senses.length === 0) && Array.isArray(src.senses)) { cur.senses = cloneJSON(src.senses); changed = true; }
+        if (changed) cur.updatedAt = Date.now();
+      });
+      return report;
+    }
+
+    // ---------- Status ----------
+    function setStatus(status, detail) {
+      cloud.status = status;
+      cloud.statusDetail = detail || "";
+      renderCloudUI();
+    }
+
+    function statusText() {
+      const p = cloud.user ? pendingChanges() : { puts: [], dels: [] };
+      const n = p.puts.length + p.dels.length;
+      const waiting = n ? n + " change" + (n === 1 ? "" : "s") + " waiting to sync" : "";
+      switch (cloud.status) {
+        case "unconfigured": return "Saved on this device only (cloud not set up yet)";
+        case "signedout": return "Not signed in";
+        case "syncing": return "Syncing…";
+        case "synced": return n ? "Waiting to sync · " + waiting : "Synced" + (cloud.lastSyncAt ? " · " + formatAdded(cloud.lastSyncAt) : "");
+        case "offline": return "Offline — saved on this device" + (waiting ? " · " + waiting : "") + ". Will sync when online.";
+        case "error": return "Sync problem — saved on this device" + (waiting ? " · " + waiting : "") + (cloud.statusDetail ? ". " + cloud.statusDetail : "");
+        case "pending": return waiting || "Waiting to sync";
+        default: return "";
+      }
+    }
+
+    function isOfflineError(err) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+      const msg = String((err && (err.message || err.msg || err.error_description)) || err || "");
+      return /fetch|network|Load failed|timeout|ECONN|502|503|504/i.test(msg);
+    }
+
+    function friendlyAuthError(err) {
+      const msg = String((err && (err.message || err.msg)) || err || "");
+      if (isOfflineError(err)) return "No connection. Check the internet and try again.";
+      if (/invalid login credentials/i.test(msg)) return "Email or password is not correct.";
+      if (/email not confirmed/i.test(msg)) return "Please confirm your email first. Open the link in the email we sent you, then sign in.";
+      if (/already registered|already exists/i.test(msg)) return "This email already has an account. Please sign in instead.";
+      if (/password.*(at least|short|weak|characters)/i.test(msg)) return msg;
+      if (/rate limit|too many/i.test(msg)) return "Too many attempts. Please wait a few minutes and try again.";
+      if (/invalid.*email|email.*invalid/i.test(msg)) return "Please enter a valid email address.";
+      if (/signups not allowed/i.test(msg)) return "New accounts are turned off for this app.";
+      return msg || "Something went wrong. Please try again.";
+    }
+
+    // ---------- Sync ----------
+    function scheduleSync(delay) {
+      if (!cloud.user || !cloud.sb) return;
+      if (cloud.status !== "syncing") {
+        const p = pendingChanges();
+        if ((p.puts.length || p.dels.length) && cloud.status !== "offline" && cloud.status !== "error") setStatus("pending");
+        else renderCloudUI();
+      }
+      clearTimeout(cloud.timer);
+      cloud.timer = setTimeout(() => { syncNow(); }, delay == null ? 800 : delay);
+    }
+
+    async function fetchAllRows(uid) {
+      const rows = [];
+      const page = 1000;
+      for (let from = 0; ; from += page) {
+        const res = await cloud.sb.from("vocab_entries")
+          .select("word_key,data,rev,client_ts")
+          .eq("user_id", uid)
+          .order("word_key", { ascending: true })
+          .range(from, from + page - 1);
+        if (res.error) throw res.error;
+        const batch = res.data || [];
+        rows.push.apply(rows, batch);
+        if (batch.length < page) break;
+      }
+      return rows;
+    }
+
+    async function syncNow() {
+      if (!cloud.user || !cloud.sb) return;
+      if (cloud.syncing) { cloud.rerun = true; return; }
+      cloud.syncing = true;
+      const uid = cloud.user.id;
+      setStatus("syncing");
+      try {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline: network unavailable");
+
+        // 1. Read the account's words from the cloud.
+        const rows = await fetchAllRows(uid);
+        if (!cloud.user || cloud.user.id !== uid) return;
+        const remote = {};
+        rows.forEach((r) => { remote[r.word_key] = r; });
+
+        const meta = cloud.meta;
+        const next = cloneJSON(store);
+        const newBase = {};
+        const newBaseRev = {};
+        const uploads = [];   // { key, data }
+        const deletes = [];
+
+        const keys = new Set([].concat(Object.keys(next), Object.keys(remote), Object.keys(meta.base), Object.keys(meta.deleted)));
+        keys.forEach((k) => {
+          const L = next[k] && typeof next[k] === "object" ? next[k] : null;
+          const R = remote[k] || null;
+          const RD = R && R.data && typeof R.data === "object" ? R.data : null;
+          const B = k in meta.base ? meta.base[k] : undefined;
+          const baseRev = meta.baseRev[k];
+          const lc = L ? canonEntry(L) : null;
+          const rc = RD ? canonEntry(RD) : null;
+          const localDeleted = !L && (meta.deleted[k] || B !== undefined);
+
+          if (L && R && RD) {
+            // No sync history on this device: a record never changed here (no updatedAt) is the
+            // untouched starting list, so the account's cloud copy wins over it.
+            const localChanged = B === undefined ? tsOf(L) > 0 : lc !== B;
+            const remoteChanged = B === undefined ? true : (baseRev === undefined ? rc !== B : Number(R.rev) !== Number(baseRev));
+            if (lc === rc) {
+              // same content
+            } else if (!remoteChanged) {
+              uploads.push({ key: k, data: L });
+              return; // base updated after upload succeeds
+            } else if (!localChanged) {
+              next[k] = cloneJSON(RD);
+            } else {
+              const m = mergeEntries(L, RD);
+              m.keptFromOlder.forEach((text) => meta.conflicts.push({ word: m.entry.word || k, kept: text, current: "", from: "another device", at: Date.now() }));
+              next[k] = m.entry;
+              if (canonEntry(m.entry) !== rc) { uploads.push({ key: k, data: m.entry }); return; }
+            }
+            newBase[k] = canonEntry(next[k]);
+            newBaseRev[k] = R.rev;
+            if (meta.deleted[k]) delete meta.deleted[k];
+          } else if (L && !R) {
+            if (B !== undefined && lc === B) {
+              // Unchanged here, but gone from the cloud: it was deleted on another device.
+              delete next[k];
+              delete meta.deleted[k];
+            } else {
+              uploads.push({ key: k, data: L });
+            }
+          } else if (!L && R && RD) {
+            if (localDeleted && (baseRev === undefined ? B === rc : Number(R.rev) === Number(baseRev))) {
+              deletes.push(k);
+            } else {
+              // New in the cloud, or changed in the cloud after this device deleted it: keep it.
+              next[k] = cloneJSON(RD);
+              newBase[k] = canonEntry(next[k]);
+              newBaseRev[k] = R.rev;
+              delete meta.deleted[k];
+            }
+          } else if (!L && !R) {
+            delete meta.deleted[k];
+          }
+        });
+
+        // 2. First sign-in on this device: copy the words already saved in this browser.
+        let migrationReport = null;
+        let legacyRawNow = null;
+        try { legacyRawNow = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        const legacyChanged = legacyRawNow !== cloud.legacyRaw;
+        let legacyForClaim = false;
+        if (!meta.migratedLocal || legacyChanged) {
+          if (legacyChanged && legacyRawNow) {
+            try { const reparsed = JSON.parse(legacyRawNow); cloud.legacySnapshot = normalizeLegacy(reparsed); cloud.legacyPresent = true; cloud.legacyKeySet = legacyKeys(reparsed); } catch (e) {}
+          }
+          let owner = null;
+          try { owner = localStorage.getItem(LEGACY_OWNER_KEY); } catch (e) {}
+          const legacy = cloud.legacySnapshot;
+          if (legacy && (!owner || owner === uid)) {
+            legacyForClaim = true;
+            migrationReport = { added: 0, filled: 0, kept: 0, skippedDeleted: 0 };
+            if (rows.length === 0) {
+              // Empty account: the browser copy becomes the account, exactly as this browser shows it
+              // (including words removed from Saved Words). Anything changed on this device since
+              // sign-in is then combined on top, newest change wins, sentences are never dropped.
+              const base = cloneJSON(legacy);
+              Object.keys(next).forEach((k) => {
+                const L = next[k];
+                if (!L || typeof L !== "object") return;
+                if (!base[k]) {
+                  // Only words added on this device after sign-in; words left out of the browser copy stay out.
+                  if (!cloud.legacyKeySet || !cloud.legacyKeySet.has(k)) base[k] = cloneJSON(L);
+                  return;
+                }
+                if (canonEntry(L) !== canonEntry(base[k]) && tsOf(L) > 0) base[k] = mergeEntries(L, base[k]).entry;
+              });
+              Object.keys(meta.deleted).forEach((k) => { if (meta.deleted[k]) delete base[k]; });
+              Object.keys(base).forEach((k) => { if (!legacy[k]) migrationReport.added++; });
+              Object.keys(next).forEach((k) => { delete next[k]; });
+              Object.keys(base).forEach((k) => { next[k] = base[k]; });
+            } else {
+              // Account already has words in the cloud: add missing words and sentences only.
+              cloud.applying = true;
+              const savedStore = store;
+              store = next;
+              migrationReport = mergeSourceIntoStore(legacy, "this browser", { keepAccountSavedFlag: true });
+              store = savedStore;
+              cloud.applying = false;
+            }
+          } else {
+            migrationReport = { added: 0, filled: 0, kept: 0, skippedDeleted: 0, otherOwner: !!owner && owner !== uid };
+          }
+        }
+
+        // Anything the migration added or changed must be uploaded.
+        Object.keys(next).forEach((k) => {
+          const e = next[k];
+          if (!e || typeof e !== "object") return;
+          if (uploads.some((u) => u.key === k)) { u_replace(uploads, k, e); return; }
+          const R = remote[k];
+          if (!R) { uploads.push({ key: k, data: e }); return; }
+          if (canonEntry(e) !== canonEntry(R.data)) uploads.push({ key: k, data: e });
+        });
+
+        // 3. Apply the merged result locally (the local copy is written first).
+        cloud.applying = true;
+        store = next;
+        if (currentWordKey && !store[currentWordKey]) currentWordKey = "";
+        cloud.lastSeen = snapshotStore(store);
+        writeJSON(userStoreKey(uid), store);
+        cloud.applying = false;
+        renderAll();
+
+        // 4. Send changes to the cloud.
+        for (let i = 0; i < uploads.length; i += 200) {
+          const chunk = uploads.slice(i, i + 200).map((u) => ({
+            user_id: uid,
+            word_key: u.key,
+            data: u.data,
+            client_ts: tsOf(u.data) || 0
+          }));
+          const res = await cloud.sb.from("vocab_entries")
+            .upsert(chunk, { onConflict: "user_id,word_key" })
+            .select("word_key,rev");
+          if (res.error) throw res.error;
+          const revs = {};
+          (res.data || []).forEach((r) => { revs[r.word_key] = r.rev; });
+          uploads.slice(i, i + 200).forEach((u) => {
+            newBase[u.key] = canonEntry(u.data);
+            if (revs[u.key] !== undefined) newBaseRev[u.key] = revs[u.key];
+            else if (newBaseRev[u.key] !== undefined) delete newBaseRev[u.key];
+          });
+        }
+        for (let i = 0; i < deletes.length; i += 100) {
+          const chunk = deletes.slice(i, i + 100);
+          const res = await cloud.sb.from("vocab_entries").delete().eq("user_id", uid).in("word_key", chunk);
+          if (res.error) throw res.error;
+          chunk.forEach((k) => { delete meta.deleted[k]; });
+        }
+
+        // 5. Record that this browser's old words were imported — only after the upload succeeded.
+        if (migrationReport && !cloud.pulledMigration) {
+          const legacy = cloud.legacySnapshot;
+          if (legacyForClaim && !migrationReport.otherOwner) {
+            // Keep an untouched backup of the browser's old copy before claiming it.
+            try {
+              if (legacyRawNow && !localStorage.getItem(LEGACY_BACKUP_KEY)) localStorage.setItem(LEGACY_BACKUP_KEY, legacyRawNow);
+              localStorage.setItem(LEGACY_OWNER_KEY, uid);
+            } catch (e) {}
+            const mres = await cloud.sb.from("vocab_sync").upsert({ user_id: uid, migrated_sources: ["browser"] }, { onConflict: "user_id" });
+            if (mres.error) throw mres.error;
+            cloud.legacyRaw = legacyRawNow;
+          }
+          meta.migratedLocal = true;
+          const total = migrationReport.added + migrationReport.filled + migrationReport.kept;
+          if (legacyForClaim && !migrationReport.otherOwner) {
+            const savedInLegacy = Object.values(legacy).filter((e) => e && e.saved).length;
+            cloud.accountNotice = {
+              kind: "ok",
+              text: "Copied this browser's earlier words into your account (" + savedInLegacy + " saved words were in this browser)." +
+                (migrationReport.added ? " Added " + migrationReport.added + " word" + (migrationReport.added === 1 ? "" : "s") + " to your account." : "") +
+                (migrationReport.filled ? " Filled in " + migrationReport.filled + " sentence" + (migrationReport.filled === 1 ? "" : "s") + "." : "") +
+                (migrationReport.kept ? " Kept " + migrationReport.kept + " different sentence" + (migrationReport.kept === 1 ? "" : "s") + " with the practice sentences." : "")
+            };
+          }
+        }
+
+        meta.base = newBase;
+        meta.baseRev = newBaseRev;
+        meta.lastSyncAt = Date.now();
+        cloud.lastSyncAt = meta.lastSyncAt;
+        saveMeta();
+        setStatus("synced");
+      } catch (err) {
+        cloud.applying = false;
+        if (isOfflineError(err)) setStatus("offline");
+        else setStatus("error", friendlySyncError(err));
+      } finally {
+        cloud.syncing = false;
+        if (cloud.rerun) { cloud.rerun = false; scheduleSync(500); }
+      }
+    }
+
+    function u_replace(list, key, data) {
+      list.forEach((u) => { if (u.key === key) u.data = data; });
+    }
+
+    function friendlySyncError(err) {
+      const msg = String((err && (err.message || err.msg)) || err || "");
+      if (/vocab_entries|vocab_sync|schema cache|does not exist/i.test(msg)) return "The database tables are not set up yet.";
+      if (/jwt|token|expired/i.test(msg)) return "Please sign in again.";
+      return msg.slice(0, 140);
+    }
+
+    // ---------- Account ----------
+    function activateUser(user, opts) {
+      const uid = user.id;
+      if (cloud.user && cloud.user.id === uid) { cloud.user = user; renderCloudUI(); return; }
+      cloud.user = user;
+      try { localStorage.setItem(LAST_USER_KEY, JSON.stringify({ id: uid, email: user.email || "" })); } catch (e) {}
+
+      // Snapshot the browser's old copy once, before anything else touches it.
+      if (!cloud.legacySnapshot) captureLegacy();
+
+      cloud.meta = loadMeta(uid);
+      cloud.lastSyncAt = cloud.meta.lastSyncAt;
+      const cached = readJSON(userStoreKey(uid));
+      cloud.applying = true;
+      if (cached && typeof cached === "object" && Object.keys(cached).length) {
+        store = cached;
+      } else {
+        // New on this device. Start from the words already in this browser when they are
+        // not claimed by another account, so they show even before the first sync (offline).
+        // The first sync then combines them with the account's cloud copy.
+        let owner = null;
+        try { owner = localStorage.getItem(LEGACY_OWNER_KEY); } catch (e) {}
+        if (cloud.legacySnapshot && (!owner || owner === uid)) {
+          store = cloneJSON(cloud.legacySnapshot);
+        } else {
+          const baked = cloneJSON(BAKED_WORDS);
+          Object.keys(baked).forEach((k) => { baked[k].key = k; });
+          store = baked;
+          ensureSavedOrder();
+        }
+      }
+      Object.values(store).forEach((e) => {
+        if (e && typeof e === "object" && e.chinese) e.chinese = toSimplified(e.chinese);
+      });
+      cloud.lastSeen = snapshotStore(store);
+      writeJSON(userStoreKey(uid), store);
+      cloud.applying = false;
+      currentWordKey = "";
+      practiceKey = "";
+      editingSentence = null;
+      renderAll();
+      setStatus("pending");
+      syncNow();
+    }
+
+    function captureLegacy() {
+      try {
+        cloud.legacyRaw = localStorage.getItem(STORAGE_KEY);
+        const parsed = legacyRawAtStart ? JSON.parse(legacyRawAtStart) : null;
+        cloud.legacyPresent = !!(parsed && typeof parsed === "object" && !Array.isArray(parsed) && Object.keys(parsed).length);
+        cloud.legacySnapshot = cloud.legacyPresent ? normalizeLegacy(parsed) : null;
+        cloud.legacyKeySet = cloud.legacyPresent ? legacyKeys(parsed) : null;
+      } catch (e) { cloud.legacySnapshot = null; }
+      // Words saved in this browser before cloud sign-in existed belong to whoever
+      // used the browser. They are offered to the first account that signs in here.
+      cloud.legacyMine = true;
+    }
+
+    function deactivateUser() {
+      cloud.user = null;
+      cloud.meta = null;
+      try { localStorage.removeItem(LAST_USER_KEY); } catch (e) {}
+      // Signed out: show the browser's own local copy again (kept untouched while signed in).
+      cloud.applying = true;
+      store = loadStore();
+      ensureSavedOrder();
+      cloud.applying = false;
+      currentWordKey = "";
+      practiceKey = "";
+      renderAll();
+      setStatus("signedout");
+    }
+
+    async function handleSignIn() {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      if (!email || !password) { setAuthNotice("Enter your email and password.", "warn"); return; }
+      setAuthBusy(true);
+      try {
+        const res = await cloud.sb.auth.signInWithPassword({ email: email, password: password });
+        if (res.error) throw res.error;
+        cloud.notice = null;
+        if (res.data && res.data.user) activateUser(res.data.user);
+      } catch (err) {
+        setAuthNotice(friendlyAuthError(err), "warn");
+      } finally { setAuthBusy(false); }
+    }
+
+    async function handleSignUp() {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const confirm = document.getElementById("auth-password2").value;
+      if (!email || !password) { setAuthNotice("Enter your email and a password.", "warn"); return; }
+      if (password.length < 8) { setAuthNotice("Use a password with at least 8 characters.", "warn"); return; }
+      if (password !== confirm) { setAuthNotice("The two passwords are not the same.", "warn"); return; }
+      setAuthBusy(true);
+      try {
+        const res = await cloud.sb.auth.signUp({ email: email, password: password, options: { emailRedirectTo: APP_REDIRECT_URL } });
+        if (res.error) throw res.error;
+        const data = res.data || {};
+        if (data.session && data.user) {
+          cloud.notice = null;
+          activateUser(data.user);
+        } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          setAuthNotice("This email already has an account. Please sign in instead.", "warn");
+          cloud.authMode = "signin";
+          renderCloudUI();
+        } else {
+          cloud.authMode = "signin";
+          setAuthNotice("Account created. Please open the confirmation link in your email, then sign in here.", "ok");
+          renderCloudUI();
+        }
+      } catch (err) {
+        setAuthNotice(friendlyAuthError(err), "warn");
+      } finally { setAuthBusy(false); }
+    }
+
+    async function handleForgot() {
+      const email = document.getElementById("auth-email").value.trim();
+      if (!email) { setAuthNotice("Enter your email first.", "warn"); return; }
+      setAuthBusy(true);
+      try {
+        const res = await cloud.sb.auth.resetPasswordForEmail(email, { redirectTo: APP_REDIRECT_URL });
+        if (res.error) throw res.error;
+        setAuthNotice("If this email has an account, a reset link is on its way. Open it on this device.", "ok");
+      } catch (err) {
+        setAuthNotice(friendlyAuthError(err), "warn");
+      } finally { setAuthBusy(false); }
+    }
+
+    async function handleNewPassword() {
+      const p1 = document.getElementById("auth-new-password").value;
+      const p2 = document.getElementById("auth-new-password2").value;
+      if (p1.length < 8) { setAuthNotice("Use a password with at least 8 characters.", "warn"); return; }
+      if (p1 !== p2) { setAuthNotice("The two passwords are not the same.", "warn"); return; }
+      setAuthBusy(true);
+      try {
+        const res = await cloud.sb.auth.updateUser({ password: p1 });
+        if (res.error) throw res.error;
+        cloud.recovery = false;
+        cloud.notice = null;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        const s = await cloud.sb.auth.getSession();
+        if (s.data && s.data.session) activateUser(s.data.session.user);
+        renderCloudUI();
+      } catch (err) {
+        setAuthNotice(friendlyAuthError(err), "warn");
+      } finally { setAuthBusy(false); }
+    }
+
+    async function handleSignOut() {
+      const p = pendingChanges();
+      if ((p.puts.length || p.dels.length) && cloud.status !== "synced") {
+        await syncNow();
+        const q = pendingChanges();
+        if (q.puts.length || q.dels.length) {
+          const ok = window.confirm("Some changes are saved on this device but not yet in your online account. They will be synced the next time you sign in here. Sign out anyway?");
+          if (!ok) return;
+        }
+      }
+      try { await cloud.sb.auth.signOut(); } catch (e) {}
+      deactivateUser();
+    }
+
+    function setAuthNotice(text, kind) {
+      cloud.notice = text ? { text: text, kind: kind || "" } : null;
+      renderCloudUI();
+    }
+    function setAuthBusy(b) {
+      cloud.authBusy = b;
+      document.querySelectorAll("#auth-screen button").forEach((btn) => { btn.disabled = b; });
+    }
+
+    // ---------- Backup ----------
+    function downloadBackup() {
+      if (!cloud.user) return;
+      const payload = {
+        app: "Collect Words Like A Writer",
+        format: "writers-vocab-backup",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        email: cloud.user.email || "",
+        words: store
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const d = new Date();
+      const stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      a.href = url;
+      a.download = "writers-vocabulary-backup-" + stamp + ".json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      setAccountNotice("Backup downloaded.", "ok");
+    }
+
+    function parseBackup(text) {
+      const parsed = JSON.parse(text);
+      let words = parsed;
+      if (parsed && typeof parsed === "object" && parsed.words && typeof parsed.words === "object") words = parsed.words;
+      if (!words || typeof words !== "object" || Array.isArray(words)) throw new Error("This file is not a vocabulary backup.");
+      const keys = Object.keys(words);
+      const looksRight = keys.length > 0 && keys.some((k) => words[k] && typeof words[k] === "object" && ("word" in words[k] || "senses" in words[k]));
+      if (!looksRight) throw new Error("This file does not contain saved words.");
+      return words;
+    }
+
+    async function restoreBackupFile(file) {
+      if (!cloud.user || !file) return;
+      try {
+        const text = await file.text();
+        const words = parseBackup(text);
+        const n = Object.values(words).filter((e) => e && e.saved).length;
+        if (!window.confirm("Restore " + n + " saved words from this backup? Words and sentences already in your account are kept.")) return;
+        cloud.applying = false;
+        const report = mergeSourceIntoStore(words, "backup file");
+        saveStore();
+        renderAll();
+        setAccountNotice("Restored from backup: added " + report.added + " word" + (report.added === 1 ? "" : "s") +
+          ", filled in " + report.filled + (report.kept ? ", kept " + report.kept + " different sentence" + (report.kept === 1 ? "" : "s") : "") + ".", "ok");
+        scheduleSync(200);
+      } catch (err) {
+        setAccountNotice("Could not restore: " + (err && err.message ? err.message : "unreadable file"), "warn");
+      }
+    }
+
+    function setAccountNotice(text, kind) {
+      cloud.accountNotice = text ? { text: text, kind: kind || "" } : null;
+      renderCloudUI();
+    }
+
+    // ---------- UI ----------
+    function buildCloudUI() {
+      const css = document.createElement("style");
+      css.textContent = [
+        ".cloud-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;margin-bottom:16px;box-shadow:var(--shadow);font-size:13px;}",
+        ".cloud-status{display:flex;align-items:center;gap:8px;color:var(--text-secondary);min-width:0;}",
+        ".cloud-dot{width:9px;height:9px;border-radius:50%;background:#9aa0a6;flex:none;}",
+        ".cloud-dot.synced{background:var(--success);} .cloud-dot.syncing{background:var(--accent);} .cloud-dot.offline,.cloud-dot.pending{background:#f9ab00;} .cloud-dot.error{background:var(--danger);}",
+        ".cloud-actions{display:flex;gap:6px;align-items:center;}",
+        ".cloud-actions .btn{padding:6px 10px;font-size:13px;}",
+        ".cloud-email{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+        ".account-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:-6px 0 16px;box-shadow:var(--shadow);}",
+        ".account-panel h3{margin:0 0 6px;font-size:15px;}",
+        ".account-panel p{margin:0 0 10px;font-size:13px;color:var(--text-secondary);}",
+        ".account-buttons{display:flex;gap:8px;flex-wrap:wrap;}",
+        ".cloud-notice{margin-top:10px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--surface-subtle);}",
+        ".cloud-notice.ok{background:var(--success-soft);color:var(--success);} .cloud-notice.warn{background:#fce8e6;color:var(--danger);}",
+        ".conflict-list{margin-top:10px;font-size:13px;}",
+        ".conflict-list div{padding:6px 0;border-top:1px solid var(--border);}",
+        "#auth-screen{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;}",
+        ".auth-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 22px;box-shadow:var(--shadow);}",
+        ".auth-card h1{font-size:22px;margin:0 0 4px;}",
+        ".auth-card .auth-sub{color:var(--text-secondary);font-size:14px;margin:0 0 18px;}",
+        ".auth-card label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;}",
+        ".auth-card input{width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;}",
+        ".auth-buttons{display:flex;gap:8px;margin-top:18px;}",
+        ".auth-buttons .btn{flex:1;justify-content:center;padding:11px 12px;font-size:15px;}",
+        ".auth-links{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px;flex-wrap:wrap;}",
+        ".auth-links button{background:none;border:none;color:var(--accent);cursor:pointer;padding:4px 0;font-size:13px;}",
+        ".auth-note{font-size:12px;color:var(--text-secondary);margin-top:16px;line-height:1.45;}",
+        "body.auth-locked{overflow:hidden;}"
+      ].join("\n");
+      document.head.appendChild(css);
+
+      const bar = document.createElement("div");
+      bar.className = "cloud-bar";
+      bar.id = "cloud-bar";
+      bar.innerHTML =
+        '<div class="cloud-status"><span class="cloud-dot" id="cloud-dot"></span><span id="cloud-status-text" aria-live="polite"></span></div>' +
+        '<div class="cloud-actions">' +
+          '<span class="cloud-email" id="cloud-email"></span>' +
+          '<button class="btn" id="btn-account" type="button" aria-expanded="false">Account</button>' +
+        "</div>";
+      const panel = document.createElement("div");
+      panel.className = "account-panel hidden";
+      panel.id = "account-panel";
+      panel.innerHTML =
+        '<h3>Your account</h3>' +
+        '<p id="account-email"></p>' +
+        '<div class="account-buttons">' +
+          '<button class="btn" id="btn-sync-now" type="button">Sync now</button>' +
+          '<button class="btn" id="btn-backup" type="button">Download backup</button>' +
+          '<button class="btn" id="btn-restore" type="button">Restore from backup</button>' +
+          '<button class="btn" id="btn-sign-out" type="button">Sign out</button>' +
+          '<input type="file" id="restore-file" accept="application/json,.json" class="hidden" />' +
+        "</div>" +
+        '<div class="cloud-notice hidden" id="account-notice" aria-live="polite"></div>' +
+        '<div class="conflict-list hidden" id="conflict-list"></div>';
+      const main = document.querySelector(".main-col");
+      main.insertBefore(panel, main.firstChild);
+      main.insertBefore(bar, main.firstChild);
+
+      const auth = document.createElement("div");
+      auth.id = "auth-screen";
+      auth.className = "hidden";
+      auth.setAttribute("role", "dialog");
+      auth.setAttribute("aria-modal", "true");
+      auth.innerHTML =
+        '<form class="auth-card" id="auth-form" novalidate>' +
+          '<h1>Writer\'s Vocabulary</h1>' +
+          '<p class="auth-sub" id="auth-sub">Sign in to keep your words on all your devices.</p>' +
+          '<div id="auth-fields">' +
+            '<label for="auth-email">Email</label>' +
+            '<input id="auth-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" />' +
+            '<div id="auth-password-wrap"><label for="auth-password">Password</label>' +
+            '<input id="auth-password" type="password" autocomplete="current-password" /></div>' +
+            '<div id="auth-password2-wrap" class="hidden"><label for="auth-password2">Repeat password</label>' +
+            '<input id="auth-password2" type="password" autocomplete="new-password" /></div>' +
+          "</div>" +
+          '<div id="auth-recovery" class="hidden">' +
+            '<label for="auth-new-password">New password</label>' +
+            '<input id="auth-new-password" type="password" autocomplete="new-password" />' +
+            '<label for="auth-new-password2">Repeat new password</label>' +
+            '<input id="auth-new-password2" type="password" autocomplete="new-password" />' +
+          "</div>" +
+          '<div class="auth-buttons" id="auth-buttons">' +
+            '<button class="btn btn-primary" id="btn-auth-submit" type="submit">Sign in</button>' +
+          "</div>" +
+          '<div class="auth-links" id="auth-links">' +
+            '<button type="button" id="btn-auth-switch">Create an account</button>' +
+            '<button type="button" id="btn-auth-forgot">Forgot password?</button>' +
+          "</div>" +
+          '<div class="cloud-notice hidden" id="auth-notice" aria-live="polite"></div>' +
+          '<p class="auth-note" id="auth-note"></p>' +
+        "</form>";
+      document.body.appendChild(auth);
+
+      document.getElementById("btn-account").addEventListener("click", () => {
+        const p = document.getElementById("account-panel");
+        const open = p.classList.contains("hidden");
+        p.classList.toggle("hidden", !open);
+        document.getElementById("btn-account").setAttribute("aria-expanded", open ? "true" : "false");
+        renderCloudUI();
+      });
+      document.getElementById("btn-sync-now").addEventListener("click", () => syncNow());
+      document.getElementById("btn-backup").addEventListener("click", downloadBackup);
+      document.getElementById("btn-restore").addEventListener("click", () => document.getElementById("restore-file").click());
+      document.getElementById("restore-file").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        restoreBackupFile(f);
+        e.target.value = "";
+      });
+      document.getElementById("btn-sign-out").addEventListener("click", handleSignOut);
+
+      document.getElementById("auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (cloud.authBusy) return;
+        if (cloud.recovery) handleNewPassword();
+        else if (cloud.authMode === "signup") handleSignUp();
+        else if (cloud.authMode === "forgot") handleForgot();
+        else handleSignIn();
+      });
+      document.getElementById("btn-auth-switch").addEventListener("click", () => {
+        cloud.authMode = cloud.authMode === "signin" ? "signup" : "signin";
+        cloud.notice = null;
+        renderCloudUI();
+      });
+      document.getElementById("btn-auth-forgot").addEventListener("click", () => {
+        cloud.authMode = cloud.authMode === "forgot" ? "signin" : "forgot";
+        cloud.notice = null;
+        renderCloudUI();
+      });
+    }
+
+    function renderCloudUI() {
+      const bar = document.getElementById("cloud-bar");
+      if (!bar) return;
+      const auth = document.getElementById("auth-screen");
+      const signedIn = !!cloud.user;
+
+      // Unconfigured: behave like the original app, with a small note.
+      if (!cloud.configured) {
+        auth.classList.add("hidden");
+        document.body.classList.remove("auth-locked");
+        bar.classList.remove("hidden");
+        document.getElementById("cloud-dot").className = "cloud-dot";
+        document.getElementById("cloud-status-text").textContent = cloud.libraryMissing
+          ? "Saved on this device only (could not load the sign-in service)"
+          : "Saved on this device only (cloud not set up yet)";
+        document.querySelector("#cloud-bar .cloud-actions").classList.add("hidden");
+        document.getElementById("account-panel").classList.add("hidden");
+        return;
+      }
+
+      const locked = !signedIn || cloud.recovery;
+      auth.classList.toggle("hidden", !locked);
+      document.body.classList.toggle("auth-locked", locked);
+      bar.classList.toggle("hidden", !signedIn);
+
+      if (signedIn) {
+        const dot = document.getElementById("cloud-dot");
+        dot.className = "cloud-dot " + cloud.status;
+        document.getElementById("cloud-status-text").textContent = statusText();
+        document.getElementById("cloud-email").textContent = cloud.user.email || "";
+        document.getElementById("account-email").textContent = "Signed in as " + (cloud.user.email || "");
+        const note = document.getElementById("account-notice");
+        note.classList.toggle("hidden", !cloud.accountNotice);
+        if (cloud.accountNotice) {
+          note.textContent = cloud.accountNotice.text;
+          note.className = "cloud-notice " + (cloud.accountNotice.kind || "");
+        }
+        const cl = document.getElementById("conflict-list");
+        const conflicts = (cloud.meta && cloud.meta.conflicts) || [];
+        cl.classList.toggle("hidden", conflicts.length === 0);
+        cl.innerHTML = conflicts.length
+          ? "<strong>Sentences kept from another copy (" + conflicts.length + "):</strong>" +
+            conflicts.slice(-10).map((c) => "<div>" + escapeHtml(c.word) + ": “" + escapeHtml(c.kept) + "” was kept with the practice sentences.</div>").join("") +
+            '<div class="account-buttons" style="margin-top:8px;"><button class="btn" id="btn-clear-conflicts" type="button">Clear this list</button></div>'
+          : "";
+        const cc = document.getElementById("btn-clear-conflicts");
+        if (cc) cc.addEventListener("click", () => { cloud.meta.conflicts = []; saveMeta(); renderCloudUI(); });
+      }
+
+      if (locked) {
+        const mode = cloud.recovery ? "recovery" : cloud.authMode;
+        const sub = document.getElementById("auth-sub");
+        const submit = document.getElementById("btn-auth-submit");
+        const sw = document.getElementById("btn-auth-switch");
+        const fg = document.getElementById("btn-auth-forgot");
+        document.getElementById("auth-fields").classList.toggle("hidden", mode === "recovery");
+        document.getElementById("auth-recovery").classList.toggle("hidden", mode !== "recovery");
+        document.getElementById("auth-password-wrap").classList.toggle("hidden", mode === "forgot");
+        document.getElementById("auth-password2-wrap").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("auth-links").classList.toggle("hidden", mode === "recovery");
+        const pw = document.getElementById("auth-password");
+        if (mode === "signup") {
+          sub.textContent = "Create your account. Your words stay private to you.";
+          submit.textContent = "Create account";
+          sw.textContent = "I already have an account";
+          fg.classList.add("hidden");
+          pw.setAttribute("autocomplete", "new-password");
+        } else if (mode === "forgot") {
+          sub.textContent = "Enter your email and we will send a link to set a new password.";
+          submit.textContent = "Send reset link";
+          sw.textContent = "Back to sign in";
+          fg.classList.add("hidden");
+        } else if (mode === "recovery") {
+          sub.textContent = "Choose a new password.";
+          submit.textContent = "Save new password";
+        } else {
+          sub.textContent = "Sign in to keep your words on all your devices.";
+          submit.textContent = "Sign in";
+          sw.textContent = "Create an account";
+          fg.classList.remove("hidden");
+          fg.textContent = "Forgot password?";
+          pw.setAttribute("autocomplete", "current-password");
+        }
+        const n = document.getElementById("auth-notice");
+        n.classList.toggle("hidden", !cloud.notice);
+        if (cloud.notice) { n.textContent = cloud.notice.text; n.className = "cloud-notice " + (cloud.notice.kind || ""); }
+        const note = document.getElementById("auth-note");
+        const legacyCount = cloud.legacySnapshot ? Object.values(cloud.legacySnapshot).filter((e) => e && e.saved).length : 0;
+        note.textContent = legacyCount
+          ? "This browser has " + legacyCount + " saved words. After you sign in, they are copied into your account. The copy in this browser is kept."
+          : "";
+      }
+    }
+
+    // ---------- Start ----------
+    async function initCloud() {
+      buildCloudUI();
+      captureLegacy();
+      if (!cloudConfigured()) {
+        cloud.configured = false;
+        setStatus("unconfigured");
+        return;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        cloud.configured = false;
+        cloud.libraryMissing = true;
+        setStatus("unconfigured");
+        return;
+      }
+      cloud.configured = true;
+      cloud.sb = window.supabase.createClient(String(SUPABASE_URL).trim().replace(/\/+$/, ""), String(SUPABASE_ANON_KEY).trim(), {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      if (/type=recovery/.test(location.hash || "")) cloud.recovery = true;
+      setStatus("signedout");
+
+      cloud.sb.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") { cloud.recovery = true; renderCloudUI(); return; }
+        if (event === "SIGNED_OUT") { if (cloud.user) deactivateUser(); return; }
+        if (session && session.user && !cloud.recovery) {
+          // Defer so the auth callback itself is never blocked.
+          setTimeout(() => activateUser(session.user), 0);
+        }
+      });
+
+      let session = null;
+      try {
+        const res = await cloud.sb.auth.getSession();
+        session = res && res.data ? res.data.session : null;
+      } catch (e) {}
+      // Offline with an expired saved session: keep the last signed-in account open on this device.
+      if (!session && typeof navigator !== "undefined" && navigator.onLine === false) {
+        const last = readJSON(LAST_USER_KEY);
+        if (last && last.id && readJSON(userStoreKey(last.id))) {
+          activateUser({ id: last.id, email: last.email || "" });
+          setStatus("offline");
+          return;
+        }
+      }
+      if (session && session.user && !cloud.recovery) activateUser(session.user);
+      else renderCloudUI();
+
+      window.addEventListener("online", () => { if (cloud.user) syncNow(); });
+      window.addEventListener("offline", () => { if (cloud.user) setStatus("offline"); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && cloud.user) scheduleSync(300); });
+      setInterval(() => {
+        if (!cloud.user) return;
+        const p = pendingChanges();
+        if (p.puts.length || p.dels.length || cloud.status === "offline" || cloud.status === "error") syncNow();
+      }, 60000);
+    }
+
     // Wire events
     document.getElementById("nav-lookup").addEventListener("click", () => setView("lookup"));
     document.getElementById("nav-saved").addEventListener("click", () => setView("saved"));
@@ -2065,6 +3250,7 @@
 
     renderAll();
     if (store[currentWordKey]) enrichEntry(currentWordKey);
+    initCloud();
   </script>
 </body>
 </html>
