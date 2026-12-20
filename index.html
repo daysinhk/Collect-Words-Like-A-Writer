@@ -25,7 +25,7 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -547,6 +547,187 @@
       margin-left: 8px;
     }
 
+    /* Saved words: sort + added time */
+    .saved-added {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .sort-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      align-self: center;
+    }
+
+    /* Sentence editing on the lookup page */
+    .user-sentence-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .user-sentence-text { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .btn-edit-sentence {
+      flex-shrink: 0;
+      padding: 3px 10px;
+      font-size: 12px;
+    }
+
+    .sentence-edit {
+      margin: 6px 0 10px;
+      padding: 10px 12px;
+      border: 1px solid #a8dab5;
+      background: var(--success-soft);
+      border-radius: 8px;
+    }
+
+    .sentence-edit textarea { width: 100%; }
+
+    .sentence-edit-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Practice flashcards */
+    .flashcard {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      min-height: 300px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+      outline: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .flashcard:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+
+    .flashcard.revealed {
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+      border-color: #c6dafc;
+    }
+
+    .flashcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .flashcard-front {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .flashcard-word {
+      font-size: 40px;
+      font-weight: 600;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .flashcard-phonetic {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-top: 6px;
+      min-height: 22px;
+    }
+
+    .flashcard-hint {
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .flashcard-back { padding-top: 14px; }
+
+    .flashcard-back .flashcard-word { font-size: 30px; }
+
+    .flashcard-zh {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+    }
+
+    .flashcard-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin: 14px 0 4px;
+    }
+
+    .flashcard-def { margin: 0 0 6px; font-size: 15px; }
+
+    .flashcard-sense { padding: 8px 0; border-top: 1px solid #eceff1; }
+
+    .flashcard-origin {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .flash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .flash-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .flash-nav .btn { min-width: 110px; justify-content: center; }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    .practice-write {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-write h3 { margin: 0 0 8px; font-size: 15px; }
+
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
@@ -565,6 +746,9 @@
       .sentence-form { flex-direction: column; align-items: stretch; }
       .saved-head { flex-direction: column; }
       .saved-actions { width: 100%; justify-content: flex-end; }
+      .flashcard { min-height: 260px; padding: 20px 16px; }
+      .flashcard-word { font-size: 32px; }
+      .flash-nav .btn { min-width: 0; flex: 1; }
       .nav-btn { width: 64px; height: 52px; }
     }
   </style>
@@ -618,7 +802,6 @@
             <div id="word-pinyin" class="translation-sub"></div>
             <div class="pane-footer">
               <button class="btn" id="btn-save-word" type="button">Save word</button>
-              <button class="btn" id="btn-practice-toggle" type="button">Add to Practice</button>
             </div>
           </div>
         </div>
@@ -640,7 +823,7 @@
       <section id="view-saved" class="hidden">
         <header class="page-header">
           <h1>Saved Words</h1>
-          <span class="subtitle">Tap &ldquo;Save for Practice&rdquo; on any word to add it to Practice</span>
+          <span class="subtitle">Every saved word is in Practice</span>
         </header>
 
         <div class="saved-toolbar">
@@ -651,9 +834,10 @@
             </svg>
             <input id="saved-search" class="text-input saved-search" type="search" placeholder="Search words or 中文..." autocomplete="off" />
           </div>
-          <div class="filter-pills" role="group" aria-label="Filter saved words">
-            <button class="pill active" id="filter-all" type="button">All</button>
-            <button class="pill" id="filter-practice" type="button">For Practice</button>
+          <div class="filter-pills" role="group" aria-label="Sort saved words">
+            <span class="sort-label">Sort by:</span>
+            <button class="pill active" id="sort-recent" type="button">Last added</button>
+            <button class="pill" id="sort-alpha" type="button">A &ndash; Z</button>
           </div>
           <button class="btn btn-primary" id="btn-import-toggle" type="button" aria-expanded="false">Import Words</button>
         </div>
@@ -661,7 +845,7 @@
         <div class="import-panel hidden" id="import-panel">
           <label for="import-text">Paste your word list</label>
           <p class="import-hint">One word per line, or separated by commas. Chinese words work too. No file needed.</p>
-          <textarea id="import-text" class="import-textarea" placeholder="e.g.&#10;serendipity&#10;luminous, 萬花筒"></textarea>
+          <textarea id="import-text" class="import-textarea" placeholder="e.g.&#10;serendipity&#10;luminous, 万花筒"></textarea>
           <div class="import-actions">
             <button class="btn btn-primary" id="btn-import-run" type="button">Import</button>
             <button class="btn" id="btn-import-cancel" type="button">Close</button>
@@ -720,7 +904,7 @@
         word: "ephemeral",
         phonetic: "/ɪˈfem.ər.əl/",
         audioUrl: "",
-        chinese: "短暫的；轉瞬即逝的",
+        chinese: "短暂的；转瞬即逝的",
         origin: "From Greek ephēmeros (epi- 'on' + hēmera 'day'), literally meaning 'lasting only a day'. First used in biology for mayflies and blossoms before widening to describe any brief moment.",
         senses: [
           {
@@ -746,7 +930,7 @@
         word: "luminous",
         phonetic: "/ˈluː.mɪ.nəs/",
         audioUrl: "",
-        chinese: "發光的；明亮清晰的",
+        chinese: "发光的；明亮清晰的",
         origin: "From Latin luminosus, from lumen ('light'). Entered English in the 15th century to describe objects that glow in the dark, and later to praise vivid, clear writing.",
         senses: [
           {
@@ -772,7 +956,7 @@
         word: "resilient",
         phonetic: "/rɪˈzɪl.jənt/",
         audioUrl: "",
-        chinese: "有韌性的；能迅速恢復的",
+        chinese: "有韧性的；能迅速恢复的",
         origin: "From Latin resilire ('to spring back', from re- 'back' + salire 'to leap'). First used for springy wood or rubber before describing people who recover from setbacks.",
         senses: [
           {
@@ -790,7 +974,7 @@
     };
 
     // Susan's imported word list: [key, display, chinese, pos, definition, origin]
-    const IMPORTED_WORDS = [["banditry","banditry","盜匪行為；土匪活動","noun","Robbery or violent crime carried out by gangs of bandits.","From Italian bandito, an outlaw who has been banished."],["endemic","endemic","（疾病或物種）地方性的；某地特有的","adjective","Regularly found in a particular place or among a particular group, such as a disease or a species native only there.","From Greek endēmos, \"belonging to a people or place\"."],["verdant","verdant","翠綠的；草木茂盛的","adjective","Green with grass or lush vegetation; also, fresh and inexperienced.","From Old French verd, \"green\"."],["emblematic","emblematic","象徵性的；具代表性的","adjective","Serving as a symbol or clear sign of something larger.","From Greek emblēma, an inlaid design."],["errant","errant","行為不當的；偏離正道的","adjective","Wandering away from the proper course, or behaving wrongly.","From Latin errare, \"to wander\"."],["temperament","temperament","性情；氣質","noun","A person's natural character or usual mood, especially how they react emotionally.","From Latin temperamentum, \"a mixing\", once tied to the balance of bodily humours."],["ferocious","ferocious","兇猛的；凶殘的","adjective","Savagely fierce, violent, or intense.","From Latin ferox, \"fierce\"."],["desiccation","desiccation","乾燥；乾枯","noun","The process of drying out completely, as when land or tissue loses its moisture.","From Latin desiccare, \"to dry up\"."],["fume","fume","冒煙；冒氣；憤怒","verb","To give off smoke, gas, or strong vapour; also, to feel or show quiet anger.","From Latin fumus, \"smoke\"."],["arduous","arduous","艱鉅的；費力的","adjective","Very difficult and needing great effort and endurance.","From Latin arduus, \"steep\"."],["magnanimous","magnanimous","寬宏大量的；慷慨的","adjective","Generous and forgiving, especially toward a rival or someone who has wronged you.","From Latin magnus, \"great\", + animus, \"soul\"."],["immortalized","immortalized","使不朽的；使永垂不朽的","verb","Made famous forever, as in art, writing, or memory.","From Latin immortalis, \"undying\"."],["herculean","Herculean","艱鉅的；費力巨大的","adjective","Needing enormous strength or effort, like the labours of the hero Hercules.","From Hercules, the immensely strong hero of Greek myth."],["unheralded","unheralded","未被宣揚的；不被注意的","adjective","Not announced, praised, or noticed in advance, often despite real merit.","From herald, a messenger who announces arrivals."],["indispensable","indispensable","不可或缺的","adjective","Absolutely necessary; impossible to do without.","in- \"not\" + dispensable, \"able to be done without\"."],["taurus","Taurus","金牛座；金牛宮","noun","A constellation and zodiac sign, the Bull, whose brightest star is Aldebaran.","Latin for \"bull\"."],["aldebaran","Aldebaran","畢宿五（金牛座最亮的星）","noun","The brightest star in Taurus, a red giant that marks the Bull's eye.","From Arabic al-dabarān, \"the follower\", because it follows the Pleiades across the sky."],["cetus","Cetus","鯨魚座","noun","A large constellation named for the sea monster of Greek myth.","Latin from Greek kētos, \"sea monster\" or \"whale\"."],["perverse","perverse","乖張的；故意作對的","adjective","Deliberately contrary or unreasonable, often turning away from what is right or expected.","From Latin perversus, \"turned the wrong way\"."],["animus","animus","敵意；仇視","noun","Strong hostility or ill feeling toward someone.","Latin for \"mind\" or \"spirit\"."],["colloquialism","colloquialism","口語；俗語","noun","A word or phrase used in everyday casual speech rather than formal writing.","From Latin colloqui, \"to talk together\"."],["fanciful","fanciful","異想天開的；富於想像的","adjective","Shaped by imagination rather than reality; whimsical or unrealistic.","From fancy, a shortened form of fantasy."],["famine","famine","饑荒","noun","An extreme, widespread shortage of food that causes hunger.","From Latin fames, \"hunger\"."],["faction","faction","派系；派別","noun","A small group within a larger one that disagrees with others and pushes its own interests.","From Latin factio, \"a making\" or \"party\"."],["facade","facade","（建築物）正面；表面假象","noun","The front face of a building; also, an outward appearance that hides the truth.","From Italian facciata, from faccia, \"face\"."],["exuberant","exuberant","熱情洋溢的；生氣勃勃的","adjective","Full of lively energy, joy, or enthusiasm.","From Latin exuberare, \"to be abundant\"."],["extravagant","extravagant","奢侈的；過度的","adjective","Spending or using far more than is needed or reasonable; wildly excessive.","From Latin extra, \"outside\", + vagari, \"to wander\"."],["expend","expend","花費；耗費","verb","To spend or use up money, time, or energy.","From Latin expendere, \"to weigh out\"."],["exert","exert","施加；運用（力量、影響）","verb","To apply force, influence, or effort.","From Latin exserere, \"to put forth\"."],["excursion","excursion","短途旅行；遠足","noun","A short trip, usually for pleasure.","From Latin excursio, \"a running out\"."],["excerpt","excerpt","摘錄；節選","noun","A short passage taken from a longer text, film, or piece of music.","From Latin excerpere, \"to pick out\"."],["excavate","excavate","挖掘；發掘","verb","To dig out earth, or to uncover something buried, as archaeologists do.","From Latin excavare, \"to hollow out\"."],["mucus","mucus","黏液","noun","A slippery, protective fluid made by the lining of the nose, throat, and other passages.","Latin for \"slime\"."],["couscous","couscous","北非小米（蒸粗麥粉）","noun","A North African dish of tiny steamed grains of wheat, often served with vegetables or meat.","From Arabic kuskus."],["mahi mahi","mahi mahi","鬼頭刀（鯕鰍，一種食用魚）","noun","A brightly coloured ocean fish popular as food, also called dolphinfish.","From Hawaiian mahimahi, meaning \"strong\"."],["rhubarb","rhubarb","大黃（食用葉柄）","noun","A plant with long reddish stalks cooked with sugar, often in pies.","From Medieval Latin rheubarbarum, \"foreign rhubarb\"."],["laxative","laxative","瀉藥","noun","A medicine or food that helps the bowels empty.","From Latin laxare, \"to loosen\"."],["convulsion","convulsion","痙攣；抽搐","noun","A sudden, violent, uncontrollable shaking of the body, as in a seizure.","From Latin convellere, \"to pull violently\"."],["pancreatitis","pancreatitis","胰臟炎","noun","Inflammation of the pancreas, the gland that makes digestive enzymes and insulin.","pancreas + -itis, a suffix meaning inflammation."],["gratuitous","gratuitous","無端的；不必要的","adjective","Done without good reason or need, often unpleasantly; also, given free.","From Latin gratuitus, \"free, spontaneous\"."],["ventral tegmental area","ventral tegmental area","腹側被蓋區","noun","A small region in the midbrain that releases dopamine and plays a key role in reward and motivation.","ventral \"toward the front\", tegmental from Latin tegmentum, \"a covering\"."],["hoax","hoax","騙局；惡作劇","noun","A trick or lie meant to deceive people, often for amusement or gain.","Probably from hocus, as in hocus-pocus."],["caustic","caustic","腐蝕性的；尖酸刻薄的","adjective","Able to burn or corrode by chemical action; also, sharply sarcastic or cutting.","From Greek kaustikos, \"capable of burning\"."],["square up","square up","擺好架勢準備打鬥；正視並處理","phrasal verb","To take a fighting stance; also, to face and deal with a problem directly.","From square, to set straight."],["artemis","Artemis","阿提米絲（希臘月亮與狩獵女神）","noun","The Greek goddess of the hunt, wild animals, and the moon, twin sister of Apollo.","Greek name of the goddess, later identified with the Roman Diana."],["hail","hail","冰雹；歡呼；招呼","noun","Small balls of ice falling from the sky; as a verb, to greet, call out to, or praise.","The ice sense comes from Old English hagol; the greeting sense from Old Norse heill, \"healthy\"."],["etymology","etymology","詞源學；詞源","noun","The study of where words come from and how their meanings change over time.","From Greek etymon, \"true sense of a word\", + -logia, \"study\"."],["skittishness","skittishness","易受驚；緊張不安","noun","The quality of being easily frightened, nervous, or unpredictable.","From skittish, perhaps from a Scandinavian word meaning \"to run\"."],["introspection","introspection","內省；自我反省","noun","Careful examination of your own thoughts and feelings.","From Latin intro-, \"inward\", + spicere, \"to look\"."],["dank","dank","陰濕的；潮濕陰冷的","adjective","Unpleasantly damp and cold.","Probably from a Scandinavian word for moist."],["unequivocal","unequivocal","明確的；毫不含糊的","adjective","Clear and leaving no room for doubt.","un- + equivocal, from Latin aequivocus, \"of equal voice\"."],["consigned","consigned","交付的；託付的；被發落到…的","verb","Handed over or delivered to someone's care; also, sent to an unpleasant place or fate.","From Latin consignare, \"to mark with a seal\"."],["conundrum","conundrum","難題；謎題","noun","A confusing problem or riddle that is hard to solve.","Origin unknown; first recorded in the 16th century as student slang."],["bereft","bereft","失去…的；喪失的","adjective","Deprived of something, or feeling deep loss, especially after someone dies.","Old past participle of bereave."],["stalemate","stalemate","僵局","noun","A situation in which neither side can make progress, as in chess when a player cannot move.","From stale, an old chess term, + mate."],["rumination","rumination","反覆思量；沉思；（動物）反芻","noun","Deep or repeated thinking about something; also, the chewing of cud by cattle.","From Latin ruminare, \"to chew cud\"."],["insoluble","insoluble","不溶解的；無法解決的","adjective","Unable to be dissolved in a liquid; also, impossible to solve.","From Latin insolubilis."],["dissect","dissect","解剖；仔細剖析","verb","To cut something open to study it; also, to analyse something in close detail.","From Latin dissecare, \"to cut apart\"."],["piling up","piling up","堆積；累積","phrasal verb","Gathering into a growing pile, or building up over time.","From pile, from Latin pila, \"pillar\"."],["swerve","swerve","突然轉向；急轉彎","verb","To change direction suddenly, especially to avoid something.","From Old English sweorfan, \"to rub or scour\"."],["earnest","earnest","認真的；誠摯的","adjective","Serious, sincere, and deeply meant.","From Old English eornoste."],["barreling","barreling","高速衝刺；疾馳","verb","Moving very fast, often heavily or out of control.","From barrel."],["dimensionality","dimensionality","維度；維數","noun","The number of dimensions something has, or the quality of having dimensions.","From dimension, from Latin dimetiri, \"to measure out\"."],["viscera","viscera","內臟","noun","The internal organs of the body, especially those in the abdomen.","Latin plural of viscus."],["visceral","visceral","發自內心的；本能的；內臟的","adjective","Felt deeply in the body rather than reasoned; also, relating to the internal organs.","From Latin viscera."],["dilate","dilate","擴大；膨脹","verb","To become or make wider or larger, as the pupils of the eyes do.","From Latin dilatare, \"to spread out\"."],["loom","loom","隱約出現；逼近；織布機","verb","To appear as a large, unclear, often threatening shape; as a noun, a machine for weaving cloth.","The verb may come from a Low German word meaning to move slowly."],["loomed","loomed","隱約出現了；逼近了","verb","Past tense of loom: appeared large and unclear, often in a threatening way.","Past tense of loom."],["rhodopsin","rhodopsin","視紫紅質","noun","A light-sensitive pigment in the eye's rod cells that helps us see in dim light.","From Greek rhodon, \"rose\", + opsis, \"sight\"."],["opsin","opsin","視蛋白","noun","A protein in the eye that joins with a light-absorbing molecule to form visual pigments like rhodopsin.","From Greek opsis, \"sight\"."],["infinitesimal","infinitesimal","極微小的；無窮小的","adjective","Extremely small; in mathematics, smaller than any measurable amount.","From Latin infinitus, modelled on centesimal."],["oddity","oddity","奇特的人或事物；古怪","noun","A strange or unusual person, thing, or quality.","From odd."],["archaea","archaea","古細菌；古菌","noun","Single-celled organisms that look like bacteria but form their own domain of life, often living in extreme places.","From Greek arkhaios, \"ancient\"."],["forebear","forebear","祖先","noun","An ancestor.","fore, \"before\", + bear, \"one who is\"."],["lipid","lipid","脂質","noun","Any of a group of fatty or oily substances in living things, including fats and oils.","From Greek lipos, \"fat\"."],["jainism","Jainism","耆那教","noun","An ancient Indian religion that teaches non-violence toward all living beings.","From Sanskrit jina, \"conqueror\"."],["cradling","cradling","輕柔地抱著；呵護","verb","Holding someone or something gently and protectively.","From cradle, from Old English cradol."],["phantasmal","phantasmal","幽靈般的；幻影的","adjective","Like a ghost or phantom; dreamlike and unreal.","From Greek phantasma, \"apparition\"."],["insinuate","insinuate","暗示（不好的事）；悄悄滲入","verb","To suggest something unpleasant indirectly; also, to move oneself gradually into a position.","From Latin insinuare, \"to wind one's way in\"."],["hoofbeat","hoofbeat","蹄聲","noun","The sound of a horse's or other animal's hoof striking the ground.","hoof + beat."],["paradigm","paradigm","範式；典範","noun","A typical example or model, or a set of ideas that shapes how people think about something.","From Greek paradeigma, \"pattern\"."],["abducens nerve","abducens nerve","外展神經","noun","The sixth cranial nerve, which controls the muscle that moves the eye outward.","From Latin abducere, \"to lead away\"."],["abducens","abducens","外展神經（的）","noun","Short name for the abducens nerve, which turns the eyeball outward.","Latin, \"leading away\"."],["cranial","cranial","顱骨的；頭部的","adjective","Relating to the skull or the head.","From Medieval Latin cranium, from Greek kranion, \"skull\"."],["shred","shred","碎片；撕碎","noun","A small, narrow piece torn or cut from something; as a verb, to tear into strips.","From Old English scrēade."],["rectus","rectus","直肌","noun","Any of several straight muscles, such as the eye muscles or the abdominal muscle.","Latin for \"straight\"."],["bulge","bulge","鼓起；凸出","verb","To swell outward; as a noun, a rounded swelling.","From Old French boulge, \"leather bag\"."],["pons","pons","橋腦；腦橋","noun","The part of the brainstem that links the brain to the spinal cord and cerebellum.","Latin for \"bridge\"."],["rustic","rustic","鄉村的；質樸的","adjective","Relating to the countryside; simple and plain in a charming way.","From Latin rusticus, from rus, \"country\"."],["transposed","transposed","調換的；移調的","verb","Moved or swapped into a different order or position; in music, changed to a different key.","From Latin transponere, \"to place across\"."],["latent","latent","潛在的；潛伏的","adjective","Present but hidden or not yet active.","From Latin latere, \"to lie hidden\"."],["requiem","requiem","安魂曲；追悼儀式","noun","A Mass or musical work for the dead.","From Latin requiem, \"rest\", the first word of the Mass for the dead."],["clutched","clutched","緊握的","verb","Held tightly in the hand or arms.","From Old English clyccan."],["twinge","twinge","一陣劇痛；一陣內疚","noun","A sudden, sharp pain, or a sudden pang of emotion such as guilt.","From Old English twengan, \"to pinch\"."],["moony","moony","恍惚出神的；多愁善感的","adjective","Dreamy and distracted, as if lost in thought; also, shaped like the moon.","From moon."],["gouge","gouge","鑿；挖出；鑿子","verb","To cut or scoop out roughly, leaving a groove or hole.","From Late Latin gubia, a kind of chisel."],["din","din","喧囂；嘈雜聲","noun","A loud, continuous, unpleasant noise.","From Old English dyne."],["tumult","tumult","騷亂；喧鬧","noun","A loud, confused noise or disorder made by a crowd; also, inner turmoil.","From Latin tumultus."],["mucousy","mucousy","黏糊糊的；多黏液的","adjective","Covered with or full of mucus; slimy.","Informal adjective from mucous."],["defiance","defiance","違抗；蔑視","noun","Open resistance or disobedience to authority or rules.","From Old French defier, \"to challenge\"."],["cystic fibrosis","cystic fibrosis","囊性纖維化","noun","An inherited disease that makes the body produce thick, sticky mucus, mainly harming the lungs and digestion.","Named for the cysts and fibrous tissue found in the pancreas."],["amygdala","amygdala","杏仁核","noun","An almond-shaped part of the brain involved in emotions such as fear.","From Greek amygdalē, \"almond\"."],["cauldron","cauldron","大鍋","noun","A large, deep pot for boiling, often linked in stories with witches.","From Latin caldarium, \"hot bath\"."],["pilings","pilings","樁；樁基","noun","Heavy posts driven into the ground or seabed to support a structure.","From pile, from Latin pilum, \"javelin\"."],["rhetorical","rhetorical","修辭的；誇誇其談的","adjective","Relating to persuasive speech or writing; sometimes, meant for effect rather than to be answered, as in a rhetorical question.","From Greek rhētōr, \"public speaker\"."],["epistle","epistle","書信；（聖經）使徒書信","noun","A letter, especially a formal or literary one, such as those in the New Testament.","From Greek epistolē, \"message\"."],["sermon","sermon","講道；說教","noun","A religious talk given in church; also, a long, moralising lecture.","From Latin sermo, \"talk\"."],["depraved","depraved","墮落的；道德敗壞的","adjective","Morally corrupt or wicked.","From Latin depravare, \"to distort\"."],["pedophiles","pedophiles","戀童癖者","noun","Plural of pedophile: adults who are sexually attracted to children.","From Greek pais, \"child\", + philos, \"loving\"."],["battered","battered","受虐的；破損的","adjective","Injured by repeated blows or abuse; also, worn and damaged.","From batter, from Latin battuere, \"to beat\"."],["unravel","unravel","解開；拆散；查明","verb","To undo threads or knitting; also, to solve or make clear something complicated.","un- + ravel, \"to tangle\"."],["prognosis","prognosis","預後；病情預測","noun","A forecast of how a disease or situation is likely to develop.","From Greek prognōsis, \"foreknowledge\"."],["falsity","falsity","虛假；不真實","noun","The quality of being untrue or false.","From Latin falsitas."],["synchrony","synchrony","同步；同時發生","noun","The state of happening or moving at the same time.","From Greek syn, \"together\", + khronos, \"time\"."],["granaries","granaries","穀倉","noun","Plural of granary: buildings where grain is stored.","From Latin granarium, from granum, \"grain\"."],["abscess","abscess","膿腫","noun","A swollen, painful pocket of pus caused by infection.","From Latin abscessus, \"a going away\", from the belief that pus carried disease away."],["fore","fore","前面的；船頭","adjective","Situated at or toward the front, especially of a ship.","From Old English fore."],["malevolence","malevolence","惡意；惡毒","noun","The wish to harm others; ill will.","From Latin male, \"badly\", + volens, \"wishing\"."],["insinuated","insinuated","暗示過；悄悄滲入過","verb","Past tense of insinuate: suggested something unpleasant indirectly, or worked oneself gradually in.","From Latin insinuare."],["crusty","crusty","有硬皮的；脾氣暴躁的","adjective","Having a hard outer layer; also, easily irritated and blunt.","From crust, from Latin crusta."],["chloroplast","chloroplast","葉綠體","noun","The part of a plant cell that contains chlorophyll and carries out photosynthesis.","From Greek khlōros, \"green\", + plastos, \"formed\"."],["epilepsy","epilepsy","癲癇","noun","A brain disorder that causes repeated seizures.","From Greek epilēpsia, \"a seizure\"."],["cytology","cytology","細胞學","noun","The scientific study of cells.","From Greek kytos, \"hollow vessel, cell\", + -logia."],["stealth","stealth","悄悄行動；隱秘","noun","Cautious, quiet movement meant to avoid being noticed.","From steal."],["incessance","incessance","持續不停；不間斷","noun","The state of continuing without pause.","From incessant, from Latin incessans."],["excruciating","excruciating","劇痛的；難以忍受的","adjective","Extremely painful, physically or mentally.","From Latin excruciare, \"to torture\", from crux, \"cross\"."],["vacillating","vacillating","猶豫不決的；搖擺不定的","adjective","Wavering between different opinions or choices.","From Latin vacillare, \"to sway\"."],["squelch","squelch","壓制；使沉默；發出咯吱聲","verb","To silence or crush something; also, to make a wet sucking sound.","Imitative of a wet sound."],["misnomer","misnomer","誤稱；用詞不當","noun","A wrong or unsuitable name for something.","From Old French mesnommer, \"to misname\"."],["impartial","impartial","不偏不倚","adjective","Fair and not favouring one side over another.","im- \"not\" + partial."],["scurvy","scurvy","壞血病","noun","A disease caused by a lack of vitamin C, causing weakness and bleeding gums.","From scurvy, \"scabby\", related to scurf."],["treacherous","treacherous","背信棄義的；危險的","adjective","Guilty of betrayal; also, dangerous or unreliable, like treacherous roads.","From Old French trechier, \"to cheat\"."],["stutter","stutter","口吃","verb","To speak with repeated sounds or pauses; as a noun, a speech disorder with such repetitions.","From dialect stut, of Germanic origin."],["discourse","discourse","話語；論述","noun","Written or spoken communication; also, a formal discussion or speech.","From Latin discursus, \"running about\"."],["anvil","anvil","鐵砧；砧骨","noun","A heavy iron block on which metal is hammered; also, a tiny bone in the middle ear.","From Old English anfilt."],["stye","stye","麥粒腫；針眼","noun","A small, painful swelling on the eyelid caused by infection.","From Old English stīgend."],["petrified","petrified","石化的；嚇呆的","adjective","Turned to stone; also, so frightened that one cannot move.","From Greek petra, \"rock\"."],["rump","rump","臀部；尾部","noun","The hind part of an animal, or a person's buttocks.","Probably from Scandinavian."],["lurk","lurk","潛伏；潛藏","verb","To wait hidden, often with bad intentions.","Middle English lurken, probably Scandinavian."],["scuffle","scuffle","扭打；混戰","noun","A short, confused fight or struggle.","Probably Scandinavian, related to shove."],["cannibalistic","cannibalistic","食人的；同類相食的","adjective","Eating the flesh of one's own kind.","From Spanish caníbal, from the Carib people."],["trotting","trotting","小跑；快步走","verb","Moving at a pace between walking and running.","From Old French troter."],["palindrome","palindrome","回文","noun","A word or phrase that reads the same forwards and backwards, like \"level\".","From Greek palindromos, \"running back again\"."],["imperative","imperative","必要的；緊急的；祈使的","adjective","Very important or urgent; in grammar, expressing a command.","From Latin imperare, \"to command\"."],["formidable","formidable","強大的；令人敬畏的","adjective","Inspiring fear or respect through size, strength, or difficulty.","From Latin formidare, \"to fear\"."],["rift","rift","裂縫；裂痕；分歧","noun","A crack or split; also, a serious disagreement between people.","From Scandinavian, related to rive, \"to tear\"."],["boar","boar","野豬；公豬","noun","A wild pig, or an uncastrated male pig.","From Old English bār."],["vindictive","vindictive","報復心強的；懷恨的","adjective","Wanting revenge; spiteful.","From Latin vindicta, \"revenge\"."],["anarchist","anarchist","無政府主義者","noun","A person who believes there should be no government or rulers.","From Greek anarkhia, \"without a ruler\"."],["snug","snug","舒適溫暖的；貼身的","adjective","Warm, cosy, and comfortable; also, fitting closely.","Probably from Scandinavian or Dutch."],["caterwaul","caterwaul","（貓）淒厲尖叫；刺耳的聲音","verb","To make a shrill howling sound like cats fighting.","cat + Middle English waul, \"to wail\"."],["rackety","rackety","喧鬧的；吵鬧的","adjective","Making a lot of loud noise.","From racket, a loud noise."],["inviscid","inviscid","無黏性的","adjective","Having no viscosity, so a fluid flows without internal friction.","in- \"not\" + viscid, \"sticky\"."],["parsimonious","parsimonious","吝嗇的；極度節儉的","adjective","Very unwilling to spend money or use resources.","From Latin parsimonia, \"thrift\"."],["conceit","conceit","自負；自誇","noun","Too high an opinion of oneself; also, an imaginative comparison in poetry.","From conceive."],["culmination","culmination","頂點；高潮","noun","The highest or final point of something, after a long development.","From Latin culmen, \"summit\"."],["incessant","incessant","持續不斷的","adjective","Continuing without pause, often annoyingly.","From Latin incessans, \"unceasing\"."],["tremor","tremor","顫抖；輕微地震","noun","A slight shaking movement, of the body or the earth.","From Latin tremere, \"to tremble\"."],["serendipity","serendipity","意外發現美好事物的運氣；機緣巧合","noun","The luck of finding something good by chance.","Coined by Horace Walpole in 1754 from the fairy tale \"The Three Princes of Serendip\"."],["putative","putative","推定的；公認的","adjective","Generally thought or assumed to be something, though not proven.","From Latin putare, \"to think\"."],["cohorts","cohorts","一群人；同齡群；隊列","noun","Plural of cohort: groups of people who share a characteristic, or supporters.","From Latin cohors, a unit of soldiers."],["mitochondrial","mitochondrial","粒線體的","adjective","Relating to mitochondria, the parts of a cell that produce energy.","From Greek mitos, \"thread\", + khondrion, \"small grain\"."],["ribosome","ribosome","核糖體","noun","A tiny structure in cells that builds proteins.","ribo-, from ribonucleic acid, + Greek sōma, \"body\"."],["neutrino","neutrino","微中子","noun","A tiny particle with almost no mass that rarely interacts with matter.","Italian, \"little neutral one\", named by Enrico Fermi."],["versatile","versatile","多才多藝的；多用途的","adjective","Able to adapt to many different uses or activities.","From Latin versare, \"to turn\"."],["rung","rung","（梯子的）橫檔；等級","noun","A step of a ladder; also, a level in a hierarchy.","From Old English hrung."],["spondylolisthesis","spondylolisthesis","脊椎滑脫","noun","A condition in which one vertebra slips forward over the one below it.","From Greek spondylos, \"vertebra\", + olisthanein, \"to slip\"."],["herniated","herniated","疝氣的；椎間盤突出的","adjective","Bulging through a weakness in the surrounding tissue, as a herniated disc in the spine.","From Latin hernia, \"rupture\"."],["pensive","pensive","沉思的；憂思的","adjective","Deeply or sadly thoughtful.","From French penser, \"to think\"."],["predispose","predispose","使易於；使傾向於","verb","To make someone more likely to have or do something, such as an illness.","pre- + dispose."],["misconstrue","misconstrue","誤解","verb","To interpret wrongly.","mis- + construe, from Latin construere, \"to build\"."],["padparadscha","padparadscha","帕帕拉恰（蓮花剛玉）","noun","A rare pinkish-orange sapphire, named for the colour of a lotus blossom.","From Sinhalese padmarāga, \"lotus colour\"."],["bawdy","bawdy","粗俗下流的","adjective","Dealing with sex in a humorous, crude way.","From bawd, \"a brothel keeper\"."],["comeuppance","comeuppance","應得的懲罰；報應","noun","A punishment or fate that someone deserves.","From \"come up\", as in being called to account."],["desperado","desperado","亡命之徒；暴徒","noun","A reckless criminal, especially in old stories of the American West.","Pseudo-Spanish form of desperate."],["glad-handing","glad-handing","熱情寒暄；虛情假意地握手問候","noun","Warm, friendly greeting, often insincere, especially by politicians.","From glad hand, an eager handshake."],["brandishing","brandishing","揮舞（武器）","verb","Waving something, especially a weapon, in a threatening or proud way.","From Old French brandir, from brand, \"sword\"."],["apparition","apparition","幽靈；幻影","noun","A ghost or ghostlike figure that suddenly appears.","From Latin apparere, \"to appear\"."],["flinging pebbles","flinging pebbles","扔小石子","phrase","Throwing small stones with force.","fling from Old Norse flengja."],["peddler","peddler","小販；兜售者","noun","A person who travels about selling small goods.","From Middle English ped, \"basket\"."],["footloose","footloose","自由自在的；無拘無束的","adjective","Free to go or do as one likes.","foot + loose."],["clamorous","clamorous","吵鬧的；喧嚷的","adjective","Making a loud and confused noise; loudly demanding.","From Latin clamor, \"shout\"."],["acceded","acceded","同意了；就任了","verb","Agreed to a request or demand; also, took on a position of power.","From Latin accedere, \"to come to\"."],["skimpy","skimpy","不足的；吝嗇的；（衣服）暴露的","adjective","Too small in amount or size; of clothing, covering little of the body.","From dialect skimp, \"scanty\"."],["blight","blight","枯萎病；禍害","noun","A plant disease; also, something that spoils or damages.","Origin uncertain."],["lax","lax","鬆懈的；不嚴格的","adjective","Not strict or careful enough; loose.","From Latin laxus, \"loose\"."],["bonhomie","bonhomie","和藹；親切","noun","Cheerful, friendly good nature.","French, from bonhomme, \"good fellow\"."],["hordes","hordes","大群；一大幫","noun","Large, often unruly crowds or groups.","From Turkish ordu, \"camp\"."],["asphalt","asphalt","瀝青","noun","A black, sticky substance mixed with stones to pave roads.","From Greek asphaltos."],["subvert","subvert","顛覆；破壞","verb","To undermine or overthrow an authority or system from within.","From Latin subvertere, \"to turn upside down\"."],["poignant","poignant","令人心酸的；深刻動人的","adjective","Evoking a sharp feeling of sadness or tenderness.","From Latin pungere, \"to prick\"."],["ellipsoid","ellipsoid","橢球；橢球體","noun","A solid shape like a stretched or squashed sphere.","ellipse + -oid, \"shaped like\"."],["obliteration","obliteration","消除；徹底毀滅","noun","The act of wiping out or destroying completely.","From Latin obliterare, \"to erase\"."],["dermatologist","dermatologist","皮膚科醫生","noun","A doctor who specialises in skin conditions.","From Greek derma, \"skin\", + -logia."],["maisonette","maisonette","（佔兩層的）小住宅；公寓套房","noun","A small house, or a flat on two floors of a larger building.","French, \"little house\"."],["alkaline","alkaline","鹼性的","adjective","Having a pH above 7; the opposite of acidic.","From Arabic al-qily, \"calcined ashes\"."],["reverie","reverie","幻想；白日夢","noun","A pleasant daydream or state of dreamy thought.","From French rêver, \"to dream\"."],["bravado","bravado","虛張聲勢；逞強","noun","A bold show of courage meant to impress, often hiding fear.","From Spanish bravada."],["grubby","grubby","骯髒的；邋遢的","adjective","Dirty or grimy.","From grub, an insect larva."],["bustled","bustled","忙亂；匆匆忙忙","verb","Moved or worked busily and energetically.","Perhaps from obsolete buskle."],["heap","heap","堆；大量","noun","A pile of things; also, a large amount.","From Old English hēap."],["mycelial","mycelial","菌絲的","adjective","Relating to mycelium, the threadlike network of a fungus.","From Greek mykēs, \"fungus\"."],["epithelium","epithelium","上皮組織","noun","The thin layer of cells covering body surfaces and lining organs.","Modern Latin, from Greek epi, \"upon\", + thēlē, \"nipple\"."],["spindly","spindly","細長而脆弱的","adjective","Long, thin, and weak-looking.","From spindle."],["promiscuous","promiscuous","淫亂的；濫交的；混雜的","adjective","Having many casual sexual partners; also, made up of mixed, random things.","From Latin promiscuus, \"mixed\"."],["mead","mead","蜂蜜酒；草地","noun","An alcoholic drink made from fermented honey; also, a poetic word for meadow.","From Old English medu."],["bafflement","bafflement","困惑；迷惑","noun","A state of being completely puzzled.","From baffle."],["auspicious","auspicious","吉祥的；吉利的","adjective","Suggesting a good chance of success; favourable.","From Latin auspicium, \"bird-watching for omens\"."],["sterile","sterile","無菌的；不育的；貧瘠的","adjective","Free from bacteria; unable to produce offspring or crops.","From Latin sterilis, \"barren\"."],["igneous","igneous","火成的","adjective","Of rock, formed from cooled molten magma or lava.","From Latin ignis, \"fire\"."],["snub","snub","冷落；怠慢","verb","To treat someone with deliberate coldness or ignore them rudely.","From Old Norse snubba, \"to scold\"."],["sulphuret","sulphuret","硫化物（舊稱）","noun","An old name for a sulphide, a compound of sulphur with another element.","From sulphur."],["trachea","trachea","氣管","noun","The windpipe, the tube that carries air from the throat to the lungs.","From Greek trakheia artēria, \"rough artery\"."],["colosseum","Colosseum","羅馬競技場；大圓形競技場","noun","The huge ancient amphitheatre in Rome where gladiators fought.","From Latin colosseus, \"gigantic\"."],["synovial","synovial","滑膜的；滑液的","adjective","Relating to the fluid that lubricates joints, or the membrane that makes it.","Coined by Paracelsus, from Greek syn, \"with\", + Latin ovum, \"egg\"."],["lumbar","lumbar","腰部的","adjective","Relating to the lower part of the back.","From Latin lumbus, \"loin\"."],["genomes","genomes","基因組","noun","Plural of genome: the complete set of genetic material of an organism.","gene + chromosome."],["scant","scant","不足的；少量的","adjective","Barely enough or too little.","From Old Norse skamt, \"short\"."],["defiant","defiant","反抗的；挑釁的","adjective","Openly resisting or challenging authority.","From French défier, \"to challenge\"."],["detrimental","detrimental","有害的","adjective","Causing harm or damage.","From Latin detrimentum, \"loss\"."],["diffuse","diffuse","擴散；散佈的","verb","To spread out widely; as an adjective, spread out and not concentrated.","From Latin diffundere, \"to pour out\"."],["cytoplasm","cytoplasm","細胞質","noun","The jelly-like material inside a cell, outside the nucleus.","From Greek kytos, \"cell\", + plasma, \"something moulded\"."],["nitric acid","nitric acid","硝酸","noun","A strong, corrosive acid used to make fertilisers and explosives.","From nitre, saltpetre."],["conversely","conversely","相反地；反之","adverb","In an opposite way; introducing a statement that reverses the previous one.","From Latin conversus, \"turned around\"."],["baffled","baffled","困惑的","adjective","Completely puzzled or confused.","From baffle."],["monomer","monomer","單體","noun","A small molecule that can join with others to form a polymer.","Greek mono-, \"single\", + -mer, \"part\"."],["harbinger","harbinger","先兆；預告者","noun","A person or thing that signals that something is about to happen.","From Old French herbergere, one who finds lodging ahead of an army."],["cleavage","cleavage","分裂；劈開","noun","The act of splitting; in biology, the division of a fertilised egg into cells.","From cleave, \"to split\"."],["laxity","laxity","鬆懈；不嚴格","noun","A lack of strictness or care.","From Latin laxus, \"loose\"."],["inhibition","inhibition","抑制；拘謹","noun","A feeling that holds back free action or expression; also, the slowing of a process.","From Latin inhibere, \"to restrain\"."],["necroptosis","necroptosis","壞死性凋亡","noun","A programmed form of cell death that resembles necrosis.","Greek nekros, \"dead\", + ptōsis, \"falling\"."],["cascade","cascade","小瀑布；一連串","noun","A small waterfall; also, a series of events each triggering the next.","From Italian cascata, from cascare, \"to fall\"."],["oarsmen","oarsmen","划槳手","noun","Plural of oarsman: people who row a boat.","oar + man."],["adipose","adipose","脂肪的；肥胖的","adjective","Relating to or made of body fat.","From Latin adeps, \"fat\"."],["pancreas","pancreas","胰臟","noun","The gland behind the stomach that makes digestive enzymes and hormones such as insulin.","From Greek pankreas, \"all flesh\"."],["discrete","discrete","分離的；不連續的","adjective","Separate and distinct.","From Latin discretus, \"separated\"."],["microbiota","microbiota","微生物群","noun","The community of microorganisms living in a particular place, such as the gut.","micro- + Greek biōtos, \"life\"."],["sequestered","sequestered","隔離的；僻靜的；被扣押的","adjective","Isolated or hidden away; also, taken and held, as carbon is sequestered.","From Latin sequestrare, \"to place in safekeeping\"."],["eventuality","eventuality","可能發生的事；不測事件","noun","A possible event, especially an unwelcome one.","From eventual."],["cardiac arrest","cardiac arrest","心臟驟停","noun","A sudden stop of the heart's beating.","cardiac from Greek kardia, \"heart\"."],["articular","articular","關節的","adjective","Relating to the joints of the body.","From Latin articulus, \"small joint\"."],["photoelectric","photoelectric","光電的","adjective","Relating to electricity produced or affected by light.","photo- \"light\" + electric."],["asymptotically","asymptotically","漸近地","adverb","Approaching a line or value ever more closely without quite reaching it.","From Greek asymptōtos, \"not falling together\"."],["defecatory","defecatory","排便的","adjective","Relating to the passing of waste from the bowels.","From Latin defaecare, \"to cleanse\"."],["colorectal","colorectal","結直腸的","adjective","Relating to the colon and rectum.","colon + rectal."],["metagenome","metagenome","宏基因組","noun","All the genetic material recovered from a whole community of microorganisms.","meta- + genome."],["fecal","fecal","糞便的","adjective","Relating to faeces, solid body waste.","From Latin faex, \"dregs\"."],["nucleation","nucleation","成核；核化","noun","The first step in forming crystals, droplets, or bubbles around a tiny centre.","From nucleus."],["electrodes","electrodes","電極","noun","Plural of electrode: conductors through which electric current enters or leaves something.","electro- + Greek hodos, \"way\"."],["trudge","trudge","跋涉；步履艱難地走","verb","To walk slowly and with heavy, tired steps.","Origin unknown; first recorded in the 16th century."],["frugal","frugal","節儉的","adjective","Careful with money and resources; not wasteful.","From Latin frugalis."],["miscanthus","Miscanthus","芒草；芒屬","noun","A genus of tall ornamental and energy grasses, including silver grass.","From Greek miskhos, \"stalk\", + anthos, \"flower\"."],["rickety","rickety","搖搖晃晃的；不穩固的","adjective","Likely to collapse or break; unsteady.","From rickets, the bone disease."],["crevice","crevice","裂縫；裂隙","noun","A narrow crack in rock or a wall.","From Old French crevace, from crever, \"to burst\"."],["cnidarian","cnidarian","刺胞動物","noun","An animal such as a jellyfish, coral, or sea anemone, with stinging cells.","From Greek knidē, \"nettle\"."],["sessile","sessile","固著的；無柄的","adjective","Fixed in one place, like barnacles; in plants, attached directly without a stalk.","From Latin sessilis, \"sitting\"."],["mollusk","mollusk","軟體動物","noun","An invertebrate with a soft body, often in a shell, such as a snail, clam, or octopus.","From Latin molluscus, \"soft\"."],["fain","fain","欣然；樂意（古語）","adverb","Gladly or willingly, an old-fashioned word.","From Old English fægen, \"glad\"."],["cartilage","cartilage","軟骨","noun","Firm, flexible tissue in the body, as in the nose and ears.","From Latin cartilago."],["proteome","proteome","蛋白質組","noun","The complete set of proteins made by a cell or organism.","protein + genome."],["phosphorus","phosphorus","磷","noun","A chemical element essential to life, found in bones and DNA.","From Greek phōsphoros, \"light-bearing\"."],["nucleotide","nucleotide","核苷酸","noun","The building block of DNA and RNA.","From nucleus."],["chromatin","chromatin","染色質","noun","The material of chromosomes, made of DNA and proteins.","From Greek khrōma, \"colour\"."],["promiscuously","promiscuously","濫交地；混雜地","adverb","In a promiscuous or indiscriminate way.","From promiscuous."],["xenon","xenon","氙","noun","A rare, inert gas used in some lamps and lasers.","From Greek xenon, \"strange\"."],["isosceles trapezoid","isosceles trapezoid","等腰梯形","noun","A trapezoid whose two non-parallel sides are equal in length.","isosceles from Greek, \"equal legs\"."],["vigesimal","vigesimal","二十進制的","adjective","Relating to a counting system based on twenty.","From Latin vigesimus, \"twentieth\"."],["decimal","decimal","十進制；小數","adjective","Relating to a number system based on ten, or to tenths.","From Latin decimus, \"tenth\"."],["quadratic","quadratic","二次的；平方的","adjective","Involving the square of an unknown, as in a quadratic equation.","From Latin quadratus, \"square\"."],["papyrus","papyrus","紙莎草；莎草紙","noun","A reed-like plant, and the paper-like writing material made from it in ancient Egypt.","From Greek papyros."],["quid pro quo","quid pro quo","交換條件；以物易物","noun","A favour or thing given in return for something else.","Latin, \"something for something\"."],["relinquish","relinquish","放棄；交出","verb","To give up or let go of something, often reluctantly.","From Latin relinquere, \"to leave behind\"."],["pique","pique","激怒；引起（興趣）","verb","To irritate or wound someone's pride; also, to arouse curiosity.","From French piquer, \"to prick\"."],["fiddle","fiddle","小提琴；胡亂擺弄","noun","A violin, especially in folk music; as a verb, to fidget or tamper with something.","From Old English fithele."],["twitch","twitch","抽動；抽搐","verb","To make a sudden, small, jerky movement.","Middle English twicchen."],["fidget","fidget","坐立不安；煩躁地動來動去","verb","To make small, restless movements, especially from nervousness.","From obsolete fidge, \"to twitch\"."],["diminutive","diminutive","極小的；嬌小的","adjective","Very small.","From Latin deminuere, \"to lessen\"."],["loathsome","loathsome","令人厭惡的","adjective","Causing disgust or hatred.","From loathe."],["adrenalised","adrenalised","腎上腺素激增的；亢奮的","adjective","Filled with adrenaline; excited and energised (British spelling).","From adrenaline, named for the adrenal glands."],["animated","animated","生氣勃勃的；動畫的","adjective","Full of life and energy; also, made to move as in cartoons.","From Latin animare, \"to give life\"."],["boisterous","boisterous","喧鬧的；活潑吵鬧的","adjective","Noisy, energetic, and cheerful.","Middle English boistous, \"rough\"."],["sweltering","sweltering","悶熱的","adjective","Uncomfortably hot and humid.","From swelter, from Old English sweltan, \"to die\"."],["scorching","scorching","灼熱的；炎熱的","adjective","Extremely hot.","From scorch."],["thrifty","thrifty","節儉的","adjective","Careful and sensible with money.","From thrive."],["crafty","crafty","狡猾的","adjective","Clever at deceiving people.","From craft, originally \"skill\"."],["unilateralism","unilateralism","單邊主義","noun","The policy of acting alone, without agreement from other countries.","uni- \"one\" + lateral, \"side\"."],["lucid","lucid","清晰的；頭腦清楚的","adjective","Easy to understand; also, able to think clearly.","From Latin lucidus, \"bright\"."],["hurtle","hurtle","猛衝；飛馳","verb","To move at great speed, often in an uncontrolled way.","From hurt, originally \"to dash\"."],["blistering","blistering","酷熱的；猛烈的；嚴厲的","adjective","Extremely hot, fast, or harsh.","From blister."],["ironclad","ironclad","鐵定的；無懈可擊的","adjective","Impossible to change or break, like a rule or agreement; also, covered with iron.","iron + clad, \"clothed\"."],["salamander","salamander","蠑螈；火蜥蜴","noun","An amphibian that looks like a lizard; in legend, a creature that lives in fire.","From Greek salamandra."],["railed","railed","怒罵；責罵","verb","Complained or protested bitterly.","From French railler, \"to mock\"."],["bout","bout","一陣；一場（比賽、疾病）","noun","A short period of activity or illness; also, a boxing or wrestling match.","From obsolete bought, \"bend\"."],["anemia","anemia","貧血","noun","A condition in which the blood lacks enough healthy red blood cells (British spelling: anaemia).","From Greek anaimia, \"lack of blood\"."],["sickle","sickle","鐮刀","noun","A curved blade on a short handle, used for cutting crops.","From Latin secula."],["ubiquitous","ubiquitous","無處不在的","adjective","Present everywhere at the same time.","From Latin ubique, \"everywhere\"."],["iguana","iguana","鬣蜥","noun","A large tropical lizard with a spiny crest along its back.","From Spanish, from Taíno iwana."],["shoal","shoal","淺灘；魚群","noun","A shallow area in water; also, a large group of fish.","From Old English sceald, \"shallow\"."],["meteor","meteor","流星","noun","A streak of light made by a space rock burning up in the atmosphere.","From Greek meteōron, \"thing in the air\"."],["lullaby","lullaby","搖籃曲","noun","A gentle song sung to send a child to sleep.","From lull."],["hyena","hyena","鬣狗","noun","A doglike African and Asian carnivore known for its laughing call.","From Greek hyaina."],["australopithecus","Australopithecus","南方古猿","noun","An extinct genus of early human ancestors that lived in Africa.","From Latin australis, \"southern\", + Greek pithēkos, \"ape\"."],["quinoa","quinoa","藜麥","noun","A grain-like seed from the Andes, rich in protein.","From Quechua kinua."],["sill","sill","窗台；門檻","noun","A shelf at the bottom of a window, or the bottom of a doorway.","From Old English syll."],["nook","nook","角落；隱蔽處","noun","A small, quiet corner or recess.","Middle English nok, origin uncertain."],["cranny","cranny","裂縫；縫隙","noun","A small, narrow crack.","From Old French cran, \"notch\"."],["hobnob","hobnob","交往；親近","verb","To spend time socialising with someone, often someone rich or important.","From old phrase hob or nob, \"give and take\"."],["cranky","cranky","脾氣壞的；易怒的","adjective","Bad-tempered and irritable.","From crank."],["crotchety","crotchety","脾氣古怪的；愛抱怨的","adjective","Irritable and hard to please, especially of older people.","From crotchet, \"whim\"."],["gallop","gallop","（馬）疾馳；飛奔","verb","To run at the fastest pace, as a horse does.","From Old French galoper."],["homologous","homologous","同源的","adjective","Having the same origin or structure, as organs in different species or paired chromosomes.","From Greek homologos, \"agreeing\"."],["heterozygous","heterozygous","雜合的","adjective","Having two different versions (alleles) of a gene.","hetero- \"different\" + zygous, from Greek zygon, \"yoke\"."],["equestrian","equestrian","馬術的；騎馬的","adjective","Relating to horse riding; as a noun, a skilled rider.","From Latin equus, \"horse\"."],["benign","benign","良性的；和善的","adjective","Gentle and kind; of a tumour, not cancerous or harmful.","From Latin benignus, \"kind\"."],["anesthesia","anesthesia","麻醉","noun","Loss of feeling, especially pain, often induced for surgery (British spelling: anaesthesia).","From Greek anaisthēsia, \"lack of sensation\"."],["chordate","chordate","脊索動物","noun","An animal with a notochord, such as fish, birds, and mammals.","From Latin chorda, \"cord\"."],["motile","motile","能動的；可移動的","adjective","Able to move on its own.","From Latin motus, \"motion\"."],["branchiopoda","Branchiopoda","鰓足綱（如豐年蝦、水蚤）","noun","A class of small crustaceans, such as brine shrimp and water fleas, with gill-like legs.","From Greek brankhia, \"gills\", + pous, \"foot\"."],["sorcerer","sorcerer","巫師；術士","noun","A person who practises magic, especially black magic.","From Old French sorcier, from Latin sors, \"fate\"."],["hysterectomy","hysterectomy","子宮切除術","noun","Surgery to remove the uterus.","From Greek hystera, \"uterus\", + -ektomia, \"cutting out\"."],["vasectomy","vasectomy","輸精管切除術","noun","Surgery that cuts the tubes carrying sperm, as a form of male sterilisation.","From Latin vas, \"vessel\", + Greek -ektomia."],["glycation","glycation","糖化","noun","The bonding of sugar molecules to proteins or fats without enzymes.","From glucose."],["advanced glycation end products","advanced glycation end products","晚期糖化終產物","noun","Harmful compounds formed when sugars bond to proteins or fats, linked to ageing and diabetes.","Abbreviated AGEs."],["patriarch","patriarch","族長；家長；元老","noun","The male head of a family or tribe; also, a respected older man.","From Greek patriarkhēs."],["somatic","somatic","身體的；體細胞的","adjective","Relating to the body, especially as distinct from the mind or from reproductive cells.","From Greek sōma, \"body\"."],["heritable","heritable","可遺傳的","adjective","Able to be passed from parents to offspring.","From Old French heriter, \"to inherit\"."],["phenotype","phenotype","表現型","noun","The observable traits of an organism, shaped by genes and environment.","From Greek phainein, \"to show\", + typos, \"type\"."],["sanguine","sanguine","樂觀的；紅潤的","adjective","Optimistic and cheerful; also, having a reddish complexion.","From Latin sanguis, \"blood\", once linked to a cheerful temperament."],["nuance","nuance","細微差別","noun","A subtle difference in meaning, feeling, colour, or expression.","From French nuer, \"to shade\"."],["synonymous","synonymous","同義的；等同的","adjective","Having the same or nearly the same meaning; also, closely associated with something.","From Greek synōnymos."],["exodus","Exodus","大批離開；出埃及記","noun","A mass departure of people; also, the second book of the Bible.","From Greek exodos, \"a going out\"."],["reprehensible","reprehensible","應受譴責的","adjective","Deserving blame or criticism.","From Latin reprehendere, \"to rebuke\"."],["lump","lump","塊；腫塊","noun","A solid piece of no definite shape; also, a swelling.","Middle English, probably Scandinavian."],["numeracy","numeracy","計算能力；數學素養","noun","The ability to understand and work with numbers.","From numeral, modelled on literacy."],["surreal","surreal","超現實的；離奇的","adjective","Strange and dreamlike, as in a dream.","Back-formation from surrealism."],["billowing","billowing","翻騰的；鼓起的","adjective","Swelling or rolling like waves, clouds, or sails.","From billow, from Old Norse bylgja, \"wave\"."],["inertia","inertia","慣性；惰性","noun","The tendency of an object to stay still or keep moving; also, a lack of energy to act.","Latin, \"lack of skill, idleness\"."],["axiom","axiom","公理；自明之理","noun","A statement accepted as true without proof, used as a starting point for reasoning.","From Greek axiōma, \"what is worthy\"."],["cannabis","cannabis","大麻","noun","A plant whose products include hemp and marijuana.","From Greek kannabis."],["overt","overt","公開的；明顯的","adjective","Done openly, not hidden.","From Old French overt, \"open\"."],["tug","tug","用力拉；拖船","verb","To pull hard; as a noun, a hard pull, or a tugboat.","Middle English toggen."],["shackle","shackle","鐐銬；束縛","noun","A metal ring for fastening a prisoner's wrists or ankles; also, a restraint.","From Old English sceacul."],["belch","belch","打嗝；噴出","verb","To let gas out noisily from the stomach; also, to give out smoke or flames.","From Old English bealcan."],["ruminants","ruminants","反芻動物","noun","Hoofed animals such as cows, sheep, and deer that chew cud.","From Latin ruminare, \"to chew cud\"."],["rhombus","rhombus","菱形","noun","A four-sided shape with all sides equal and opposite sides parallel.","From Greek rhombos."],["trapezoid","trapezoid","梯形","noun","A four-sided shape with one pair of parallel sides (in British usage, trapezium).","From Greek trapezoeides, \"table-shaped\"."],["startled","startled","受驚的","adjective","Suddenly surprised or frightened.","From startle."],["beryllium rod","beryllium rod","鈹棒","noun","A rod made of beryllium, used in nuclear reactors to reflect neutrons.","beryllium named from beryl."],["beryllium","beryllium","鈹","noun","A light, strong, grey metal element.","From the mineral beryl."],["plutonium","plutonium","鈽","noun","A radioactive metal element used in nuclear reactors and weapons.","Named after the dwarf planet Pluto."],["virile","virile","有男子氣概的；強壯的","adjective","Having strong masculine qualities or vigour.","From Latin vir, \"man\"."],["je suis content d'être ici","je suis content d'être ici","我很高興在這裡","phrase","A French sentence meaning \"I am happy to be here\".","French; content from Latin contentus, \"satisfied\"."],["kaleidoscope","kaleidoscope","萬花筒","noun","A tube with mirrors and coloured pieces that form changing patterns; also, a constantly changing scene.","Coined in 1817 from Greek kalos, \"beautiful\", + eidos, \"form\", + skopein, \"to look\"."],["botanist","botanist","植物學家","noun","A scientist who studies plants.","From Greek botanē, \"plant\"."],["scrapped","scrapped","廢棄的；取消的","verb","Thrown away or abandoned as useless; also, cancelled.","From scrap."],["citrus","citrus","柑橘類水果","noun","Fruit such as oranges, lemons, and limes, or the trees that bear them.","Latin for \"citron tree\"."],["trolling","trolling","拖釣；在網上挑釁搗亂","noun","Fishing by dragging a baited line behind a boat; also, posting provocative messages online to upset people.","Origin uncertain for the fishing sense."],["melatonin","melatonin","褪黑素","noun","A hormone that regulates sleep and the body's daily rhythm.","From Greek melas, \"black\", + serotonin."],["hallucinogenic","hallucinogenic","致幻的","adjective","Causing hallucinations, seeing or hearing things that are not there.","From Latin alucinari, \"to wander in mind\"."]];
+    const IMPORTED_WORDS = [["banditry","banditry","盗匪行为；土匪活动","noun","Robbery or violent crime carried out by gangs of bandits.","From Italian bandito, an outlaw who has been banished."],["endemic","endemic","（疾病或物种）地方性的；某地特有的","adjective","Regularly found in a particular place or among a particular group, such as a disease or a species native only there.","From Greek endēmos, \"belonging to a people or place\"."],["verdant","verdant","翠绿的；草木茂盛的","adjective","Green with grass or lush vegetation; also, fresh and inexperienced.","From Old French verd, \"green\"."],["emblematic","emblematic","象征性的；具代表性的","adjective","Serving as a symbol or clear sign of something larger.","From Greek emblēma, an inlaid design."],["errant","errant","行为不当的；偏离正道的","adjective","Wandering away from the proper course, or behaving wrongly.","From Latin errare, \"to wander\"."],["temperament","temperament","性情；气质","noun","A person's natural character or usual mood, especially how they react emotionally.","From Latin temperamentum, \"a mixing\", once tied to the balance of bodily humours."],["ferocious","ferocious","凶猛的；凶残的","adjective","Savagely fierce, violent, or intense.","From Latin ferox, \"fierce\"."],["desiccation","desiccation","干燥；干枯","noun","The process of drying out completely, as when land or tissue loses its moisture.","From Latin desiccare, \"to dry up\"."],["fume","fume","冒烟；冒气；愤怒","verb","To give off smoke, gas, or strong vapour; also, to feel or show quiet anger.","From Latin fumus, \"smoke\"."],["arduous","arduous","艰巨的；费力的","adjective","Very difficult and needing great effort and endurance.","From Latin arduus, \"steep\"."],["magnanimous","magnanimous","宽宏大量的；慷慨的","adjective","Generous and forgiving, especially toward a rival or someone who has wronged you.","From Latin magnus, \"great\", + animus, \"soul\"."],["immortalized","immortalized","使不朽的；使永垂不朽的","verb","Made famous forever, as in art, writing, or memory.","From Latin immortalis, \"undying\"."],["herculean","Herculean","艰巨的；费力巨大的","adjective","Needing enormous strength or effort, like the labours of the hero Hercules.","From Hercules, the immensely strong hero of Greek myth."],["unheralded","unheralded","未被宣扬的；不被注意的","adjective","Not announced, praised, or noticed in advance, often despite real merit.","From herald, a messenger who announces arrivals."],["indispensable","indispensable","不可或缺的","adjective","Absolutely necessary; impossible to do without.","in- \"not\" + dispensable, \"able to be done without\"."],["taurus","Taurus","金牛座；金牛宫","noun","A constellation and zodiac sign, the Bull, whose brightest star is Aldebaran.","Latin for \"bull\"."],["aldebaran","Aldebaran","毕宿五（金牛座最亮的星）","noun","The brightest star in Taurus, a red giant that marks the Bull's eye.","From Arabic al-dabarān, \"the follower\", because it follows the Pleiades across the sky."],["cetus","Cetus","鲸鱼座","noun","A large constellation named for the sea monster of Greek myth.","Latin from Greek kētos, \"sea monster\" or \"whale\"."],["perverse","perverse","乖张的；故意作对的","adjective","Deliberately contrary or unreasonable, often turning away from what is right or expected.","From Latin perversus, \"turned the wrong way\"."],["animus","animus","敌意；仇视","noun","Strong hostility or ill feeling toward someone.","Latin for \"mind\" or \"spirit\"."],["colloquialism","colloquialism","口语；俗语","noun","A word or phrase used in everyday casual speech rather than formal writing.","From Latin colloqui, \"to talk together\"."],["fanciful","fanciful","异想天开的；富于想像的","adjective","Shaped by imagination rather than reality; whimsical or unrealistic.","From fancy, a shortened form of fantasy."],["famine","famine","饥荒","noun","An extreme, widespread shortage of food that causes hunger.","From Latin fames, \"hunger\"."],["faction","faction","派系；派别","noun","A small group within a larger one that disagrees with others and pushes its own interests.","From Latin factio, \"a making\" or \"party\"."],["facade","facade","（建筑物）正面；表面假象","noun","The front face of a building; also, an outward appearance that hides the truth.","From Italian facciata, from faccia, \"face\"."],["exuberant","exuberant","热情洋溢的；生气勃勃的","adjective","Full of lively energy, joy, or enthusiasm.","From Latin exuberare, \"to be abundant\"."],["extravagant","extravagant","奢侈的；过度的","adjective","Spending or using far more than is needed or reasonable; wildly excessive.","From Latin extra, \"outside\", + vagari, \"to wander\"."],["expend","expend","花费；耗费","verb","To spend or use up money, time, or energy.","From Latin expendere, \"to weigh out\"."],["exert","exert","施加；运用（力量、影响）","verb","To apply force, influence, or effort.","From Latin exserere, \"to put forth\"."],["excursion","excursion","短途旅行；远足","noun","A short trip, usually for pleasure.","From Latin excursio, \"a running out\"."],["excerpt","excerpt","摘录；节选","noun","A short passage taken from a longer text, film, or piece of music.","From Latin excerpere, \"to pick out\"."],["excavate","excavate","挖掘；发掘","verb","To dig out earth, or to uncover something buried, as archaeologists do.","From Latin excavare, \"to hollow out\"."],["mucus","mucus","黏液","noun","A slippery, protective fluid made by the lining of the nose, throat, and other passages.","Latin for \"slime\"."],["couscous","couscous","北非小米（蒸粗麦粉）","noun","A North African dish of tiny steamed grains of wheat, often served with vegetables or meat.","From Arabic kuskus."],["mahi mahi","mahi mahi","鬼头刀（鲯鳅，一种食用鱼）","noun","A brightly coloured ocean fish popular as food, also called dolphinfish.","From Hawaiian mahimahi, meaning \"strong\"."],["rhubarb","rhubarb","大黄（食用叶柄）","noun","A plant with long reddish stalks cooked with sugar, often in pies.","From Medieval Latin rheubarbarum, \"foreign rhubarb\"."],["laxative","laxative","泻药","noun","A medicine or food that helps the bowels empty.","From Latin laxare, \"to loosen\"."],["convulsion","convulsion","痉挛；抽搐","noun","A sudden, violent, uncontrollable shaking of the body, as in a seizure.","From Latin convellere, \"to pull violently\"."],["pancreatitis","pancreatitis","胰脏炎","noun","Inflammation of the pancreas, the gland that makes digestive enzymes and insulin.","pancreas + -itis, a suffix meaning inflammation."],["gratuitous","gratuitous","无端的；不必要的","adjective","Done without good reason or need, often unpleasantly; also, given free.","From Latin gratuitus, \"free, spontaneous\"."],["ventral tegmental area","ventral tegmental area","腹侧被盖区","noun","A small region in the midbrain that releases dopamine and plays a key role in reward and motivation.","ventral \"toward the front\", tegmental from Latin tegmentum, \"a covering\"."],["hoax","hoax","骗局；恶作剧","noun","A trick or lie meant to deceive people, often for amusement or gain.","Probably from hocus, as in hocus-pocus."],["caustic","caustic","腐蚀性的；尖酸刻薄的","adjective","Able to burn or corrode by chemical action; also, sharply sarcastic or cutting.","From Greek kaustikos, \"capable of burning\"."],["square up","square up","摆好架势准备打斗；正视并处理","phrasal verb","To take a fighting stance; also, to face and deal with a problem directly.","From square, to set straight."],["artemis","Artemis","阿提米丝（希腊月亮与狩猎女神）","noun","The Greek goddess of the hunt, wild animals, and the moon, twin sister of Apollo.","Greek name of the goddess, later identified with the Roman Diana."],["hail","hail","冰雹；欢呼；招呼","noun","Small balls of ice falling from the sky; as a verb, to greet, call out to, or praise.","The ice sense comes from Old English hagol; the greeting sense from Old Norse heill, \"healthy\"."],["etymology","etymology","词源学；词源","noun","The study of where words come from and how their meanings change over time.","From Greek etymon, \"true sense of a word\", + -logia, \"study\"."],["skittishness","skittishness","易受惊；紧张不安","noun","The quality of being easily frightened, nervous, or unpredictable.","From skittish, perhaps from a Scandinavian word meaning \"to run\"."],["introspection","introspection","内省；自我反省","noun","Careful examination of your own thoughts and feelings.","From Latin intro-, \"inward\", + spicere, \"to look\"."],["dank","dank","阴湿的；潮湿阴冷的","adjective","Unpleasantly damp and cold.","Probably from a Scandinavian word for moist."],["unequivocal","unequivocal","明确的；毫不含糊的","adjective","Clear and leaving no room for doubt.","un- + equivocal, from Latin aequivocus, \"of equal voice\"."],["consigned","consigned","交付的；托付的；被发落到…的","verb","Handed over or delivered to someone's care; also, sent to an unpleasant place or fate.","From Latin consignare, \"to mark with a seal\"."],["conundrum","conundrum","难题；谜题","noun","A confusing problem or riddle that is hard to solve.","Origin unknown; first recorded in the 16th century as student slang."],["bereft","bereft","失去…的；丧失的","adjective","Deprived of something, or feeling deep loss, especially after someone dies.","Old past participle of bereave."],["stalemate","stalemate","僵局","noun","A situation in which neither side can make progress, as in chess when a player cannot move.","From stale, an old chess term, + mate."],["rumination","rumination","反复思量；沉思；（动物）反刍","noun","Deep or repeated thinking about something; also, the chewing of cud by cattle.","From Latin ruminare, \"to chew cud\"."],["insoluble","insoluble","不溶解的；无法解决的","adjective","Unable to be dissolved in a liquid; also, impossible to solve.","From Latin insolubilis."],["dissect","dissect","解剖；仔细剖析","verb","To cut something open to study it; also, to analyse something in close detail.","From Latin dissecare, \"to cut apart\"."],["piling up","piling up","堆积；累积","phrasal verb","Gathering into a growing pile, or building up over time.","From pile, from Latin pila, \"pillar\"."],["swerve","swerve","突然转向；急转弯","verb","To change direction suddenly, especially to avoid something.","From Old English sweorfan, \"to rub or scour\"."],["earnest","earnest","认真的；诚挚的","adjective","Serious, sincere, and deeply meant.","From Old English eornoste."],["barreling","barreling","高速冲刺；疾驰","verb","Moving very fast, often heavily or out of control.","From barrel."],["dimensionality","dimensionality","维度；维数","noun","The number of dimensions something has, or the quality of having dimensions.","From dimension, from Latin dimetiri, \"to measure out\"."],["viscera","viscera","内脏","noun","The internal organs of the body, especially those in the abdomen.","Latin plural of viscus."],["visceral","visceral","发自内心的；本能的；内脏的","adjective","Felt deeply in the body rather than reasoned; also, relating to the internal organs.","From Latin viscera."],["dilate","dilate","扩大；膨胀","verb","To become or make wider or larger, as the pupils of the eyes do.","From Latin dilatare, \"to spread out\"."],["loom","loom","隐约出现；逼近；织布机","verb","To appear as a large, unclear, often threatening shape; as a noun, a machine for weaving cloth.","The verb may come from a Low German word meaning to move slowly."],["loomed","loomed","隐约出现了；逼近了","verb","Past tense of loom: appeared large and unclear, often in a threatening way.","Past tense of loom."],["rhodopsin","rhodopsin","视紫红质","noun","A light-sensitive pigment in the eye's rod cells that helps us see in dim light.","From Greek rhodon, \"rose\", + opsis, \"sight\"."],["opsin","opsin","视蛋白","noun","A protein in the eye that joins with a light-absorbing molecule to form visual pigments like rhodopsin.","From Greek opsis, \"sight\"."],["infinitesimal","infinitesimal","极微小的；无穷小的","adjective","Extremely small; in mathematics, smaller than any measurable amount.","From Latin infinitus, modelled on centesimal."],["oddity","oddity","奇特的人或事物；古怪","noun","A strange or unusual person, thing, or quality.","From odd."],["archaea","archaea","古细菌；古菌","noun","Single-celled organisms that look like bacteria but form their own domain of life, often living in extreme places.","From Greek arkhaios, \"ancient\"."],["forebear","forebear","祖先","noun","An ancestor.","fore, \"before\", + bear, \"one who is\"."],["lipid","lipid","脂质","noun","Any of a group of fatty or oily substances in living things, including fats and oils.","From Greek lipos, \"fat\"."],["jainism","Jainism","耆那教","noun","An ancient Indian religion that teaches non-violence toward all living beings.","From Sanskrit jina, \"conqueror\"."],["cradling","cradling","轻柔地抱着；呵护","verb","Holding someone or something gently and protectively.","From cradle, from Old English cradol."],["phantasmal","phantasmal","幽灵般的；幻影的","adjective","Like a ghost or phantom; dreamlike and unreal.","From Greek phantasma, \"apparition\"."],["insinuate","insinuate","暗示（不好的事）；悄悄渗入","verb","To suggest something unpleasant indirectly; also, to move oneself gradually into a position.","From Latin insinuare, \"to wind one's way in\"."],["hoofbeat","hoofbeat","蹄声","noun","The sound of a horse's or other animal's hoof striking the ground.","hoof + beat."],["paradigm","paradigm","范式；典范","noun","A typical example or model, or a set of ideas that shapes how people think about something.","From Greek paradeigma, \"pattern\"."],["abducens nerve","abducens nerve","外展神经","noun","The sixth cranial nerve, which controls the muscle that moves the eye outward.","From Latin abducere, \"to lead away\"."],["abducens","abducens","外展神经（的）","noun","Short name for the abducens nerve, which turns the eyeball outward.","Latin, \"leading away\"."],["cranial","cranial","颅骨的；头部的","adjective","Relating to the skull or the head.","From Medieval Latin cranium, from Greek kranion, \"skull\"."],["shred","shred","碎片；撕碎","noun","A small, narrow piece torn or cut from something; as a verb, to tear into strips.","From Old English scrēade."],["rectus","rectus","直肌","noun","Any of several straight muscles, such as the eye muscles or the abdominal muscle.","Latin for \"straight\"."],["bulge","bulge","鼓起；凸出","verb","To swell outward; as a noun, a rounded swelling.","From Old French boulge, \"leather bag\"."],["pons","pons","桥脑；脑桥","noun","The part of the brainstem that links the brain to the spinal cord and cerebellum.","Latin for \"bridge\"."],["rustic","rustic","乡村的；质朴的","adjective","Relating to the countryside; simple and plain in a charming way.","From Latin rusticus, from rus, \"country\"."],["transposed","transposed","调换的；移调的","verb","Moved or swapped into a different order or position; in music, changed to a different key.","From Latin transponere, \"to place across\"."],["latent","latent","潜在的；潜伏的","adjective","Present but hidden or not yet active.","From Latin latere, \"to lie hidden\"."],["requiem","requiem","安魂曲；追悼仪式","noun","A Mass or musical work for the dead.","From Latin requiem, \"rest\", the first word of the Mass for the dead."],["clutched","clutched","紧握的","verb","Held tightly in the hand or arms.","From Old English clyccan."],["twinge","twinge","一阵剧痛；一阵内疚","noun","A sudden, sharp pain, or a sudden pang of emotion such as guilt.","From Old English twengan, \"to pinch\"."],["moony","moony","恍惚出神的；多愁善感的","adjective","Dreamy and distracted, as if lost in thought; also, shaped like the moon.","From moon."],["gouge","gouge","凿；挖出；凿子","verb","To cut or scoop out roughly, leaving a groove or hole.","From Late Latin gubia, a kind of chisel."],["din","din","喧嚣；嘈杂声","noun","A loud, continuous, unpleasant noise.","From Old English dyne."],["tumult","tumult","骚乱；喧闹","noun","A loud, confused noise or disorder made by a crowd; also, inner turmoil.","From Latin tumultus."],["mucousy","mucousy","黏糊糊的；多黏液的","adjective","Covered with or full of mucus; slimy.","Informal adjective from mucous."],["defiance","defiance","违抗；蔑视","noun","Open resistance or disobedience to authority or rules.","From Old French defier, \"to challenge\"."],["cystic fibrosis","cystic fibrosis","囊性纤维化","noun","An inherited disease that makes the body produce thick, sticky mucus, mainly harming the lungs and digestion.","Named for the cysts and fibrous tissue found in the pancreas."],["amygdala","amygdala","杏仁核","noun","An almond-shaped part of the brain involved in emotions such as fear.","From Greek amygdalē, \"almond\"."],["cauldron","cauldron","大锅","noun","A large, deep pot for boiling, often linked in stories with witches.","From Latin caldarium, \"hot bath\"."],["pilings","pilings","桩；桩基","noun","Heavy posts driven into the ground or seabed to support a structure.","From pile, from Latin pilum, \"javelin\"."],["rhetorical","rhetorical","修辞的；夸夸其谈的","adjective","Relating to persuasive speech or writing; sometimes, meant for effect rather than to be answered, as in a rhetorical question.","From Greek rhētōr, \"public speaker\"."],["epistle","epistle","书信；（圣经）使徒书信","noun","A letter, especially a formal or literary one, such as those in the New Testament.","From Greek epistolē, \"message\"."],["sermon","sermon","讲道；说教","noun","A religious talk given in church; also, a long, moralising lecture.","From Latin sermo, \"talk\"."],["depraved","depraved","堕落的；道德败坏的","adjective","Morally corrupt or wicked.","From Latin depravare, \"to distort\"."],["pedophiles","pedophiles","恋童癖者","noun","Plural of pedophile: adults who are sexually attracted to children.","From Greek pais, \"child\", + philos, \"loving\"."],["battered","battered","受虐的；破损的","adjective","Injured by repeated blows or abuse; also, worn and damaged.","From batter, from Latin battuere, \"to beat\"."],["unravel","unravel","解开；拆散；查明","verb","To undo threads or knitting; also, to solve or make clear something complicated.","un- + ravel, \"to tangle\"."],["prognosis","prognosis","预后；病情预测","noun","A forecast of how a disease or situation is likely to develop.","From Greek prognōsis, \"foreknowledge\"."],["falsity","falsity","虚假；不真实","noun","The quality of being untrue or false.","From Latin falsitas."],["synchrony","synchrony","同步；同时发生","noun","The state of happening or moving at the same time.","From Greek syn, \"together\", + khronos, \"time\"."],["granaries","granaries","谷仓","noun","Plural of granary: buildings where grain is stored.","From Latin granarium, from granum, \"grain\"."],["abscess","abscess","脓肿","noun","A swollen, painful pocket of pus caused by infection.","From Latin abscessus, \"a going away\", from the belief that pus carried disease away."],["fore","fore","前面的；船头","adjective","Situated at or toward the front, especially of a ship.","From Old English fore."],["malevolence","malevolence","恶意；恶毒","noun","The wish to harm others; ill will.","From Latin male, \"badly\", + volens, \"wishing\"."],["insinuated","insinuated","暗示过；悄悄渗入过","verb","Past tense of insinuate: suggested something unpleasant indirectly, or worked oneself gradually in.","From Latin insinuare."],["crusty","crusty","有硬皮的；脾气暴躁的","adjective","Having a hard outer layer; also, easily irritated and blunt.","From crust, from Latin crusta."],["chloroplast","chloroplast","叶绿体","noun","The part of a plant cell that contains chlorophyll and carries out photosynthesis.","From Greek khlōros, \"green\", + plastos, \"formed\"."],["epilepsy","epilepsy","癫痫","noun","A brain disorder that causes repeated seizures.","From Greek epilēpsia, \"a seizure\"."],["cytology","cytology","细胞学","noun","The scientific study of cells.","From Greek kytos, \"hollow vessel, cell\", + -logia."],["stealth","stealth","悄悄行动；隐秘","noun","Cautious, quiet movement meant to avoid being noticed.","From steal."],["incessance","incessance","持续不停；不间断","noun","The state of continuing without pause.","From incessant, from Latin incessans."],["excruciating","excruciating","剧痛的；难以忍受的","adjective","Extremely painful, physically or mentally.","From Latin excruciare, \"to torture\", from crux, \"cross\"."],["vacillating","vacillating","犹豫不决的；摇摆不定的","adjective","Wavering between different opinions or choices.","From Latin vacillare, \"to sway\"."],["squelch","squelch","压制；使沉默；发出咯吱声","verb","To silence or crush something; also, to make a wet sucking sound.","Imitative of a wet sound."],["misnomer","misnomer","误称；用词不当","noun","A wrong or unsuitable name for something.","From Old French mesnommer, \"to misname\"."],["impartial","impartial","不偏不倚","adjective","Fair and not favouring one side over another.","im- \"not\" + partial."],["scurvy","scurvy","坏血病","noun","A disease caused by a lack of vitamin C, causing weakness and bleeding gums.","From scurvy, \"scabby\", related to scurf."],["treacherous","treacherous","背信弃义的；危险的","adjective","Guilty of betrayal; also, dangerous or unreliable, like treacherous roads.","From Old French trechier, \"to cheat\"."],["stutter","stutter","口吃","verb","To speak with repeated sounds or pauses; as a noun, a speech disorder with such repetitions.","From dialect stut, of Germanic origin."],["discourse","discourse","话语；论述","noun","Written or spoken communication; also, a formal discussion or speech.","From Latin discursus, \"running about\"."],["anvil","anvil","铁砧；砧骨","noun","A heavy iron block on which metal is hammered; also, a tiny bone in the middle ear.","From Old English anfilt."],["stye","stye","麦粒肿；针眼","noun","A small, painful swelling on the eyelid caused by infection.","From Old English stīgend."],["petrified","petrified","石化的；吓呆的","adjective","Turned to stone; also, so frightened that one cannot move.","From Greek petra, \"rock\"."],["rump","rump","臀部；尾部","noun","The hind part of an animal, or a person's buttocks.","Probably from Scandinavian."],["lurk","lurk","潜伏；潜藏","verb","To wait hidden, often with bad intentions.","Middle English lurken, probably Scandinavian."],["scuffle","scuffle","扭打；混战","noun","A short, confused fight or struggle.","Probably Scandinavian, related to shove."],["cannibalistic","cannibalistic","食人的；同类相食的","adjective","Eating the flesh of one's own kind.","From Spanish caníbal, from the Carib people."],["trotting","trotting","小跑；快步走","verb","Moving at a pace between walking and running.","From Old French troter."],["palindrome","palindrome","回文","noun","A word or phrase that reads the same forwards and backwards, like \"level\".","From Greek palindromos, \"running back again\"."],["imperative","imperative","必要的；紧急的；祈使的","adjective","Very important or urgent; in grammar, expressing a command.","From Latin imperare, \"to command\"."],["formidable","formidable","强大的；令人敬畏的","adjective","Inspiring fear or respect through size, strength, or difficulty.","From Latin formidare, \"to fear\"."],["rift","rift","裂缝；裂痕；分歧","noun","A crack or split; also, a serious disagreement between people.","From Scandinavian, related to rive, \"to tear\"."],["boar","boar","野猪；公猪","noun","A wild pig, or an uncastrated male pig.","From Old English bār."],["vindictive","vindictive","报复心强的；怀恨的","adjective","Wanting revenge; spiteful.","From Latin vindicta, \"revenge\"."],["anarchist","anarchist","无政府主义者","noun","A person who believes there should be no government or rulers.","From Greek anarkhia, \"without a ruler\"."],["snug","snug","舒适温暖的；贴身的","adjective","Warm, cosy, and comfortable; also, fitting closely.","Probably from Scandinavian or Dutch."],["caterwaul","caterwaul","（猫）凄厉尖叫；刺耳的声音","verb","To make a shrill howling sound like cats fighting.","cat + Middle English waul, \"to wail\"."],["rackety","rackety","喧闹的；吵闹的","adjective","Making a lot of loud noise.","From racket, a loud noise."],["inviscid","inviscid","无黏性的","adjective","Having no viscosity, so a fluid flows without internal friction.","in- \"not\" + viscid, \"sticky\"."],["parsimonious","parsimonious","吝啬的；极度节俭的","adjective","Very unwilling to spend money or use resources.","From Latin parsimonia, \"thrift\"."],["conceit","conceit","自负；自夸","noun","Too high an opinion of oneself; also, an imaginative comparison in poetry.","From conceive."],["culmination","culmination","顶点；高潮","noun","The highest or final point of something, after a long development.","From Latin culmen, \"summit\"."],["incessant","incessant","持续不断的","adjective","Continuing without pause, often annoyingly.","From Latin incessans, \"unceasing\"."],["tremor","tremor","颤抖；轻微地震","noun","A slight shaking movement, of the body or the earth.","From Latin tremere, \"to tremble\"."],["serendipity","serendipity","意外发现美好事物的运气；机缘巧合","noun","The luck of finding something good by chance.","Coined by Horace Walpole in 1754 from the fairy tale \"The Three Princes of Serendip\"."],["putative","putative","推定的；公认的","adjective","Generally thought or assumed to be something, though not proven.","From Latin putare, \"to think\"."],["cohorts","cohorts","一群人；同龄群；队列","noun","Plural of cohort: groups of people who share a characteristic, or supporters.","From Latin cohors, a unit of soldiers."],["mitochondrial","mitochondrial","粒线体的","adjective","Relating to mitochondria, the parts of a cell that produce energy.","From Greek mitos, \"thread\", + khondrion, \"small grain\"."],["ribosome","ribosome","核糖体","noun","A tiny structure in cells that builds proteins.","ribo-, from ribonucleic acid, + Greek sōma, \"body\"."],["neutrino","neutrino","微中子","noun","A tiny particle with almost no mass that rarely interacts with matter.","Italian, \"little neutral one\", named by Enrico Fermi."],["versatile","versatile","多才多艺的；多用途的","adjective","Able to adapt to many different uses or activities.","From Latin versare, \"to turn\"."],["rung","rung","（梯子的）横档；等级","noun","A step of a ladder; also, a level in a hierarchy.","From Old English hrung."],["spondylolisthesis","spondylolisthesis","脊椎滑脱","noun","A condition in which one vertebra slips forward over the one below it.","From Greek spondylos, \"vertebra\", + olisthanein, \"to slip\"."],["herniated","herniated","疝气的；椎间盘突出的","adjective","Bulging through a weakness in the surrounding tissue, as a herniated disc in the spine.","From Latin hernia, \"rupture\"."],["pensive","pensive","沉思的；忧思的","adjective","Deeply or sadly thoughtful.","From French penser, \"to think\"."],["predispose","predispose","使易于；使倾向于","verb","To make someone more likely to have or do something, such as an illness.","pre- + dispose."],["misconstrue","misconstrue","误解","verb","To interpret wrongly.","mis- + construe, from Latin construere, \"to build\"."],["padparadscha","padparadscha","帕帕拉恰（莲花刚玉）","noun","A rare pinkish-orange sapphire, named for the colour of a lotus blossom.","From Sinhalese padmarāga, \"lotus colour\"."],["bawdy","bawdy","粗俗下流的","adjective","Dealing with sex in a humorous, crude way.","From bawd, \"a brothel keeper\"."],["comeuppance","comeuppance","应得的惩罚；报应","noun","A punishment or fate that someone deserves.","From \"come up\", as in being called to account."],["desperado","desperado","亡命之徒；暴徒","noun","A reckless criminal, especially in old stories of the American West.","Pseudo-Spanish form of desperate."],["glad-handing","glad-handing","热情寒暄；虚情假意地握手问候","noun","Warm, friendly greeting, often insincere, especially by politicians.","From glad hand, an eager handshake."],["brandishing","brandishing","挥舞（武器）","verb","Waving something, especially a weapon, in a threatening or proud way.","From Old French brandir, from brand, \"sword\"."],["apparition","apparition","幽灵；幻影","noun","A ghost or ghostlike figure that suddenly appears.","From Latin apparere, \"to appear\"."],["flinging pebbles","flinging pebbles","扔小石子","phrase","Throwing small stones with force.","fling from Old Norse flengja."],["peddler","peddler","小贩；兜售者","noun","A person who travels about selling small goods.","From Middle English ped, \"basket\"."],["footloose","footloose","自由自在的；无拘无束的","adjective","Free to go or do as one likes.","foot + loose."],["clamorous","clamorous","吵闹的；喧嚷的","adjective","Making a loud and confused noise; loudly demanding.","From Latin clamor, \"shout\"."],["acceded","acceded","同意了；就任了","verb","Agreed to a request or demand; also, took on a position of power.","From Latin accedere, \"to come to\"."],["skimpy","skimpy","不足的；吝啬的；（衣服）暴露的","adjective","Too small in amount or size; of clothing, covering little of the body.","From dialect skimp, \"scanty\"."],["blight","blight","枯萎病；祸害","noun","A plant disease; also, something that spoils or damages.","Origin uncertain."],["lax","lax","松懈的；不严格的","adjective","Not strict or careful enough; loose.","From Latin laxus, \"loose\"."],["bonhomie","bonhomie","和蔼；亲切","noun","Cheerful, friendly good nature.","French, from bonhomme, \"good fellow\"."],["hordes","hordes","大群；一大帮","noun","Large, often unruly crowds or groups.","From Turkish ordu, \"camp\"."],["asphalt","asphalt","沥青","noun","A black, sticky substance mixed with stones to pave roads.","From Greek asphaltos."],["subvert","subvert","颠覆；破坏","verb","To undermine or overthrow an authority or system from within.","From Latin subvertere, \"to turn upside down\"."],["poignant","poignant","令人心酸的；深刻动人的","adjective","Evoking a sharp feeling of sadness or tenderness.","From Latin pungere, \"to prick\"."],["ellipsoid","ellipsoid","椭球；椭球体","noun","A solid shape like a stretched or squashed sphere.","ellipse + -oid, \"shaped like\"."],["obliteration","obliteration","消除；彻底毁灭","noun","The act of wiping out or destroying completely.","From Latin obliterare, \"to erase\"."],["dermatologist","dermatologist","皮肤科医生","noun","A doctor who specialises in skin conditions.","From Greek derma, \"skin\", + -logia."],["maisonette","maisonette","（占两层的）小住宅；公寓套房","noun","A small house, or a flat on two floors of a larger building.","French, \"little house\"."],["alkaline","alkaline","碱性的","adjective","Having a pH above 7; the opposite of acidic.","From Arabic al-qily, \"calcined ashes\"."],["reverie","reverie","幻想；白日梦","noun","A pleasant daydream or state of dreamy thought.","From French rêver, \"to dream\"."],["bravado","bravado","虚张声势；逞强","noun","A bold show of courage meant to impress, often hiding fear.","From Spanish bravada."],["grubby","grubby","肮脏的；邋遢的","adjective","Dirty or grimy.","From grub, an insect larva."],["bustled","bustled","忙乱；匆匆忙忙","verb","Moved or worked busily and energetically.","Perhaps from obsolete buskle."],["heap","heap","堆；大量","noun","A pile of things; also, a large amount.","From Old English hēap."],["mycelial","mycelial","菌丝的","adjective","Relating to mycelium, the threadlike network of a fungus.","From Greek mykēs, \"fungus\"."],["epithelium","epithelium","上皮组织","noun","The thin layer of cells covering body surfaces and lining organs.","Modern Latin, from Greek epi, \"upon\", + thēlē, \"nipple\"."],["spindly","spindly","细长而脆弱的","adjective","Long, thin, and weak-looking.","From spindle."],["promiscuous","promiscuous","淫乱的；滥交的；混杂的","adjective","Having many casual sexual partners; also, made up of mixed, random things.","From Latin promiscuus, \"mixed\"."],["mead","mead","蜂蜜酒；草地","noun","An alcoholic drink made from fermented honey; also, a poetic word for meadow.","From Old English medu."],["bafflement","bafflement","困惑；迷惑","noun","A state of being completely puzzled.","From baffle."],["auspicious","auspicious","吉祥的；吉利的","adjective","Suggesting a good chance of success; favourable.","From Latin auspicium, \"bird-watching for omens\"."],["sterile","sterile","无菌的；不育的；贫瘠的","adjective","Free from bacteria; unable to produce offspring or crops.","From Latin sterilis, \"barren\"."],["igneous","igneous","火成的","adjective","Of rock, formed from cooled molten magma or lava.","From Latin ignis, \"fire\"."],["snub","snub","冷落；怠慢","verb","To treat someone with deliberate coldness or ignore them rudely.","From Old Norse snubba, \"to scold\"."],["sulphuret","sulphuret","硫化物（旧称）","noun","An old name for a sulphide, a compound of sulphur with another element.","From sulphur."],["trachea","trachea","气管","noun","The windpipe, the tube that carries air from the throat to the lungs.","From Greek trakheia artēria, \"rough artery\"."],["colosseum","Colosseum","罗马竞技场；大圆形竞技场","noun","The huge ancient amphitheatre in Rome where gladiators fought.","From Latin colosseus, \"gigantic\"."],["synovial","synovial","滑膜的；滑液的","adjective","Relating to the fluid that lubricates joints, or the membrane that makes it.","Coined by Paracelsus, from Greek syn, \"with\", + Latin ovum, \"egg\"."],["lumbar","lumbar","腰部的","adjective","Relating to the lower part of the back.","From Latin lumbus, \"loin\"."],["genomes","genomes","基因组","noun","Plural of genome: the complete set of genetic material of an organism.","gene + chromosome."],["scant","scant","不足的；少量的","adjective","Barely enough or too little.","From Old Norse skamt, \"short\"."],["defiant","defiant","反抗的；挑衅的","adjective","Openly resisting or challenging authority.","From French défier, \"to challenge\"."],["detrimental","detrimental","有害的","adjective","Causing harm or damage.","From Latin detrimentum, \"loss\"."],["diffuse","diffuse","扩散；散布的","verb","To spread out widely; as an adjective, spread out and not concentrated.","From Latin diffundere, \"to pour out\"."],["cytoplasm","cytoplasm","细胞质","noun","The jelly-like material inside a cell, outside the nucleus.","From Greek kytos, \"cell\", + plasma, \"something moulded\"."],["nitric acid","nitric acid","硝酸","noun","A strong, corrosive acid used to make fertilisers and explosives.","From nitre, saltpetre."],["conversely","conversely","相反地；反之","adverb","In an opposite way; introducing a statement that reverses the previous one.","From Latin conversus, \"turned around\"."],["baffled","baffled","困惑的","adjective","Completely puzzled or confused.","From baffle."],["monomer","monomer","单体","noun","A small molecule that can join with others to form a polymer.","Greek mono-, \"single\", + -mer, \"part\"."],["harbinger","harbinger","先兆；预告者","noun","A person or thing that signals that something is about to happen.","From Old French herbergere, one who finds lodging ahead of an army."],["cleavage","cleavage","分裂；劈开","noun","The act of splitting; in biology, the division of a fertilised egg into cells.","From cleave, \"to split\"."],["laxity","laxity","松懈；不严格","noun","A lack of strictness or care.","From Latin laxus, \"loose\"."],["inhibition","inhibition","抑制；拘谨","noun","A feeling that holds back free action or expression; also, the slowing of a process.","From Latin inhibere, \"to restrain\"."],["necroptosis","necroptosis","坏死性凋亡","noun","A programmed form of cell death that resembles necrosis.","Greek nekros, \"dead\", + ptōsis, \"falling\"."],["cascade","cascade","小瀑布；一连串","noun","A small waterfall; also, a series of events each triggering the next.","From Italian cascata, from cascare, \"to fall\"."],["oarsmen","oarsmen","划桨手","noun","Plural of oarsman: people who row a boat.","oar + man."],["adipose","adipose","脂肪的；肥胖的","adjective","Relating to or made of body fat.","From Latin adeps, \"fat\"."],["pancreas","pancreas","胰脏","noun","The gland behind the stomach that makes digestive enzymes and hormones such as insulin.","From Greek pankreas, \"all flesh\"."],["discrete","discrete","分离的；不连续的","adjective","Separate and distinct.","From Latin discretus, \"separated\"."],["microbiota","microbiota","微生物群","noun","The community of microorganisms living in a particular place, such as the gut.","micro- + Greek biōtos, \"life\"."],["sequestered","sequestered","隔离的；僻静的；被扣押的","adjective","Isolated or hidden away; also, taken and held, as carbon is sequestered.","From Latin sequestrare, \"to place in safekeeping\"."],["eventuality","eventuality","可能发生的事；不测事件","noun","A possible event, especially an unwelcome one.","From eventual."],["cardiac arrest","cardiac arrest","心脏骤停","noun","A sudden stop of the heart's beating.","cardiac from Greek kardia, \"heart\"."],["articular","articular","关节的","adjective","Relating to the joints of the body.","From Latin articulus, \"small joint\"."],["photoelectric","photoelectric","光电的","adjective","Relating to electricity produced or affected by light.","photo- \"light\" + electric."],["asymptotically","asymptotically","渐近地","adverb","Approaching a line or value ever more closely without quite reaching it.","From Greek asymptōtos, \"not falling together\"."],["defecatory","defecatory","排便的","adjective","Relating to the passing of waste from the bowels.","From Latin defaecare, \"to cleanse\"."],["colorectal","colorectal","结直肠的","adjective","Relating to the colon and rectum.","colon + rectal."],["metagenome","metagenome","宏基因组","noun","All the genetic material recovered from a whole community of microorganisms.","meta- + genome."],["fecal","fecal","粪便的","adjective","Relating to faeces, solid body waste.","From Latin faex, \"dregs\"."],["nucleation","nucleation","成核；核化","noun","The first step in forming crystals, droplets, or bubbles around a tiny centre.","From nucleus."],["electrodes","electrodes","电极","noun","Plural of electrode: conductors through which electric current enters or leaves something.","electro- + Greek hodos, \"way\"."],["trudge","trudge","跋涉；步履艰难地走","verb","To walk slowly and with heavy, tired steps.","Origin unknown; first recorded in the 16th century."],["frugal","frugal","节俭的","adjective","Careful with money and resources; not wasteful.","From Latin frugalis."],["miscanthus","Miscanthus","芒草；芒属","noun","A genus of tall ornamental and energy grasses, including silver grass.","From Greek miskhos, \"stalk\", + anthos, \"flower\"."],["rickety","rickety","摇摇晃晃的；不稳固的","adjective","Likely to collapse or break; unsteady.","From rickets, the bone disease."],["crevice","crevice","裂缝；裂隙","noun","A narrow crack in rock or a wall.","From Old French crevace, from crever, \"to burst\"."],["cnidarian","cnidarian","刺胞动物","noun","An animal such as a jellyfish, coral, or sea anemone, with stinging cells.","From Greek knidē, \"nettle\"."],["sessile","sessile","固着的；无柄的","adjective","Fixed in one place, like barnacles; in plants, attached directly without a stalk.","From Latin sessilis, \"sitting\"."],["mollusk","mollusk","软体动物","noun","An invertebrate with a soft body, often in a shell, such as a snail, clam, or octopus.","From Latin molluscus, \"soft\"."],["fain","fain","欣然；乐意（古语）","adverb","Gladly or willingly, an old-fashioned word.","From Old English fægen, \"glad\"."],["cartilage","cartilage","软骨","noun","Firm, flexible tissue in the body, as in the nose and ears.","From Latin cartilago."],["proteome","proteome","蛋白质组","noun","The complete set of proteins made by a cell or organism.","protein + genome."],["phosphorus","phosphorus","磷","noun","A chemical element essential to life, found in bones and DNA.","From Greek phōsphoros, \"light-bearing\"."],["nucleotide","nucleotide","核苷酸","noun","The building block of DNA and RNA.","From nucleus."],["chromatin","chromatin","染色质","noun","The material of chromosomes, made of DNA and proteins.","From Greek khrōma, \"colour\"."],["promiscuously","promiscuously","滥交地；混杂地","adverb","In a promiscuous or indiscriminate way.","From promiscuous."],["xenon","xenon","氙","noun","A rare, inert gas used in some lamps and lasers.","From Greek xenon, \"strange\"."],["isosceles trapezoid","isosceles trapezoid","等腰梯形","noun","A trapezoid whose two non-parallel sides are equal in length.","isosceles from Greek, \"equal legs\"."],["vigesimal","vigesimal","二十进制的","adjective","Relating to a counting system based on twenty.","From Latin vigesimus, \"twentieth\"."],["decimal","decimal","十进制；小数","adjective","Relating to a number system based on ten, or to tenths.","From Latin decimus, \"tenth\"."],["quadratic","quadratic","二次的；平方的","adjective","Involving the square of an unknown, as in a quadratic equation.","From Latin quadratus, \"square\"."],["papyrus","papyrus","纸莎草；莎草纸","noun","A reed-like plant, and the paper-like writing material made from it in ancient Egypt.","From Greek papyros."],["quid pro quo","quid pro quo","交换条件；以物易物","noun","A favour or thing given in return for something else.","Latin, \"something for something\"."],["relinquish","relinquish","放弃；交出","verb","To give up or let go of something, often reluctantly.","From Latin relinquere, \"to leave behind\"."],["pique","pique","激怒；引起（兴趣）","verb","To irritate or wound someone's pride; also, to arouse curiosity.","From French piquer, \"to prick\"."],["fiddle","fiddle","小提琴；胡乱摆弄","noun","A violin, especially in folk music; as a verb, to fidget or tamper with something.","From Old English fithele."],["twitch","twitch","抽动；抽搐","verb","To make a sudden, small, jerky movement.","Middle English twicchen."],["fidget","fidget","坐立不安；烦躁地动来动去","verb","To make small, restless movements, especially from nervousness.","From obsolete fidge, \"to twitch\"."],["diminutive","diminutive","极小的；娇小的","adjective","Very small.","From Latin deminuere, \"to lessen\"."],["loathsome","loathsome","令人厌恶的","adjective","Causing disgust or hatred.","From loathe."],["adrenalised","adrenalised","肾上腺素激增的；亢奋的","adjective","Filled with adrenaline; excited and energised (British spelling).","From adrenaline, named for the adrenal glands."],["animated","animated","生气勃勃的；动画的","adjective","Full of life and energy; also, made to move as in cartoons.","From Latin animare, \"to give life\"."],["boisterous","boisterous","喧闹的；活泼吵闹的","adjective","Noisy, energetic, and cheerful.","Middle English boistous, \"rough\"."],["sweltering","sweltering","闷热的","adjective","Uncomfortably hot and humid.","From swelter, from Old English sweltan, \"to die\"."],["scorching","scorching","灼热的；炎热的","adjective","Extremely hot.","From scorch."],["thrifty","thrifty","节俭的","adjective","Careful and sensible with money.","From thrive."],["crafty","crafty","狡猾的","adjective","Clever at deceiving people.","From craft, originally \"skill\"."],["unilateralism","unilateralism","单边主义","noun","The policy of acting alone, without agreement from other countries.","uni- \"one\" + lateral, \"side\"."],["lucid","lucid","清晰的；头脑清楚的","adjective","Easy to understand; also, able to think clearly.","From Latin lucidus, \"bright\"."],["hurtle","hurtle","猛冲；飞驰","verb","To move at great speed, often in an uncontrolled way.","From hurt, originally \"to dash\"."],["blistering","blistering","酷热的；猛烈的；严厉的","adjective","Extremely hot, fast, or harsh.","From blister."],["ironclad","ironclad","铁定的；无懈可击的","adjective","Impossible to change or break, like a rule or agreement; also, covered with iron.","iron + clad, \"clothed\"."],["salamander","salamander","蝾螈；火蜥蜴","noun","An amphibian that looks like a lizard; in legend, a creature that lives in fire.","From Greek salamandra."],["railed","railed","怒骂；责骂","verb","Complained or protested bitterly.","From French railler, \"to mock\"."],["bout","bout","一阵；一场（比赛、疾病）","noun","A short period of activity or illness; also, a boxing or wrestling match.","From obsolete bought, \"bend\"."],["anemia","anemia","贫血","noun","A condition in which the blood lacks enough healthy red blood cells (British spelling: anaemia).","From Greek anaimia, \"lack of blood\"."],["sickle","sickle","镰刀","noun","A curved blade on a short handle, used for cutting crops.","From Latin secula."],["ubiquitous","ubiquitous","无处不在的","adjective","Present everywhere at the same time.","From Latin ubique, \"everywhere\"."],["iguana","iguana","鬣蜥","noun","A large tropical lizard with a spiny crest along its back.","From Spanish, from Taíno iwana."],["shoal","shoal","浅滩；鱼群","noun","A shallow area in water; also, a large group of fish.","From Old English sceald, \"shallow\"."],["meteor","meteor","流星","noun","A streak of light made by a space rock burning up in the atmosphere.","From Greek meteōron, \"thing in the air\"."],["lullaby","lullaby","摇篮曲","noun","A gentle song sung to send a child to sleep.","From lull."],["hyena","hyena","鬣狗","noun","A doglike African and Asian carnivore known for its laughing call.","From Greek hyaina."],["australopithecus","Australopithecus","南方古猿","noun","An extinct genus of early human ancestors that lived in Africa.","From Latin australis, \"southern\", + Greek pithēkos, \"ape\"."],["quinoa","quinoa","藜麦","noun","A grain-like seed from the Andes, rich in protein.","From Quechua kinua."],["sill","sill","窗台；门槛","noun","A shelf at the bottom of a window, or the bottom of a doorway.","From Old English syll."],["nook","nook","角落；隐蔽处","noun","A small, quiet corner or recess.","Middle English nok, origin uncertain."],["cranny","cranny","裂缝；缝隙","noun","A small, narrow crack.","From Old French cran, \"notch\"."],["hobnob","hobnob","交往；亲近","verb","To spend time socialising with someone, often someone rich or important.","From old phrase hob or nob, \"give and take\"."],["cranky","cranky","脾气坏的；易怒的","adjective","Bad-tempered and irritable.","From crank."],["crotchety","crotchety","脾气古怪的；爱抱怨的","adjective","Irritable and hard to please, especially of older people.","From crotchet, \"whim\"."],["gallop","gallop","（马）疾驰；飞奔","verb","To run at the fastest pace, as a horse does.","From Old French galoper."],["homologous","homologous","同源的","adjective","Having the same origin or structure, as organs in different species or paired chromosomes.","From Greek homologos, \"agreeing\"."],["heterozygous","heterozygous","杂合的","adjective","Having two different versions (alleles) of a gene.","hetero- \"different\" + zygous, from Greek zygon, \"yoke\"."],["equestrian","equestrian","马术的；骑马的","adjective","Relating to horse riding; as a noun, a skilled rider.","From Latin equus, \"horse\"."],["benign","benign","良性的；和善的","adjective","Gentle and kind; of a tumour, not cancerous or harmful.","From Latin benignus, \"kind\"."],["anesthesia","anesthesia","麻醉","noun","Loss of feeling, especially pain, often induced for surgery (British spelling: anaesthesia).","From Greek anaisthēsia, \"lack of sensation\"."],["chordate","chordate","脊索动物","noun","An animal with a notochord, such as fish, birds, and mammals.","From Latin chorda, \"cord\"."],["motile","motile","能动的；可移动的","adjective","Able to move on its own.","From Latin motus, \"motion\"."],["branchiopoda","Branchiopoda","鳃足纲（如丰年虾、水蚤）","noun","A class of small crustaceans, such as brine shrimp and water fleas, with gill-like legs.","From Greek brankhia, \"gills\", + pous, \"foot\"."],["sorcerer","sorcerer","巫师；术士","noun","A person who practises magic, especially black magic.","From Old French sorcier, from Latin sors, \"fate\"."],["hysterectomy","hysterectomy","子宫切除术","noun","Surgery to remove the uterus.","From Greek hystera, \"uterus\", + -ektomia, \"cutting out\"."],["vasectomy","vasectomy","输精管切除术","noun","Surgery that cuts the tubes carrying sperm, as a form of male sterilisation.","From Latin vas, \"vessel\", + Greek -ektomia."],["glycation","glycation","糖化","noun","The bonding of sugar molecules to proteins or fats without enzymes.","From glucose."],["advanced glycation end products","advanced glycation end products","晚期糖化终产物","noun","Harmful compounds formed when sugars bond to proteins or fats, linked to ageing and diabetes.","Abbreviated AGEs."],["patriarch","patriarch","族长；家长；元老","noun","The male head of a family or tribe; also, a respected older man.","From Greek patriarkhēs."],["somatic","somatic","身体的；体细胞的","adjective","Relating to the body, especially as distinct from the mind or from reproductive cells.","From Greek sōma, \"body\"."],["heritable","heritable","可遗传的","adjective","Able to be passed from parents to offspring.","From Old French heriter, \"to inherit\"."],["phenotype","phenotype","表现型","noun","The observable traits of an organism, shaped by genes and environment.","From Greek phainein, \"to show\", + typos, \"type\"."],["sanguine","sanguine","乐观的；红润的","adjective","Optimistic and cheerful; also, having a reddish complexion.","From Latin sanguis, \"blood\", once linked to a cheerful temperament."],["nuance","nuance","细微差别","noun","A subtle difference in meaning, feeling, colour, or expression.","From French nuer, \"to shade\"."],["synonymous","synonymous","同义的；等同的","adjective","Having the same or nearly the same meaning; also, closely associated with something.","From Greek synōnymos."],["exodus","Exodus","大批离开；出埃及记","noun","A mass departure of people; also, the second book of the Bible.","From Greek exodos, \"a going out\"."],["reprehensible","reprehensible","应受谴责的","adjective","Deserving blame or criticism.","From Latin reprehendere, \"to rebuke\"."],["lump","lump","块；肿块","noun","A solid piece of no definite shape; also, a swelling.","Middle English, probably Scandinavian."],["numeracy","numeracy","计算能力；数学素养","noun","The ability to understand and work with numbers.","From numeral, modelled on literacy."],["surreal","surreal","超现实的；离奇的","adjective","Strange and dreamlike, as in a dream.","Back-formation from surrealism."],["billowing","billowing","翻腾的；鼓起的","adjective","Swelling or rolling like waves, clouds, or sails.","From billow, from Old Norse bylgja, \"wave\"."],["inertia","inertia","惯性；惰性","noun","The tendency of an object to stay still or keep moving; also, a lack of energy to act.","Latin, \"lack of skill, idleness\"."],["axiom","axiom","公理；自明之理","noun","A statement accepted as true without proof, used as a starting point for reasoning.","From Greek axiōma, \"what is worthy\"."],["cannabis","cannabis","大麻","noun","A plant whose products include hemp and marijuana.","From Greek kannabis."],["overt","overt","公开的；明显的","adjective","Done openly, not hidden.","From Old French overt, \"open\"."],["tug","tug","用力拉；拖船","verb","To pull hard; as a noun, a hard pull, or a tugboat.","Middle English toggen."],["shackle","shackle","镣铐；束缚","noun","A metal ring for fastening a prisoner's wrists or ankles; also, a restraint.","From Old English sceacul."],["belch","belch","打嗝；喷出","verb","To let gas out noisily from the stomach; also, to give out smoke or flames.","From Old English bealcan."],["ruminants","ruminants","反刍动物","noun","Hoofed animals such as cows, sheep, and deer that chew cud.","From Latin ruminare, \"to chew cud\"."],["rhombus","rhombus","菱形","noun","A four-sided shape with all sides equal and opposite sides parallel.","From Greek rhombos."],["trapezoid","trapezoid","梯形","noun","A four-sided shape with one pair of parallel sides (in British usage, trapezium).","From Greek trapezoeides, \"table-shaped\"."],["startled","startled","受惊的","adjective","Suddenly surprised or frightened.","From startle."],["beryllium rod","beryllium rod","铍棒","noun","A rod made of beryllium, used in nuclear reactors to reflect neutrons.","beryllium named from beryl."],["beryllium","beryllium","铍","noun","A light, strong, grey metal element.","From the mineral beryl."],["plutonium","plutonium","钸","noun","A radioactive metal element used in nuclear reactors and weapons.","Named after the dwarf planet Pluto."],["virile","virile","有男子气概的；强壮的","adjective","Having strong masculine qualities or vigour.","From Latin vir, \"man\"."],["je suis content d'être ici","je suis content d'être ici","我很高兴在这里","phrase","A French sentence meaning \"I am happy to be here\".","French; content from Latin contentus, \"satisfied\"."],["kaleidoscope","kaleidoscope","万花筒","noun","A tube with mirrors and coloured pieces that form changing patterns; also, a constantly changing scene.","Coined in 1817 from Greek kalos, \"beautiful\", + eidos, \"form\", + skopein, \"to look\"."],["botanist","botanist","植物学家","noun","A scientist who studies plants.","From Greek botanē, \"plant\"."],["scrapped","scrapped","废弃的；取消的","verb","Thrown away or abandoned as useless; also, cancelled.","From scrap."],["citrus","citrus","柑橘类水果","noun","Fruit such as oranges, lemons, and limes, or the trees that bear them.","Latin for \"citron tree\"."],["trolling","trolling","拖钓；在网上挑衅捣乱","noun","Fishing by dragging a baited line behind a boat; also, posting provocative messages online to upset people.","Origin uncertain for the fishing sense."],["melatonin","melatonin","褪黑素","noun","A hormone that regulates sleep and the body's daily rhythm.","From Greek melas, \"black\", + serotonin."],["hallucinogenic","hallucinogenic","致幻的","adjective","Causing hallucinations, seeing or hearing things that are not there.","From Latin alucinari, \"to wander in mind\"."]];
 
     const BAKED_VERSION = 2;
 
@@ -816,6 +1000,26 @@
     }
 
     const BAKED_WORDS = buildBakedWords();
+
+    // ---------- Simplified Chinese (Mandarin) ----------
+    // Character-by-character Traditional -> Simplified table (OpenCC, tw -> cn), plus a few phrase fixes.
+    const T2S_FROM = "㑯㑳㑶㓨㘚㜄㜏㠏㥮㩜㩳㩵䁻䃮䊷䋙䋚䋹䋻䍦䎱䙡䜀䝼䥇䥑䥱䦛䦟䯀䰾䱷䱽䲁䲘䴉丟並么乾亂亙亞佇佈佔併來侖侶侷俁係俔俠俥俬倀倆倈倉個們倖倫倲偉偑側偵偽傌傑傖傘備傢傭傯傳傴債傷傾僂僅僉僑僕僞僥僨僱價儀儁儂億儈儉儎儐儔儕儘償優儲儷儸儺儻儼兇兌兒兗內兩冊冑冪凈凍凜凱別刪剄則剋剎剗剛剝剮剴創剷劃劄劇劉劊劌劍劏劑劚勁動務勛勝勞勢勩勱勳勵勸勻匭匯匱區協卹卻卽厙厠厤厭厲厴參叄叢吒吳吶呂咼員唄唸問啓啞啟啢喎喚喪喫喬單喲嗆嗇嗊嗎嗚嗩嗶嘆嘍嘓嘔嘖嘗嘜嘩嘮嘯嘰嘵嘸嘽噁噓噚噝噠噥噦噯噲噴噸噹嚀嚇嚌嚐嚕嚙嚥嚦嚨嚮嚲嚳嚴嚶囀囁囂囅囈囉囌囑囪圇國圍園圓圖團垻埡埰執堅堊堖堝堯報場塊塋塏塒塗塚塢塤塵塹墊墜墮墰墳墶墻墾壇壋壎壓壘壙壚壜壞壟壠壢壩壪壯壺壼壽夠夢夥夾奐奧奩奪奬奮奼妝姍姦娛婁婦婭媧媯媰媼媽嫋嫗嫵嫺嫻嫿嬀嬃嬈嬋嬌嬙嬡嬤嬪嬰嬸孃孋孌孫學孿宮寀寢實寧審寫寬寵寶將專尋對導尷屆屍屓屜屢層屨屬岡峯峴島峽崍崑崗崙崢崬嵐嵗嵾嶁嶄嶇嶔嶗嶠嶢嶧嶨嶮嶸嶺嶼嶽巋巒巔巖巰巹帥師帳帶幀幃幓幗幘幟幣幫幬幷幹幾庫廁廂廄廈廎廕廚廝廟廠廡廢廣廩廬廳弒弔弳張強彆彈彌彎彔彙彠彥彫彲彿後徑從徠復徵徹恆恥悅悞悵悶悽惡惱惲惻愛愜愨愴愷愾慄態慍慘慚慟慣慤慪慫慮慳慶慺慼慾憂憊憐憑憒憖憚憤憫憮憲憶懇應懌懍懞懟懣懤懨懲懶懷懸懺懼懾戀戇戔戧戩戰戱戲戶扞拋拚挩挱挾捨捫捱捲掃掄掆掗掙掛採揀揚換揮揯損搖搗搧搵搶摑摜摟摯摳摶摺摻撈撏撐撓撝撟撣撥撫撲撳撻撾撿擁擄擇擊擋擓擔據擠擡擣擬擯擰擱擲擴擷擺擻擼擽擾攄攆攏攔攖攙攛攜攝攢攣攤攪攬敎敓敗敘敵數斂斃斆斕斬斷於旂旣昇時晉晝暈暉暘暢暫曄曆曇曉曏曖曠曨曬書會朧朮東枴柵柺査桿梔梘條梟梲棄棊棖棗棟棡棧棲棶椏椲楊楓楨業極榘榦榪榮榲榿構槍槓槤槧槨槮槳槶槼樁樂樅樑樓標樞樢樣樧樫樳樸樹樺樿橈橋機橢橫檁檉檔檜檟檢檣檮檯檳檸檻櫃櫓櫚櫛櫝櫞櫟櫥櫧櫨櫪櫫櫬櫱櫳櫸櫻欄欅權欏欒欖欞欽歎歐歟歡歲歷歸歿殘殞殤殨殫殭殮殯殰殲殺殻殼毀毆毿氂氈氌氣氫氬氳氾汎汙決沒沖況泝洩洶浹涇涗涼淒淚淥淨淩淪淵淶淺渙減渢渦測渾湊湞湧湯溈準溝溫溮溳溼滄滅滌滎滙滬滯滲滷滸滻滾滿漁漊漚漢漣漬漲漵漸漿潀潁潑潔潙潚潛潤潯潰潷潿澀澆澇澐澗澠澤澦澩澮澱澾濁濃濄濕濘濚濛濜濟濤濧濫濰濱濺濼濾瀂瀅瀆瀇瀉瀋瀏瀕瀘瀝瀟瀠瀦瀧瀨瀰瀲瀾灃灄灑灕灘灝灡灣灤灧灩災為烏烴無煉煒煙煢煥煩煬煱熅熒熗熱熲熾燁燈燉燒燙燜營燦燬燭燴燶燻燼燾爍爐爛爭爲爺爾牀牆牘牴牽犖犛犢犧狀狹狽猙猶猻獁獃獄獅獎獨獪獫獮獰獱獲獵獷獸獺獻獼玀現琱琺琿瑋瑒瑣瑤瑩瑪瑲璉璡璣璦璫璯環璵璸璽璿瓊瓏瓔瓚甌甕產産畝畢畫異畵當疇疊痙痠痺痾瘂瘋瘍瘓瘞瘡瘧瘮瘲瘺瘻療癆癇癉癒癘癟癡癢癤癥癧癩癬癭癮癰癱癲發皁皚皰皸皺盃盜盞盡監盤盧盪眞眥眾睏睜睞睪瞘瞜瞞瞶瞼矇矓矚矯硃硜硤硨硯碕碩碭碸確碼碽磑磚磠磣磧磯磽磾礄礎礙礦礪礫礬礱祕祿禍禎禕禡禦禪禮禰禱禿秈稅稈稏稜稟種稱穀穇穌積穎穠穡穢穩穫穭窩窪窮窯窵窶窺竄竅竇竈竊竪競筆筍筧筴箇箋箏箚節範築篋篔篠篤篩篳簀簍簑簞簡簣簫簷簹簽簾籃籌籔籙籛籜籟籠籤籩籪籬籮籲粵糉糝糞糧糰糲糴糶糹糾紀紂約紅紆紇紈紉紋納紐紓純紕紖紗紘紙級紛紜紝紡紬紮細紱紲紳紵紹紺紼紿絀終絃組絅絆絎結絕絛絝絞絡絢給絨絰統絲絳絶絹綁綃綆綈綉綌綏綐綑經綜綞綠綢綣綫綬維綯綰綱網綳綴綵綸綹綺綻綽綾綿緄緇緊緋緑緒緓緔緗緘緙線緝緞締緡緣緦編緩緬緯緱緲練緶緹緻緼縈縉縊縋縐縑縕縗縛縝縞縟縣縧縫縭縮縱縲縳縴縵縶縷縹總績繃繅繆繒織繕繚繞繡繢繩繪繫繭繮繯繰繳繸繹繼繽繾繿纇纈纊續纍纏纓纔纖纘纜缽罃罈罌罎罰罵罷羅羆羈羋羣羥羨義羶習翫翬翹翽耬耮聖聞聯聰聲聳聵聶職聹聽聾肅脅脈脛脣脩脫脹腎腖腡腦腫腳腸膃膕膚膞膠膩膽膾膿臉臍臏臘臚臟臠臢臥臨臺與興舉舊舖舘艙艤艦艫艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萴萵葉葒著葤葦葯葷蒐蒓蒔蒕蒞蒼蓀蓆蓋蓮蓯蓴蓽蔔蔘蔞蔣蔥蔦蔭蕁蕆蕎蕒蕓蕕蕘蕢蕩蕪蕭蕷薀薈薊薌薑薔薘薟薦薩薳薴薵薹薺藍藎藝藥藪藭藴藶藹藺蘀蘄蘆蘇蘊蘋蘚蘞蘢蘭蘺蘿虆處虛虜號虧虯蛺蛻蜆蝕蝟蝦蝨蝸螄螞螢螮螻螿蟄蟈蟎蟣蟬蟯蟲蟶蟻蠁蠅蠆蠍蠐蠑蠔蠟蠣蠨蠱蠶蠻衆衊術衕衚衛衝袞袷裊裏補裝裡製複褌褘褲褳褸褻襇襉襏襖襝襠襤襪襬襯襲襴覈見覎規覓視覘覡覥覦親覬覯覲覷覺覽覿觀觴觶觸訁訂訃計訊訌討訐訒訓訕訖託記訛訝訟訢訣訥訩訪設許訴訶診註証詁詆詎詐詒詔評詖詗詘詛詞詠詡詢詣試詩詫詬詭詮詰話該詳詵詼詿誄誅誆誇誌認誑誒誕誘誚語誠誡誣誤誥誦誨說説誰課誶誹誼誾調諂諄談諉請諍諏諑諒論諗諛諜諝諞諡諢諤諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謅謊謎謐謔謖謗謙謚講謝謠謡謨謫謬謭謳謹謾譁證譎譏譖識譙譚譜譟譫譭譯議譴護譸譽譾讀讅變讋讌讎讒讓讕讖讚讜讞谿豈豎豐豔豬豶貍貓貙貝貞貟負財貢貧貨販貪貫責貯貰貲貳貴貶買貸貺費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賕賙賚賜賞賠賡賢賣賤賦賧質賫賬賭賰賴賵賺賻購賽賾贄贅贇贈贊贋贍贏贐贓贔贖贗贛贜赬趕趙趨趲跡踐踰踴蹌蹕蹟蹠蹣蹤蹺躂躉躊躋躍躎躑躒躓躕躚躡躥躦躪軀車軋軌軍軑軒軔軛軟軤軫軲軸軹軺軻軼軾較輅輇輈載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輬輯輳輸輻輼輾輿轀轂轄轅轆轉轍轎轔轟轡轢轤辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠遡適遲遶遷選遺遼邁還邇邊邏邐郟郵鄆鄉鄒鄔鄖鄧鄭鄰鄲鄴鄶鄺酇酈醃醖醜醞醟醣醫醬醱釀釁釃釅釋釐釒釓釔釕釗釘釙針釣釤釦釧釩釵釷釹釺釾鈀鈁鈃鈄鈅鈈鈉鈍鈎鈐鈑鈒鈔鈕鈞鈡鈣鈥鈦鈧鈮鈰鈳鈴鈷鈸鈹鈺鈽鈾鈿鉀鉅鉆鉈鉉鉋鉍鉑鉕鉗鉚鉛鉞鉢鉤鉦鉬鉭鉳鉶鉸鉺鉻鉿銀銃銅銍銑銓銖銘銚銛銜銠銣銥銦銨銩銪銫銬銱銳銷銹銻銼鋁鋃鋅鋇鋌鋏鋒鋙鋝鋟鋣鋤鋥鋦鋨鋩鋪鋭鋮鋯鋰鋱鋶鋸鋼錁錄錆錇錈錏錐錒錕錘錙錚錛錟錠錡錢錦錨錩錫錮錯録錳錶錸錼鍀鍁鍃鍅鍆鍇鍈鍊鍋鍍鍔鍘鍚鍛鍠鍤鍥鍩鍬鍰鍵鍶鍺鍼鍾鎂鎄鎇鎊鎌鎔鎖鎘鎚鎛鎡鎢鎣鎦鎧鎩鎪鎬鎭鎮鎰鎲鎳鎵鎶鎸鎿鏃鏇鏈鏌鏍鏐鏑鏗鏘鏜鏝鏞鏟鏡鏢鏤鏨鏰鏵鏷鏹鏺鏽鐃鐋鐐鐒鐓鐔鐘鐙鐝鐠鐥鐦鐧鐨鐫鐮鐯鐲鐳鐵鐶鐸鐺鐿鑄鑊鑌鑑鑒鑔鑕鑞鑠鑣鑥鑭鑰鑱鑲鑷鑹鑼鑽鑾鑿钁钂長門閂閃閆閈閉開閌閎閏閑閒間閔閘閡閣閤閥閨閩閫閬閭閱閲閶閹閻閼閽閾閿闃闆闇闈闊闋闌闍闐闒闓闔闕闖關闞闠闡闢闤闥陘陝陞陣陰陳陸陽隉隊階隕際隨險隯隱隴隸隻雋雖雙雛雜雞離難雲電霑霢霧霽靂靄靆靈靉靚靜靝靦靨鞏鞝鞦鞽韁韃韆韉韋韌韍韓韙韜韝韞韻響頁頂頃項順頇須頊頌頎頏預頑頒頓頗領頜頡頤頦頭頮頰頲頴頷頸頹頻頽顆題額顎顏顒顓顔願顙顛類顢顥顧顫顬顯顰顱顳顴風颭颮颯颱颳颶颸颺颻颼飀飄飆飈飛飠飢飣飥飩飪飫飭飯飱飲飴飼飽飾飿餃餄餅餈餉養餌餎餏餑餒餓餕餖餘餚餛餜餞餡館餬餱餳餵餶餷餺餼餾餿饁饃饅饈饉饊饋饌饑饒饗饜饞饢馬馭馮馱馳馴馹駁駐駑駒駔駕駘駙駛駝駟駡駢駭駰駱駸駿騁騂騅騌騍騎騏騖騙騤騧騫騭騮騰騶騷騸騾驀驁驂驃驄驅驊驌驍驏驕驗驚驛驟驢驤驥驦驪驫骯髏髒體髕髖髮鬆鬍鬚鬢鬥鬧鬨鬩鬮鬱鬹魎魘魚魛魢魨魯魴魷魺鮁鮃鮊鮋鮍鮎鮐鮑鮒鮓鮚鮜鮝鮞鮣鮦鮪鮫鮭鮮鮳鮶鮺鯀鯁鯇鯉鯊鯒鯔鯕鯖鯗鯛鯝鯡鯢鯤鯧鯨鯪鯫鯰鯴鯷鯽鯿鰁鰂鰃鰆鰈鰉鰌鰍鰏鰐鰒鰓鰛鰜鰟鰠鰣鰥鰧鰨鰩鰭鰮鰱鰲鰳鰵鰷鰹鰺鰻鰼鰾鱂鱅鱈鱉鱒鱔鱖鱗鱘鱝鱟鱠鱣鱤鱧鱨鱭鱯鱷鱸鱺鳥鳧鳩鳬鳲鳳鳴鳶鳾鴆鴇鴉鴒鴕鴛鴝鴞鴟鴣鴦鴨鴯鴰鴴鴷鴻鴿鵁鵂鵃鵐鵑鵒鵓鵜鵝鵠鵡鵪鵬鵮鵯鵰鵲鵷鵾鶄鶇鶉鶊鶓鶖鶘鶚鶡鶥鶩鶪鶬鶯鶲鶴鶹鶺鶻鶼鶿鷀鷁鷂鷄鷉鷊鷓鷖鷗鷙鷚鷥鷦鷫鷯鷲鷳鷴鷸鷹鷺鷽鸂鸇鸊鸌鸏鸕鸘鸚鸛鸝鸞鹵鹹鹺鹼鹽麗麥麩麪麫麯麴麵麼麽黃黌點黨黲黴黶黷黽黿鼂鼉鼕鼴齊齋齎齏齒齔齕齗齙齜齟齠齡齣齦齧齪齬齲齶齷龍龎龐龑龔龕龜鿁鿓";
+    const T2S_TO = "㑔㑇㐹刾㘎㚯㛣㟆㤘㨫㧐擜䀥鿎䌶䌺䌻䌿䌾䍠䎬䙌䜧䞍䦂鿏䥾䦶䦷䯅鲃䲣䲝鳚鳤鹮丢并幺干乱亘亚伫布占并来仑侣局俣系伣侠伡私伥俩俫仓个们幸伦㑈伟㐽侧侦伪㐷杰伧伞备家佣偬传伛债伤倾偻仅佥侨仆伪侥偾雇价仪俊侬亿侩俭傤傧俦侪尽偿优储俪㑩傩傥俨凶兑儿兖内两册胄幂净冻凛凯别删刭则克刹刬刚剥剐剀创铲划札剧刘刽刿剑㓥剂㔉劲动务勋胜劳势勚劢勋励劝匀匦汇匮区协恤却即厍厕历厌厉厣参叁丛咤吴呐吕呙员呗念问启哑启唡㖞唤丧吃乔单哟呛啬唝吗呜唢哔叹喽啯呕啧尝唛哗唠啸叽哓呒啴恶嘘㖊咝哒哝哕嗳哙喷吨当咛吓哜尝噜啮咽呖咙向亸喾严嘤啭嗫嚣冁呓啰苏嘱囱囵国围园圆图团坝垭采执坚垩垴埚尧报场块茔垲埘涂冢坞埙尘堑垫坠堕坛坟垯墙垦坛垱埙压垒圹垆坛坏垄垅坜坝塆壮壶壸寿够梦伙夹奂奥奁夺奖奋姹妆姗奸娱娄妇娅娲妫㛀媪妈袅妪妩娴娴婳妫媭娆婵娇嫱嫒嬷嫔婴婶娘㛤娈孙学孪宫采寝实宁审写宽宠宝将专寻对导尴届尸屃屉屡层屦属冈峰岘岛峡崃昆岗仑峥岽岚岁㟥嵝崭岖嵚崂峤峣峄峃崄嵘岭屿岳岿峦巅岩巯卺帅师帐带帧帏㡎帼帻帜币帮帱并干几库厕厢厩厦庼荫厨厮庙厂庑废广廪庐厅弑吊弪张强别弹弥弯录汇彟彦雕彨佛后径从徕复征彻恒耻悦悮怅闷凄恶恼恽恻爱惬悫怆恺忾栗态愠惨惭恸惯悫怄怂虑悭庆㥪戚欲忧惫怜凭愦慭惮愤悯怃宪忆恳应怿懔蒙怼懑㤽恹惩懒怀悬忏惧慑恋戆戋戗戬战戯戏户捍抛拼捝挲挟舍扪挨卷扫抡㧏挜挣挂采拣扬换挥搄损摇捣扇揾抢掴掼搂挚抠抟折掺捞挦撑挠㧑挢掸拨抚扑揿挞挝捡拥掳择击挡㧟担据挤抬捣拟摈拧搁掷扩撷摆擞撸㧰扰摅撵拢拦撄搀撺携摄攒挛摊搅揽教敚败叙敌数敛毙敩斓斩断于旗既升时晋昼晕晖旸畅暂晔历昙晓向暧旷昽晒书会胧术东拐栅拐查杆栀枧条枭棁弃棋枨枣栋㭎栈栖梾桠㭏杨枫桢业极矩干杩荣榅桤构枪杠梿椠椁椮桨椢椝桩乐枞梁楼标枢㭤样榝㭴桪朴树桦椫桡桥机椭横檩柽档桧槚检樯梼台槟柠槛柜橹榈栉椟橼栎橱槠栌枥橥榇蘖栊榉樱栏榉权椤栾榄棂钦叹欧欤欢岁历归殁残殒殇㱮殚僵殓殡㱩歼杀壳壳毁殴毵牦毡氇气氢氩氲泛泛污决没冲况溯泄汹浃泾涚凉凄泪渌净凌沦渊涞浅涣减沨涡测浑凑浈涌汤沩准沟温浉涢湿沧灭涤荥汇沪滞渗卤浒浐滚满渔溇沤汉涟渍涨溆渐浆潨颍泼洁沩㴋潜润浔溃滗涠涩浇涝沄涧渑泽滪泶浍淀㳠浊浓㳡湿泞溁蒙浕济涛㳔滥潍滨溅泺滤澛滢渎㲿泻沈浏濒泸沥潇潆潴泷濑弥潋澜沣滠洒漓滩灏㳕湾滦滟滟灾为乌烃无炼炜烟茕焕烦炀㶽煴荧炝热颎炽烨灯炖烧烫焖营灿毁烛烩㶶熏烬焘烁炉烂争为爷尔床墙牍抵牵荦牦犊牺状狭狈狰犹狲犸呆狱狮奖独狯猃狝狞㺍获猎犷兽獭献猕猡现雕珐珲玮玚琐瑶莹玛玱琏琎玑瑷珰㻅环玙瑸玺璇琼珑璎瓒瓯瓮产产亩毕画异画当畴叠痉酸痹疴痖疯疡痪瘗疮疟瘆疭瘘瘘疗痨痫瘅愈疠瘪痴痒疖症疬癞癣瘿瘾痈瘫癫发皂皑疱皲皱杯盗盏尽监盘卢荡真眦众困睁睐睾眍䁖瞒瞆睑蒙眬瞩矫朱硁硖砗砚埼硕砀砜确码䂵硙砖硵碜碛矶硗䃅硚础碍矿砺砾矾砻秘禄祸祯祎祃御禅礼祢祷秃籼税秆䅉棱禀种称谷䅟稣积颖秾穑秽稳获穞窝洼穷窑窎窭窥窜窍窦灶窃竖竞笔笋笕䇲个笺筝札节范筑箧筼筿笃筛筚箦篓蓑箪简篑箫檐筜签帘篮筹䉤箓篯箨籁笼签笾簖篱箩吁粤粽糁粪粮团粝籴粜纟纠纪纣约红纡纥纨纫纹纳纽纾纯纰纼纱纮纸级纷纭纴纺䌷扎细绂绁绅纻绍绀绋绐绌终弦组䌹绊绗结绝绦绔绞络绚给绒绖统丝绛绝绢绑绡绠绨绣绤绥䌼捆经综缍绿绸绻线绶维绹绾纲网绷缀彩纶绺绮绽绰绫绵绲缁紧绯绿绪绬绱缃缄缂线缉缎缔缗缘缌编缓缅纬缑缈练缏缇致缊萦缙缢缒绉缣缊缞缚缜缟缛县绦缝缡缩纵缧䌸纤缦絷缕缥总绩绷缫缪缯织缮缭绕绣缋绳绘系茧缰缳缲缴䍁绎继缤缱䍀颣缬纩续累缠缨才纤缵缆钵䓨坛罂坛罚骂罢罗罴羁芈群羟羡义膻习玩翚翘翙耧耢圣闻联聪声耸聩聂职聍听聋肃胁脉胫唇修脱胀肾胨脶脑肿脚肠腽腘肤䏝胶腻胆脍脓脸脐膑腊胪脏脔臜卧临台与兴举旧铺馆舱舣舰舻艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万荝莴叶荭着荮苇药荤搜莼莳蒀莅苍荪席盖莲苁莼荜卜参蒌蒋葱茑荫荨蒇荞荬芸莸荛蒉荡芜萧蓣蕰荟蓟芗姜蔷荙莶荐萨䓕苧䓓苔荠蓝荩艺药薮䓖蕴苈蔼蔺萚蕲芦苏蕴苹藓蔹茏兰蓠萝蔂处虚虏号亏虬蛱蜕蚬蚀猬虾虱蜗蛳蚂萤䗖蝼螀蛰蝈螨虮蝉蛲虫蛏蚁蚃蝇虿蝎蛴蝾蚝蜡蛎蟏蛊蚕蛮众蔑术同胡卫冲衮夹袅里补装里制复裈袆裤裢褛亵裥裥袯袄裣裆褴袜摆衬袭襕核见觃规觅视觇觋觍觎亲觊觏觐觑觉览觌观觞觯触讠订讣计讯讧讨讦讱训讪讫托记讹讶讼䜣诀讷讻访设许诉诃诊注证诂诋讵诈诒诏评诐诇诎诅词咏诩询诣试诗诧诟诡诠诘话该详诜诙诖诔诛诓夸志认诳诶诞诱诮语诚诫诬误诰诵诲说说谁课谇诽谊訚调谄谆谈诿请诤诹诼谅论谂谀谍谞谝谥诨谔谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊诌谎谜谧谑谡谤谦谥讲谢谣谣谟谪谬谫讴谨谩哗证谲讥谮识谯谭谱噪谵毁译议谴护诪誉谫读谉变詟䜩雠谗让谰谶赞谠谳溪岂竖丰艳猪豮狸猫䝙贝贞贠负财贡贫货贩贪贯责贮贳赀贰贵贬买贷贶费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赇赒赉赐赏赔赓贤卖贱赋赕质赍账赌䞐赖赗赚赙购赛赜贽赘赟赠赞赝赡赢赆赃赑赎赝赣赃赪赶赵趋趱迹践逾踊跄跸迹跖蹒踪跷跶趸踌跻跃䟢踯跞踬蹰跹蹑蹿躜躏躯车轧轨军轪轩轫轭软轷轸轱轴轵轺轲轶轼较辂辁辀载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辌辑辏输辐辒辗舆辒毂辖辕辘转辙轿辚轰辔轹轳办辞辫辩农回径这连周进游运过达违遥逊递远溯适迟绕迁选遗辽迈还迩边逻逦郏邮郓乡邹邬郧邓郑邻郸邺郐邝酂郦腌酝丑酝蒏糖医酱酦酿衅酾酽释厘钅钆钇钌钊钉钋针钓钐扣钏钒钗钍钕钎䥺钯钫钘钭钥钚钠钝钩钤钣钑钞钮钧钟钙钬钛钪铌铈钶铃钴钹铍钰钸铀钿钾巨钻铊铉铇铋铂钷钳铆铅钺钵钩钲钼钽锫铏铰铒铬铪银铳铜铚铣铨铢铭铫铦衔铑铷铱铟铵铥铕铯铐铞锐销锈锑锉铝锒锌钡铤铗锋铻锊锓铘锄锃锔锇铓铺锐铖锆锂铽锍锯钢锞录锖锫锩铔锥锕锟锤锱铮锛锬锭锜钱锦锚锠锡锢错录锰表铼镎锝锨锪钫钔锴锳炼锅镀锷铡钖锻锽锸锲锘锹锾键锶锗针钟镁锿镅镑镰镕锁镉锤镈镃钨蓥镏铠铩锼镐镇镇镒镋镍镓鿔镌镎镞旋链镆镙镠镝铿锵镗镘镛铲镜镖镂錾镚铧镤镪䥽锈铙铴镣铹镦镡钟镫镢镨䦅锎锏镄镌镰䦃镯镭铁镮铎铛镱铸镬镔鉴鉴镲锧镴铄镳镥镧钥镵镶镊镩锣钻銮凿镢镋长门闩闪闫闬闭开闶闳闰闲闲间闵闸阂阁合阀闺闽阃阆闾阅阅阊阉阎阏阍阈阌阒板暗闱阔阕阑阇阗阘闿阖阙闯关阚阓阐辟阛闼陉陕升阵阴陈陆阳陧队阶陨际随险陦隐陇隶只隽虽双雏杂鸡离难云电沾霡雾霁雳霭叇灵叆靓静靔腼靥巩绱秋鞒缰鞑千鞯韦韧韨韩韪韬鞲韫韵响页顶顷项顺顸须顼颂颀颃预顽颁顿颇领颌颉颐颏头颒颊颋颕颔颈颓频颓颗题额腭颜颙颛颜愿颡颠类颟颢顾颤颥显颦颅颞颧风飐飑飒台刮飓飔飏飖飕飗飘飙飚飞饣饥饤饦饨饪饫饬饭飧饮饴饲饱饰饳饺饸饼糍饷养饵饹饻饽馁饿馂饾余肴馄馃饯馅馆糊糇饧喂馉馇馎饩馏馊馌馍馒馐馑馓馈馔饥饶飨餍馋馕马驭冯驮驰驯驲驳驻驽驹驵驾骀驸驶驼驷骂骈骇骃骆骎骏骋骍骓骔骒骑骐骛骗骙䯄骞骘骝腾驺骚骟骡蓦骜骖骠骢驱骅骕骁骣骄验惊驿骤驴骧骥骦骊骉肮髅脏体髌髋发松胡须鬓斗闹哄阋阄郁鬶魉魇鱼鱽鱾鲀鲁鲂鱿鲄鲅鲆鲌鲉鲏鲇鲐鲍鲋鲊鲒鲘鲞鲕䲟鲖鲔鲛鲑鲜鲓鲪鲝鲧鲠鲩鲤鲨鲬鲻鲯鲭鲞鲷鲴鲱鲵鲲鲳鲸鲮鲰鲇鲺鳀鲫鳊鳈鲗鳂䲠鲽鳇䲡鳅鲾鳄鳆鳃鳁鳒鳑鳋鲥鳏䲢鳎鳐鳍鳁鲢鳌鳓鳘鲦鲣鲹鳗鳛鳔鳉鳙鳕鳖鳟鳝鳜鳞鲟鲼鲎鲙鳣鳡鳢鲿鲚鳠鳄鲈鲡鸟凫鸠凫鸤凤鸣鸢䴓鸩鸨鸦鸰鸵鸳鸲鸮鸱鸪鸯鸭鸸鸹鸻䴕鸿鸽䴔鸺鸼鹀鹃鹆鹁鹈鹅鹄鹉鹌鹏鹐鹎雕鹊鹓鹍䴖鸫鹑鹒鹋鹙鹕鹗鹖鹛鹜䴗鸧莺鹟鹤鹠鹡鹘鹣鹚鹚鹢鹞鸡䴘鹝鹧鹥鸥鸷鹨鸶鹪鹔鹩鹫鹇鹇鹬鹰鹭鸴㶉鹯䴙鹱鹲鸬鹴鹦鹳鹂鸾卤咸鹾碱盐丽麦麸面面曲曲面么么黄黉点党黪霉黡黩黾鼋鼌鼍冬鼹齐斋赍齑齿龀龁龂龅龇龃龆龄出龈啮龊龉龋腭龌龙厐庞䶮龚龛龟䜤鿒";
+    let t2sMap = null;
+    function toSimplified(text) {
+      let s = String(text == null ? "" : text);
+      if (!s || !/[\u3400-\u9fff\uf900-\ufaff]/.test(s)) return s;
+      if (!t2sMap) {
+        t2sMap = new Map();
+        const from = Array.from(T2S_FROM);
+        const to = Array.from(T2S_TO);
+        for (let i = 0; i < from.length; i++) t2sMap.set(from[i], to[i]);
+      }
+      s = Array.from(s).map((c) => t2sMap.get(c) || c).join("");
+      s = s.split("反覆").join("反复").split("反復").join("反复");
+      return s;
+    }
+
 
     function keyOf(entry) {
       return String((entry && (entry.key || entry.word)) || "").toLowerCase();
@@ -875,6 +1079,58 @@
     }
 
     let store = loadStore();
+
+    // Every saved word gets a place in the order it was saved (savedSeq) and, when known,
+    // the date/time it was saved (savedAt). Words saved before this version keep their
+    // existing list order and have no recorded date.
+    function ensureSavedOrder() {
+      let maxSeq = 0;
+      Object.values(store).forEach((e) => {
+        if (e && typeof e.savedSeq === "number" && e.savedSeq > maxSeq) maxSeq = e.savedSeq;
+      });
+      const missing = Object.keys(store).filter((k) => store[k] && typeof store[k].savedSeq !== "number");
+      // Baked-in words first, in their built-in order, then anything the user added later.
+      const bakedOrder = Object.keys(BAKED_WORDS);
+      missing.sort((a, b) => {
+        const ia = bakedOrder.indexOf(a), ib = bakedOrder.indexOf(b);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (ia >= 0) return -1;
+        if (ib >= 0) return 1;
+        return 0;
+      });
+      missing.forEach((k) => { store[k].savedSeq = ++maxSeq; });
+    }
+
+    function markSavedNow(entry) {
+      if (!entry) return;
+      let maxSeq = 0;
+      Object.values(store).forEach((e) => {
+        if (e && typeof e.savedSeq === "number" && e.savedSeq > maxSeq) maxSeq = e.savedSeq;
+      });
+      entry.savedSeq = maxSeq + 1;
+      entry.savedAt = Date.now();
+    }
+
+    function formatAdded(ts) {
+      if (typeof ts !== "number" || !isFinite(ts)) return "";
+      try {
+        return new Date(ts).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      } catch (e) {
+        return new Date(ts).toLocaleString();
+      }
+    }
+
+    ensureSavedOrder();
+    // Convert any Traditional Chinese translations saved earlier to Simplified. Sentences are never touched.
+    (function migrateChineseToSimplified() {
+      let changed = false;
+      Object.values(store).forEach((e) => {
+        if (!e || typeof e !== "object" || !e.chinese) return;
+        const simp = toSimplified(e.chinese);
+        if (simp !== e.chinese) { e.chinese = simp; changed = true; }
+      });
+      if (changed) saveStore();
+    })();
     saveStore();
     let currentView = "lookup";
     let currentWordKey = "";
@@ -919,7 +1175,7 @@
           enrichEntry(match);
           return;
         }
-        const en = await translateText(rawWord.trim(), "zh-TW|en");
+        const en = await translateText(rawWord.trim(), "zh-CN|en");
         if (en) cleaned = en.toLowerCase();
       }
 
@@ -941,12 +1197,12 @@
 
       try {
         const [transRes, dictRes] = await Promise.allSettled([
-          fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleaned) + "&langpair=en|zh-TW").then((r) => r.json()),
+          fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleaned) + "&langpair=en|zh-CN").then((r) => r.json()),
           fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(cleaned)).then((r) => (r.ok ? r.json() : null))
         ]);
 
         if (transRes.status === "fulfilled" && transRes.value && transRes.value.responseData) {
-          chinese = transRes.value.responseData.translatedText || "";
+          chinese = toSimplified(transRes.value.responseData.translatedText || "");
         }
 
         if (dictRes.status === "fulfilled" && Array.isArray(dictRes.value) && dictRes.value.length > 0) {
@@ -979,7 +1235,7 @@
         statusEl.textContent = "Could not reach dictionary right now.";
       }
 
-      if (!chinese) chinese = "（暫無翻譯，請檢查網路）";
+      if (!chinese) chinese = "（暂无翻译，请检查网络）";
       if (!origin) {
         origin = "No etymology note was returned for this word. You can still study its meanings and write your own sentences below.";
       }
@@ -1014,7 +1270,7 @@
     function updateBadges() {
       const entries = Object.values(store);
       document.getElementById("badge-saved").textContent = entries.filter((e) => e.saved).length;
-      document.getElementById("badge-practice").textContent = entries.filter((e) => e.forPractice).length;
+      document.getElementById("badge-practice").textContent = entries.filter((e) => e.saved).length;
     }
 
     function renderQuickPills() {
@@ -1037,7 +1293,6 @@
       const originCard = document.getElementById("origin-card");
       const explanationsCard = document.getElementById("explanations-card");
       const saveBtn = document.getElementById("btn-save-word");
-      const pracBtn = document.getElementById("btn-practice-toggle");
       const pronBtn = document.getElementById("btn-pronounce");
 
       if (!entry) {
@@ -1049,7 +1304,6 @@
         originCard.classList.add("hidden");
         explanationsCard.classList.add("hidden");
         saveBtn.classList.add("hidden");
-        pracBtn.classList.add("hidden");
         pronBtn.disabled = true;
         pronBtn.style.opacity = "0.45";
         return;
@@ -1058,7 +1312,6 @@
       originCard.classList.remove("hidden");
       explanationsCard.classList.remove("hidden");
       saveBtn.classList.remove("hidden");
-      pracBtn.classList.remove("hidden");
       pronBtn.disabled = false;
       pronBtn.style.opacity = "1";
 
@@ -1070,17 +1323,30 @@
       saveBtn.textContent = entry.saved ? "Saved ✓" : "Save word";
       saveBtn.className = entry.saved ? "btn btn-saved" : "btn";
 
-      pracBtn.textContent = entry.forPractice ? "In Practice ✓" : "Add to Practice";
-      pracBtn.className = entry.forPractice ? "btn btn-saved" : "btn";
-
       const sensesEl = document.getElementById("senses-list");
       sensesEl.innerHTML = entry.senses.map((s, idx) => {
         const sampleHtml = s.example
           ? '<div class="sample-quote">Sample: ' + escapeHtml(s.example) + "</div>"
           : "";
-        const userHtml = s.userSentence
-          ? '<div class="user-sentence-box">Your sentence: ' + escapeHtml(s.userSentence) + "</div>"
-          : "";
+        let userHtml = "";
+        if (s.userSentence) {
+          if (editingSentence && editingSentence.key === currentWordKey && editingSentence.idx === idx) {
+            userHtml =
+              '<div class="sentence-edit">' +
+                '<textarea class="text-input sentence-edit-input" data-idx="' + idx + '" rows="3">' + escapeHtml(editingSentence.draft) + "</textarea>" +
+                '<div class="sentence-edit-actions">' +
+                  '<button class="btn sentence-edit-cancel" data-idx="' + idx + '" type="button">Cancel</button>' +
+                  '<button class="btn btn-primary sentence-edit-save" data-idx="' + idx + '" type="button">Save change</button>' +
+                "</div>" +
+              "</div>";
+          } else {
+            userHtml =
+              '<div class="user-sentence-box">' +
+                '<span class="user-sentence-text">Your sentence: ' + escapeHtml(s.userSentence) + "</span>" +
+                '<button class="btn btn-edit-sentence sentence-edit-start" data-idx="' + idx + '" type="button" title="Edit this sentence">Edit</button>' +
+              "</div>";
+          }
+        }
         return (
           '<div class="sense-item">' +
             '<span class="pos-tag">' + escapeHtml(s.pos) + "</span>" +
@@ -1099,6 +1365,7 @@
         const val = inp.value.trim();
         if (!val) return;
         entry.senses[idx].userSentence = val;
+        if (!entry.saved) markSavedNow(entry);
         entry.saved = true;
         inp.value = "";
         saveStore();
@@ -1121,10 +1388,89 @@
           }
         });
       });
+
+      // Editing a saved sentence (lookup page only).
+      sensesEl.querySelectorAll(".sentence-edit-start").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          editingSentence = { key: currentWordKey, idx: idx, draft: entry.senses[idx].userSentence || "" };
+          renderLookup();
+          const ta = sensesEl.querySelector(".sentence-edit-input");
+          if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+        });
+      });
+      const editInput = sensesEl.querySelector(".sentence-edit-input");
+      if (editInput) {
+        editInput.addEventListener("input", () => {
+          if (editingSentence) editingSentence.draft = editInput.value;
+        });
+        editInput.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            commitSentenceEdit();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            editingSentence = null;
+            renderLookup();
+          }
+        });
+      }
+      sensesEl.querySelectorAll(".sentence-edit-save").forEach((btn) => {
+        btn.addEventListener("click", commitSentenceEdit);
+      });
+      sensesEl.querySelectorAll(".sentence-edit-cancel").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          editingSentence = null;
+          renderLookup();
+        });
+      });
+    }
+
+    // { key, idx, draft } while a saved sentence is being edited on the lookup page.
+    let editingSentence = null;
+
+    function commitSentenceEdit() {
+      if (!editingSentence) return;
+      const entry = store[editingSentence.key];
+      const val = String(editingSentence.draft || "").trim();
+      // An empty edit is ignored so the saved sentence is never lost by accident.
+      if (entry && entry.senses && entry.senses[editingSentence.idx] && val) {
+        entry.senses[editingSentence.idx].userSentence = val;
+        saveStore();
+      }
+      editingSentence = null;
+      renderAll();
     }
 
     let savedQuery = "";
-    let savedFilter = "all";
+    const SORT_KEY = STORAGE_KEY + "_sort";
+    let savedSort = "recent";
+    try {
+      const storedSort = localStorage.getItem(SORT_KEY);
+      if (storedSort === "alpha" || storedSort === "recent") savedSort = storedSort;
+    } catch (e) {}
+
+    function setSavedSort(mode) {
+      savedSort = mode;
+      try { localStorage.setItem(SORT_KEY, mode); } catch (e) {}
+      renderSaved();
+    }
+
+    function compareAlpha(a, b) {
+      return String(a.word).localeCompare(String(b.word), "en", { sensitivity: "base" });
+    }
+
+    // Newest added first. Words with a recorded date/time come before older words
+    // whose date was not recorded; ties fall back to the save order.
+    function compareRecent(a, b) {
+      const ta = typeof a.savedAt === "number" ? a.savedAt : 0;
+      const tb = typeof b.savedAt === "number" ? b.savedAt : 0;
+      if (ta !== tb) return tb - ta;
+      const sa = typeof a.savedSeq === "number" ? a.savedSeq : 0;
+      const sb = typeof b.savedSeq === "number" ? b.savedSeq : 0;
+      if (sa !== sb) return sb - sa;
+      return compareAlpha(a, b);
+    }
 
     function renderSaved() {
       const container = document.getElementById("saved-list");
@@ -1133,17 +1479,16 @@
       const q = savedQuery.trim().toLowerCase();
 
       let saved = allSaved;
-      if (savedFilter === "practice") saved = saved.filter((e) => e.forPractice);
       if (q) {
         saved = saved.filter((e) =>
           String(e.word || "").toLowerCase().includes(q) ||
           String(e.chinese || "").toLowerCase().includes(q)
         );
       }
-      saved.sort((a, b) => String(a.word).localeCompare(String(b.word), "en", { sensitivity: "base" }));
+      saved.sort(savedSort === "alpha" ? compareAlpha : compareRecent);
 
-      document.getElementById("filter-all").classList.toggle("active", savedFilter === "all");
-      document.getElementById("filter-practice").classList.toggle("active", savedFilter === "practice");
+      document.getElementById("sort-recent").classList.toggle("active", savedSort === "recent");
+      document.getElementById("sort-alpha").classList.toggle("active", savedSort === "alpha");
 
       if (allSaved.length === 0) {
         countEl.textContent = "";
@@ -1151,12 +1496,13 @@
         return;
       }
 
-      countEl.textContent = (q || savedFilter === "practice")
+      const sortNote = savedSort === "alpha" ? "sorted A – Z" : "newest added first";
+      countEl.textContent = (q
         ? "Showing " + saved.length + " of " + allSaved.length + " saved words"
-        : allSaved.length + " saved words";
+        : allSaved.length + " saved words") + " · " + sortNote;
 
       if (saved.length === 0) {
-        container.innerHTML = '<div class="empty-box">No saved words match' + (q ? ' &ldquo;' + escapeHtml(savedQuery.trim()) + '&rdquo;' : " this filter") + ".</div>";
+        container.innerHTML = '<div class="empty-box">No saved words match &ldquo;' + escapeHtml(savedQuery.trim()) + '&rdquo;.</div>';
         return;
       }
 
@@ -1166,9 +1512,11 @@
         const userSent = (senses.find((s) => s.userSentence) || {}).userSentence;
         const sampleSent = (senses.find((s) => s.example) || {}).example;
         const preview = userSent
-          ? '<div class="user-sentence-box" style="margin-top:10px;">Your sentence: ' + escapeHtml(userSent) + "</div>"
+          ? '<div class="user-sentence-box" style="margin-top:10px;"><span class="user-sentence-text">Your sentence: ' + escapeHtml(userSent) + "</span></div>"
           : (sampleSent ? '<div class="sample-quote" style="margin-top:10px;">Sample: ' + escapeHtml(sampleSent) + "</div>" : "");
         const pending = entry.pending ? '<span class="pending-note">looking up…</span>' : "";
+        const added = formatAdded(entry.savedAt);
+        const addedHtml = added ? '<div class="saved-added">Added ' + escapeHtml(added) + "</div>" : "";
 
         return (
           '<div class="saved-card">' +
@@ -1176,12 +1524,9 @@
               '<div>' +
                 '<span class="saved-word-title" data-open="' + escapeHtml(ekey) + '">' + escapeHtml(entry.word) + "</span>" +
                 '<span class="saved-zh">' + escapeHtml(entry.chinese) + "</span>" + pending +
+                addedHtml +
               "</div>" +
               '<div class="saved-actions">' +
-                '<button class="btn ' + (entry.forPractice ? "btn-saved" : "") + '" data-toggle-practice="' + escapeHtml(ekey) + '" type="button" title="Save for practice">' +
-                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
-                  (entry.forPractice ? "For Practice ✓" : "Save for Practice") +
-                "</button>" +
                 '<button class="btn btn-icon" data-remove="' + escapeHtml(ekey) + '" type="button" title="Remove from saved">✕</button>' +
               "</div>" +
             "</div>" +
@@ -1195,16 +1540,6 @@
           currentWordKey = el.dataset.open;
           setView("lookup");
           enrichEntry(currentWordKey);
-        });
-      });
-
-      container.querySelectorAll("[data-toggle-practice]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.togglePractice;
-          if (!store[key]) return;
-          store[key].forPractice = !store[key].forPractice;
-          saveStore();
-          renderAll();
         });
       });
 
@@ -1229,7 +1564,9 @@
       try {
         const r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + pair);
         const j = await r.json();
-        const t = j && j.responseData && j.responseData.translatedText ? String(j.responseData.translatedText) : "";
+        const pair2 = String(pair).split("|")[1] || "";
+        const rawT = j && j.responseData && j.responseData.translatedText ? String(j.responseData.translatedText) : "";
+        const t = /^zh/i.test(pair2) ? toSimplified(rawT) : rawT;
         if (!t || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(t)) return "";
         return t.trim();
       } catch (e) {
@@ -1313,12 +1650,12 @@
       if (!entry) return;
       const isZh = hasChinese(original);
       const [zh, dict] = await Promise.all([
-        isZh ? Promise.resolve("") : translateText(original, "en|zh-TW"),
+        isZh ? Promise.resolve("") : translateText(original, "en|zh-CN"),
         fetchDictionary(key)
       ]);
       if (!store[key]) return;
       if (zh) entry.chinese = zh;
-      else if (!entry.chinese) entry.chinese = isZh ? original : "（暫無翻譯）";
+      else if (!entry.chinese) entry.chinese = isZh ? toSimplified(original) : "（暂无翻译）";
       if (dict.origin) entry.origin = dict.origin;
       else if (!entry.origin) entry.origin = "No etymology note was returned for this word. You can still study its meanings and write your own sentences below.";
       entry.phonetic = dict.phonetic || entry.phonetic || "";
@@ -1363,7 +1700,7 @@
         let key = original.toLowerCase();
         if (hasChinese(original)) {
           statusEl.textContent = "Translating Chinese word “" + original + "”…";
-          const en = await translateText(original, "zh-TW|en");
+          const en = await translateText(original, "zh-CN|en");
           if (en) { display = en.toLowerCase(); key = display; }
         }
         if (seen[key]) { skipped++; continue; }
@@ -1373,6 +1710,7 @@
         if (existing) {
           if (existing.saved) { skipped++; continue; }
           existing.saved = true;
+          markSavedNow(existing);
           restored++;
           continue;
         }
@@ -1382,7 +1720,7 @@
           word: display,
           phonetic: "",
           audioUrl: "",
-          chinese: hasChinese(original) ? original : "",
+          chinese: hasChinese(original) ? toSimplified(original) : "",
           origin: "",
           senses: [{ id: key + "-0", pos: "note", definition: "Looking up definition…", example: "", userSentence: "" }],
           saved: true,
@@ -1390,6 +1728,7 @@
           pending: true,
           practiceSentences: []
         };
+        markSavedNow(store[key]);
         queue.push({ key: key, original: original });
       }
       saveStore();
@@ -1430,61 +1769,205 @@
       if (open) document.getElementById("import-text").focus();
     }
 
+    // Practice shows every saved word, oldest saved first (the order they were added to Save).
+    let practiceKey = "";
+    let practiceRevealed = false;
+    let practiceWriteOpen = false;
+    let practiceFeedback = null; // { key, cls, text }
+    let suppressCardTap = false;
+
+    function practiceList() {
+      const list = Object.values(store).filter((e) => e.saved);
+      list.sort((a, b) => {
+        const sa = typeof a.savedSeq === "number" ? a.savedSeq : 0;
+        const sb = typeof b.savedSeq === "number" ? b.savedSeq : 0;
+        if (sa !== sb) return sa - sb;
+        const ta = typeof a.savedAt === "number" ? a.savedAt : 0;
+        const tb = typeof b.savedAt === "number" ? b.savedAt : 0;
+        return ta - tb;
+      });
+      return list;
+    }
+
+    function practicePosition(list) {
+      let idx = practiceKey ? list.findIndex((e) => keyOf(e) === practiceKey) : -1;
+      if (idx < 0) idx = ((practiceIndex % Math.max(list.length, 1)) + Math.max(list.length, 1)) % Math.max(list.length, 1);
+      return idx;
+    }
+
+    function practiceGo(step) {
+      const list = practiceList();
+      if (list.length === 0) return;
+      const idx = practicePosition(list);
+      const next = ((idx + step) % list.length + list.length) % list.length;
+      practiceIndex = next;
+      practiceKey = keyOf(list[next]);
+      practiceRevealed = false;
+      practiceWriteOpen = false;
+      practiceFeedback = null;
+      renderPractice();
+    }
+
+    const SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+
     function renderPractice() {
       const stage = document.getElementById("practice-stage");
       const counter = document.getElementById("practice-counter");
-      const list = Object.values(store).filter((e) => e.forPractice);
+      const list = practiceList();
 
       if (list.length === 0) {
         counter.textContent = "";
-        stage.innerHTML = '<div class="empty-box">No words queued for practice yet. Go to <strong>Saved Words</strong> and click <strong>Save for Practice</strong> on any word.</div>';
+        practiceKey = "";
+        stage.innerHTML = '<div class="empty-box">No saved words yet. Look up a word and click <strong>Save word</strong>, or import your list on <strong>Saved Words</strong>.</div>';
         return;
       }
 
-      const idx = ((practiceIndex % list.length) + list.length) % list.length;
+      const idx = practicePosition(list);
+      practiceIndex = idx;
       const entry = list[idx];
-      counter.textContent = "Word " + (idx + 1) + " of " + list.length;
+      const ekey = keyOf(entry);
+      practiceKey = ekey;
+      counter.textContent = "Card " + (idx + 1) + " of " + list.length;
 
-      const userSent = (entry.senses.find((s) => s.userSentence) || {}).userSentence;
-      const sampleSent = (entry.senses.find((s) => s.example) || {}).example;
-      const referenceHtml = userSent
-        ? '<div class="user-sentence-box">Sentence you wrote: ' + escapeHtml(userSent) + "</div>"
-        : (sampleSent ? '<div class="sample-quote">Sample sentence: ' + escapeHtml(sampleSent) + "</div>" : "");
+      const senses = Array.isArray(entry.senses) ? entry.senses : [];
+      let backHtml = "";
+      if (practiceRevealed) {
+        const sensesHtml = senses.map((sn) => {
+          const ex = sn.example ? '<div class="sample-quote">Sample: ' + escapeHtml(sn.example) + "</div>" : "";
+          const us = sn.userSentence
+            ? '<div class="user-sentence-box"><span class="user-sentence-text">Your sentence: ' + escapeHtml(sn.userSentence) + "</span></div>"
+            : "";
+          return (
+            '<div class="flashcard-sense">' +
+              (sn.pos ? '<span class="pos-tag">' + escapeHtml(sn.pos) + "</span>" : "") +
+              '<p class="flashcard-def">' + escapeHtml(sn.definition) + "</p>" +
+              ex + us +
+            "</div>"
+          );
+        }).join("");
+        const prac = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
+        const pracHtml = prac.length
+          ? '<div class="flashcard-label">Your practice sentences</div>' +
+            prac.map((t) => '<div class="user-sentence-box"><span class="user-sentence-text">' + escapeHtml(t) + "</span></div>").join("")
+          : "";
+        backHtml =
+          '<div class="flashcard-back">' +
+            '<h2 class="flashcard-word">' + escapeHtml(entry.word) + "</h2>" +
+            (entry.phonetic ? '<div class="flashcard-phonetic">' + escapeHtml(entry.phonetic) + "</div>" : "") +
+            '<div class="flashcard-label">Meaning</div>' +
+            '<div class="flashcard-zh">' + escapeHtml(entry.chinese || "") + "</div>" +
+            (sensesHtml ? '<div class="flashcard-label">Definitions &amp; sentences</div>' + sensesHtml : "") +
+            pracHtml +
+            (entry.origin ? '<p class="flashcard-origin">' + escapeHtml(entry.origin) + "</p>" : "") +
+            '<div class="flashcard-hint">Tap the card to hide the meaning</div>' +
+          "</div>";
+      }
 
-      const historyHtml = (entry.practiceSentences && entry.practiceSentences.length > 0)
-        ? '<div class="practice-history"><strong>Your new practice sentences:</strong>' +
-          entry.practiceSentences.map((s) => '<div class="user-sentence-box" style="margin-top:8px;">' + escapeHtml(s) + "</div>").join("") +
+      const frontHtml =
+        '<div class="flashcard-front">' +
+          '<h2 class="flashcard-word">' + escapeHtml(entry.word) + "</h2>" +
+          '<div class="flashcard-phonetic">' + escapeHtml(entry.phonetic || "") + "</div>" +
+          '<div class="flashcard-hint">Tap the card to see the meaning and sentences</div>' +
+        "</div>";
+
+      const myPractice = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
+      const fb = practiceFeedback && practiceFeedback.key === ekey ? practiceFeedback : null;
+      const writeHtml = practiceWriteOpen
+        ? '<div class="practice-write" id="practice-write">' +
+            '<h3>Write your own sentence with &ldquo;' + escapeHtml(entry.word) + '&rdquo;</h3>' +
+            '<div class="sentence-form">' +
+              '<textarea id="prac-input" class="text-input" rows="3" placeholder="Write your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
+              '<button class="btn btn-primary" id="prac-submit" type="button">Save sentence</button>' +
+            "</div>" +
+            '<div id="prac-feedback" class="feedback ' + (fb ? fb.cls : "") + '">' + (fb ? escapeHtml(fb.text) : "") + "</div>" +
+            (myPractice.length
+              ? '<div class="practice-history"><strong>Your practice sentences:</strong>' +
+                myPractice.map((t) => '<div class="user-sentence-box" style="margin-top:8px;"><span class="user-sentence-text">' + escapeHtml(t) + "</span></div>").join("") +
+                "</div>"
+              : "") +
           "</div>"
         : "";
 
       stage.innerHTML =
-        '<div class="practice-card">' +
-          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">' +
-            '<div>' +
-              '<h2 class="practice-word">' + escapeHtml(entry.word) + "</h2>" +
-              '<div class="practice-meta">' + escapeHtml(entry.phonetic ? entry.phonetic + " · " : "") + escapeHtml(entry.chinese) + "</div>" +
-            "</div>" +
-            '<div style="display:flex; gap:8px;">' +
-              '<button class="btn" id="prac-pronounce" type="button">Pronounce</button>' +
-              '<button class="btn" id="prac-prev" type="button">Prev</button>' +
-              '<button class="btn" id="prac-next" type="button">Next</button>' +
-            "</div>" +
-          "</div>" +
-          referenceHtml +
-          '<div class="sentence-form" style="margin-top:16px;">' +
-            '<textarea id="prac-input" class="text-input" rows="3" placeholder="Write another fresh sentence with &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
-            '<button class="btn btn-primary" id="prac-submit" type="button">Save sentence</button>' +
-          "</div>" +
-          '<div id="prac-feedback" class="feedback"></div>' +
-          historyHtml +
-        "</div>";
+        '<div class="flashcard' + (practiceRevealed ? " revealed" : "") + '" id="flashcard" role="button" tabindex="0" aria-pressed="' + (practiceRevealed ? "true" : "false") + '" aria-label="Flashcard for ' + escapeHtml(entry.word) + '. Tap to ' + (practiceRevealed ? "hide" : "show") + ' the meaning.">' +
+          '<div class="flashcard-top"><span>' + (practiceRevealed ? "Answer" : "Word") + "</span><span>" + (idx + 1) + " / " + list.length + "</span></div>" +
+          (practiceRevealed ? backHtml : frontHtml) +
+        "</div>" +
+        '<div class="flash-actions">' +
+          '<button class="btn" id="prac-pronounce" type="button" title="Pronounce word">' + SPEAKER_SVG + "Pronounce</button>" +
+          '<button class="btn' + (practiceWriteOpen ? " btn-saved" : "") + '" id="prac-write-toggle" type="button" aria-expanded="' + (practiceWriteOpen ? "true" : "false") + '">' +
+            (practiceWriteOpen ? "Close writing" : "Write your own sentence") +
+          "</button>" +
+        "</div>" +
+        writeHtml +
+        '<div class="flash-nav">' +
+          '<button class="btn" id="prac-prev" type="button">&larr; Previous</button>' +
+          '<button class="btn" id="prac-next" type="button">Next &rarr;</button>' +
+        "</div>" +
+        '<div class="swipe-hint">Swipe left for the next word, swipe right for the previous word</div>';
+
+      const card = document.getElementById("flashcard");
+      const toggleReveal = () => {
+        if (suppressCardTap) { suppressCardTap = false; return; }
+        practiceRevealed = !practiceRevealed;
+        renderPractice();
+        const c = document.getElementById("flashcard");
+        if (c) c.focus({ preventScroll: true });
+      };
+      card.addEventListener("click", toggleReveal);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); practiceRevealed = !practiceRevealed; renderPractice(); const c = document.getElementById("flashcard"); if (c) c.focus({ preventScroll: true }); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); practiceGo(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); practiceGo(-1); }
+      });
+
+      // Swipe navigation (touch). Horizontal swipes move between cards and never flip the card.
+      let sx = 0, sy = 0, tracking = false;
+      card.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = true;
+        suppressCardTap = false;
+      }, { passive: true });
+      card.addEventListener("touchmove", (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - sx;
+        const dy = e.touches[0].clientY - sy;
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) suppressCardTap = true;
+      }, { passive: true });
+      card.addEventListener("touchend", (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          suppressCardTap = true;
+          if (e.cancelable) e.preventDefault();
+          practiceGo(dx < 0 ? 1 : -1);
+        } else if (suppressCardTap) {
+          // Moved sideways but not far enough: don't treat it as a tap.
+          setTimeout(() => { suppressCardTap = false; }, 350);
+        }
+      });
+      card.addEventListener("touchcancel", () => { tracking = false; suppressCardTap = false; });
 
       document.getElementById("prac-pronounce").addEventListener("click", () => pronounce(entry));
-      document.getElementById("prac-prev").addEventListener("click", () => { practiceIndex -= 1; renderPractice(); });
-      document.getElementById("prac-next").addEventListener("click", () => { practiceIndex += 1; renderPractice(); });
+      document.getElementById("prac-prev").addEventListener("click", () => practiceGo(-1));
+      document.getElementById("prac-next").addEventListener("click", () => practiceGo(1));
+      document.getElementById("prac-write-toggle").addEventListener("click", () => {
+        practiceWriteOpen = !practiceWriteOpen;
+        practiceFeedback = null;
+        renderPractice();
+        const inp = document.getElementById("prac-input");
+        if (inp) inp.focus({ preventScroll: true });
+      });
 
       const submitPractice = () => {
         const inp = document.getElementById("prac-input");
+        if (!inp) return;
         const val = inp.value.trim();
         if (!val) return;
         const stem = entry.word.toLowerCase().slice(0, Math.max(4, entry.word.length - 2));
@@ -1492,21 +1975,29 @@
         entry.practiceSentences = entry.practiceSentences || [];
         entry.practiceSentences.unshift(val);
         saveStore();
+        practiceFeedback = {
+          key: ekey,
+          cls: used ? "ok" : "warn",
+          text: used
+            ? 'Saved! Great job using "' + entry.word + '" in a new sentence.'
+            : 'Saved — double-check that you included "' + entry.word + '".'
+        };
         renderPractice();
-        const fb = document.getElementById("prac-feedback");
-        fb.className = "feedback " + (used ? "ok" : "warn");
-        fb.textContent = used
-          ? 'Saved! Great job using "' + entry.word + '" in a new sentence.'
-          : 'Saved — double-check that you included "' + entry.word + '".';
+        const again = document.getElementById("prac-input");
+        if (again) { again.value = ""; again.focus({ preventScroll: true }); }
       };
 
-      document.getElementById("prac-submit").addEventListener("click", submitPractice);
-      document.getElementById("prac-input").addEventListener("keydown", (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-          e.preventDefault();
-          submitPractice();
-        }
-      });
+      const submitBtn = document.getElementById("prac-submit");
+      if (submitBtn) submitBtn.addEventListener("click", submitPractice);
+      const pracInput = document.getElementById("prac-input");
+      if (pracInput) {
+        pracInput.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            submitPractice();
+          }
+        });
+      }
     }
 
     function setView(v) {
@@ -1549,16 +2040,13 @@
     document.getElementById("btn-save-word").addEventListener("click", () => {
       const entry = store[currentWordKey];
       if (!entry) return;
-      entry.saved = !entry.saved;
-      if (!entry.saved) entry.forPractice = false;
-      saveStore();
-      renderAll();
-    });
-    document.getElementById("btn-practice-toggle").addEventListener("click", () => {
-      const entry = store[currentWordKey];
-      if (!entry) return;
-      entry.forPractice = !entry.forPractice;
-      if (entry.forPractice) entry.saved = true;
+      if (entry.saved) {
+        entry.saved = false;
+        entry.forPractice = false;
+      } else {
+        entry.saved = true;
+        markSavedNow(entry);
+      }
       saveStore();
       renderAll();
     });
@@ -1567,8 +2055,8 @@
       savedQuery = e.target.value;
       renderSaved();
     });
-    document.getElementById("filter-all").addEventListener("click", () => { savedFilter = "all"; renderSaved(); });
-    document.getElementById("filter-practice").addEventListener("click", () => { savedFilter = "practice"; renderSaved(); });
+    document.getElementById("sort-recent").addEventListener("click", () => setSavedSort("recent"));
+    document.getElementById("sort-alpha").addEventListener("click", () => setSavedSort("alpha"));
     document.getElementById("btn-import-toggle").addEventListener("click", () => {
       setImportPanel(document.getElementById("import-panel").classList.contains("hidden"));
     });
