@@ -288,6 +288,33 @@
       font-size: 15px;
     }
 
+    .sense-zh {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #1967d2;
+      font-weight: 500;
+    }
+
+    .btn-refresh-exp {
+      font-size: 12px;
+      padding: 5px 10px;
+      color: var(--text-secondary);
+      border-color: var(--border);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    .btn-refresh-exp:hover:not(:disabled) {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-refresh-exp:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .sample-quote {
       margin: 6px 0 12px;
       padding: 8px 12px;
@@ -1305,6 +1332,7 @@
         <div class="card" id="explanations-card">
           <h2 class="section-title">
             <span>Explanations &amp; Your Sentences</span>
+            <button class="btn btn-refresh-exp" id="btn-refresh-explanation" type="button" title="Fetch a fresh writer-grade English &amp; Chinese explanation">Refresh explanation</button>
           </h2>
           <div id="senses-list"></div>
         </div>
@@ -1661,6 +1689,118 @@
       window.speechSynthesis.speak(u);
     }
 
+    async function fetchAudioOnly(word) {
+      const out = { phonetic: "", audioUrl: "" };
+      try {
+        const r = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
+        if (!r.ok) return out;
+        const j = await r.json();
+        if (!Array.isArray(j) || j.length === 0) return out;
+        const item = j[0];
+        out.phonetic = item.phonetic || "";
+        if (Array.isArray(item.phonetics)) {
+          for (const p of item.phonetics) {
+            if (!out.phonetic && p.text) out.phonetic = p.text;
+            if (!out.audioUrl && p.audio) out.audioUrl = p.audio;
+          }
+        }
+      } catch (e) {}
+      return out;
+    }
+
+    async function fetchGeminiDictionary(word, opts) {
+      try {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          return { ok: false, error: "OFFLINE", message: "Offline" };
+        }
+        if (typeof cloud === "undefined" || !cloud || !cloud.sb || !cloud.user) {
+          return { ok: false, error: "NOT_SIGNED_IN", message: "Sign in to use AI Writer's Dictionary" };
+        }
+        const sessRes = await cloud.sb.auth.getSession();
+        const token = sessRes && sessRes.data && sessRes.data.session && sessRes.data.session.access_token;
+        if (!token) {
+          return { ok: false, error: "NO_SESSION", message: "No active session" };
+        }
+        const endpoint = String(SUPABASE_URL).trim().replace(/\/+$/, "") + "/functions/v1/define-word";
+        const r = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+            "apikey": String(SUPABASE_ANON_KEY).trim()
+          },
+          body: JSON.stringify({
+            word: String(word || "").trim(),
+            refresh: !!(opts && opts.refresh)
+          })
+        });
+        let data = null;
+        try { data = await r.json(); } catch (e) {}
+        if (!r.ok) {
+          return {
+            ok: false,
+            status: r.status,
+            error: (data && data.error) || ("HTTP_" + r.status),
+            message: (data && data.message) || ""
+          };
+        }
+        const entry = data && data.entry;
+        if (!entry || !Array.isArray(entry.senses) || entry.senses.length === 0) {
+          return { ok: false, error: "INVALID_RESPONSE", message: "Empty AI dictionary entry" };
+        }
+        const keyBase = String(word || "").trim().toLowerCase();
+        const senses = entry.senses
+          .filter((s) => s && s.definition)
+          .map((s, idx) => ({
+            id: keyBase + "-ai-" + idx,
+            pos: String(s.partOfSpeech || s.pos || "word").trim(),
+            definition: String(s.definition || "").trim(),
+            chinese: toSimplified(String(s.chinese || "").trim()),
+            example: String(s.example || "").trim(),
+            userSentence: ""
+          }));
+        if (senses.length === 0) {
+          return { ok: false, error: "NO_SENSES", message: "No valid senses returned" };
+        }
+        return {
+          ok: true,
+          cached: !!data.cached,
+          source: data.source || "gemini",
+          model: data.model || "",
+          word: String(entry.word || word).trim(),
+          phonetic: String(entry.phonetic || "").trim(),
+          chinese: toSimplified(String(entry.chinese || "").trim()),
+          origin: String(entry.origin || "").trim(),
+          senses
+        };
+      } catch (err) {
+        return { ok: false, error: "NETWORK_ERROR", message: String(err && err.message ? err.message : err) };
+      }
+    }
+
+    function mergeSensesPreservingUserSentences(existingSenses, newSenses) {
+      const oldList = Array.isArray(existingSenses) ? existingSenses : [];
+      const fresh = (Array.isArray(newSenses) ? newSenses : []).map((s) => Object.assign({}, s, { userSentence: "" }));
+      const withUser = oldList.filter((s) => s && String(s.userSentence || "").trim());
+      if (withUser.length === 0) return fresh;
+      const usedSlots = new Set();
+      const leftovers = [];
+      for (const oldSense of withUser) {
+        const oldPos = String(oldSense.pos || "").toLowerCase();
+        let targetIdx = fresh.findIndex((s, i) => !usedSlots.has(i) && String(s.pos || "").toLowerCase() === oldPos);
+        if (targetIdx === -1) {
+          targetIdx = fresh.findIndex((s, i) => !usedSlots.has(i));
+        }
+        if (targetIdx !== -1) {
+          fresh[targetIdx].userSentence = oldSense.userSentence;
+          usedSlots.add(targetIdx);
+        } else {
+          leftovers.push(Object.assign({}, oldSense));
+        }
+      }
+      return fresh.concat(leftovers);
+    }
+
     async function lookupWord(rawWord) {
       let cleaned = rawWord.trim().toLowerCase();
       if (!cleaned) return;
@@ -1687,47 +1827,69 @@
       const statusEl = document.getElementById("lookup-status");
       statusEl.textContent = "Translating...";
 
+      let displayWord = cleaned;
       let chinese = "";
       let phonetic = "";
       let audioUrl = "";
       let origin = "";
       let senses = [];
+      let dictSource = "";
 
       try {
-        const [transRes, dictRes] = await Promise.allSettled([
-          fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleaned) + "&langpair=en|zh-CN").then((r) => r.json()),
-          fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(cleaned)).then((r) => (r.ok ? r.json() : null))
+        const [aiRes, audioRes] = await Promise.all([
+          fetchGeminiDictionary(cleaned),
+          fetchAudioOnly(cleaned)
         ]);
 
-        if (transRes.status === "fulfilled" && transRes.value && transRes.value.responseData) {
-          chinese = toSimplified(transRes.value.responseData.translatedText || "");
+        if (audioRes) {
+          audioUrl = audioRes.audioUrl || "";
+          phonetic = audioRes.phonetic || "";
         }
 
-        if (dictRes.status === "fulfilled" && Array.isArray(dictRes.value) && dictRes.value.length > 0) {
-          const item = dictRes.value[0];
-          phonetic = item.phonetic || "";
-          if (Array.isArray(item.phonetics)) {
-            for (const p of item.phonetics) {
-              if (!phonetic && p.text) phonetic = p.text;
-              if (!audioUrl && p.audio) audioUrl = p.audio;
-            }
+        if (aiRes && aiRes.ok) {
+          displayWord = aiRes.word || cleaned;
+          chinese = aiRes.chinese || "";
+          phonetic = aiRes.phonetic || phonetic;
+          origin = aiRes.origin || "";
+          senses = aiRes.senses;
+          dictSource = "gemini";
+        } else {
+          const [transRes, dictRes] = await Promise.allSettled([
+            fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleaned) + "&langpair=en|zh-CN").then((r) => r.json()),
+            fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(cleaned)).then((r) => (r.ok ? r.json() : null))
+          ]);
+
+          if (transRes.status === "fulfilled" && transRes.value && transRes.value.responseData) {
+            chinese = toSimplified(transRes.value.responseData.translatedText || "");
           }
-          origin = item.origin || "";
-          let count = 0;
-          if (Array.isArray(item.meanings)) {
-            for (const m of item.meanings) {
-              const defs = Array.isArray(m.definitions) ? m.definitions.slice(0, 2) : [];
-              for (const d of defs) {
-                senses.push({
-                  id: cleaned + "-" + count++,
-                  pos: m.partOfSpeech || "word",
-                  definition: d.definition || "",
-                  example: d.example || "",
-                  userSentence: ""
-                });
+
+          if (dictRes.status === "fulfilled" && Array.isArray(dictRes.value) && dictRes.value.length > 0) {
+            const item = dictRes.value[0];
+            phonetic = item.phonetic || phonetic;
+            if (Array.isArray(item.phonetics)) {
+              for (const p of item.phonetics) {
+                if (!phonetic && p.text) phonetic = p.text;
+                if (!audioUrl && p.audio) audioUrl = p.audio;
+              }
+            }
+            origin = item.origin || "";
+            let count = 0;
+            if (Array.isArray(item.meanings)) {
+              for (const m of item.meanings) {
+                const defs = Array.isArray(m.definitions) ? m.definitions.slice(0, 2) : [];
+                for (const d of defs) {
+                  senses.push({
+                    id: cleaned + "-" + count++,
+                    pos: m.partOfSpeech || "word",
+                    definition: d.definition || "",
+                    example: d.example || "",
+                    userSentence: ""
+                  });
+                }
               }
             }
           }
+          dictSource = "fallback";
         }
       } catch (err) {
         statusEl.textContent = "Could not reach dictionary right now.";
@@ -1749,12 +1911,14 @@
 
       store[cleaned] = {
         key: cleaned,
-        word: cleaned,
+        word: displayWord,
         phonetic,
         audioUrl,
         chinese,
         origin,
         senses,
+        dictSource,
+        detailsChecked: true,
         saved: false,
         forPractice: false,
         practiceSentences: []
@@ -1763,6 +1927,95 @@
       saveStore();
       statusEl.textContent = "";
       renderAll();
+    }
+
+    let refreshRunning = false;
+    async function refreshWordExplanation(key) {
+      const entry = store[key];
+      if (!entry || refreshRunning) return;
+      refreshRunning = true;
+      const btn = document.getElementById("btn-refresh-explanation");
+      const statusEl = document.getElementById("lookup-status");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Refreshing...";
+      }
+      if (statusEl) statusEl.textContent = "Refreshing explanation...";
+
+      const queryWord = String(entry.word || key).trim();
+      let notice = "";
+      try {
+        const [aiRes, audioRes] = await Promise.all([
+          fetchGeminiDictionary(queryWord, { refresh: true }),
+          fetchAudioOnly(queryWord.toLowerCase())
+        ]);
+
+        if (audioRes && audioRes.audioUrl && !entry.audioUrl) {
+          entry.audioUrl = audioRes.audioUrl;
+        }
+
+        if (aiRes && aiRes.ok) {
+          if (aiRes.chinese) entry.chinese = aiRes.chinese;
+          if (aiRes.phonetic) entry.phonetic = aiRes.phonetic;
+          else if (audioRes && audioRes.phonetic && !entry.phonetic) entry.phonetic = audioRes.phonetic;
+          if (aiRes.origin) entry.origin = aiRes.origin;
+          entry.senses = mergeSensesPreservingUserSentences(entry.senses, aiRes.senses);
+          entry.dictSource = "gemini";
+          entry.detailsChecked = true;
+          saveStore();
+          notice = "Updated with AI Writer's Dictionary";
+        } else {
+          const [zh, dict] = await Promise.all([
+            translateText(queryWord, "en|zh-CN"),
+            fetchDictionary(queryWord.toLowerCase())
+          ]);
+          let changed = false;
+          if (zh && (!entry.chinese || /暂无翻译/.test(entry.chinese))) {
+            entry.chinese = zh;
+            changed = true;
+          }
+          if (dict.phonetic && !entry.phonetic) { entry.phonetic = dict.phonetic; changed = true; }
+          if (dict.audioUrl && !entry.audioUrl) { entry.audioUrl = dict.audioUrl; changed = true; }
+          if (dict.origin && (!entry.origin || /^No etymology note/.test(entry.origin))) {
+            entry.origin = dict.origin;
+            changed = true;
+          }
+          if (dict.senses && dict.senses.length > 0) {
+            entry.senses = mergeSensesPreservingUserSentences(entry.senses, dict.senses);
+            changed = true;
+          }
+          if (changed) {
+            entry.detailsChecked = true;
+            saveStore();
+          }
+          if (aiRes && aiRes.error === "GEMINI_API_KEY_NOT_SET") {
+            notice = "Gemini key not set yet — used fallback dictionary";
+          } else if (aiRes && (aiRes.error === "NOT_SIGNED_IN" || aiRes.error === "NO_SESSION")) {
+            notice = "Sign in to use AI Writer's Dictionary";
+          } else {
+            notice = "AI dictionary unavailable — used fallback";
+          }
+        }
+      } catch (err) {
+        notice = "Could not refresh right now.";
+      } finally {
+        refreshRunning = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Refresh explanation";
+        }
+        if (currentView === "lookup" && currentWordKey === key) {
+          renderLookup();
+        }
+        if (statusEl) {
+          statusEl.textContent = notice;
+          if (notice) {
+            setTimeout(() => {
+              if (statusEl.textContent === notice) statusEl.textContent = "";
+            }, 4000);
+          }
+        }
+      }
     }
 
     function updateBadges() {
@@ -1798,6 +2051,7 @@
         document.getElementById("word-phonetic").textContent = "";
         document.getElementById("word-chinese").textContent = "";
         document.getElementById("word-origin").textContent = "";
+        document.getElementById("translation-source").textContent = "";
         document.getElementById("senses-list").innerHTML = "";
         originCard.classList.add("hidden");
         explanationsCard.classList.add("hidden");
@@ -1817,6 +2071,7 @@
       document.getElementById("word-phonetic").textContent = entry.phonetic || "";
       document.getElementById("word-chinese").textContent = entry.chinese || "";
       document.getElementById("word-origin").textContent = entry.origin || "";
+      document.getElementById("translation-source").textContent = entry.dictSource === "gemini" ? "AI Writer's Dictionary" : "";
 
       saveBtn.textContent = entry.saved ? "Saved ✓" : "Save word";
       saveBtn.className = entry.saved ? "btn btn-saved" : "btn";
@@ -1845,10 +2100,14 @@
               "</div>";
           }
         }
+        const senseZhHtml = s.chinese
+          ? '<p class="sense-zh">' + escapeHtml(s.chinese) + "</p>"
+          : "";
         return (
           '<div class="sense-item">' +
             '<span class="pos-tag">' + escapeHtml(s.pos) + "</span>" +
             '<p class="def-text">' + escapeHtml(s.definition) + "</p>" +
+            senseZhHtml +
             sampleHtml +
             userHtml +
             '<div class="sentence-form">' +
@@ -2132,15 +2391,36 @@
       if (!needsOrigin && !needsDef && entry.phonetic) return;
       if (entry.detailsChecked && !needsDef) return;
       enriching[key] = true;
-      const d = await fetchDictionary(String(entry.word || key).toLowerCase());
+      const qWord = String(entry.word || key).trim();
+      const [aiRes, audioRes] = await Promise.all([
+        fetchGeminiDictionary(qWord),
+        fetchAudioOnly(qWord.toLowerCase())
+      ]);
+      if (aiRes && aiRes.ok) {
+        delete enriching[key];
+        entry.detailsChecked = true;
+        if (needsOrigin && aiRes.origin) entry.origin = aiRes.origin;
+        if (!entry.phonetic && (aiRes.phonetic || (audioRes && audioRes.phonetic))) {
+          entry.phonetic = aiRes.phonetic || audioRes.phonetic;
+        }
+        if (!entry.audioUrl && audioRes && audioRes.audioUrl) entry.audioUrl = audioRes.audioUrl;
+        if (needsDef && aiRes.senses.length > 0) {
+          entry.senses = mergeSensesPreservingUserSentences(senses, aiRes.senses);
+          if (aiRes.chinese && (!entry.chinese || /暂无翻译/.test(entry.chinese))) entry.chinese = aiRes.chinese;
+          entry.dictSource = "gemini";
+        }
+        saveStore();
+        if (currentView === "lookup" && currentWordKey === key) renderLookup();
+        return;
+      }
+      const d = await fetchDictionary(qWord.toLowerCase());
       delete enriching[key];
       entry.detailsChecked = true;
       if (needsOrigin && d.origin) entry.origin = d.origin;
       if (!entry.phonetic && d.phonetic) entry.phonetic = d.phonetic;
       if (!entry.audioUrl && d.audioUrl) entry.audioUrl = d.audioUrl;
       if (needsDef && d.senses.length > 0) {
-        const kept = senses.filter((s) => s.userSentence);
-        entry.senses = d.senses.concat(kept);
+        entry.senses = mergeSensesPreservingUserSentences(senses, d.senses);
       }
       saveStore();
       if (currentView === "lookup" && currentWordKey === key) renderLookup();
@@ -4214,6 +4494,12 @@
     document.getElementById("btn-pronounce").addEventListener("click", () => {
       pronounce(store[currentWordKey]);
     });
+    document.getElementById("btn-refresh-explanation").addEventListener("click", () => {
+      if (currentWordKey && store[currentWordKey]) {
+        refreshWordExplanation(currentWordKey);
+      }
+    });
+
     document.getElementById("btn-save-word").addEventListener("click", () => {
       const entry = store[currentWordKey];
       if (!entry) return;
