@@ -728,6 +728,496 @@
 
     .practice-write h3 { margin: 0 0 8px; font-size: 15px; }
 
+    /* Rainbow practice levels (1 = Red ... 7+ = Purple) */
+    .rb-1 { --rb-accent: #ef4444; --rb-bg: #fef2f2; --rb-border: #fca5a5; --rb-text: #b91c1c; }
+    .rb-2 { --rb-accent: #f97316; --rb-bg: #fff7ed; --rb-border: #fdba74; --rb-text: #c2410c; }
+    .rb-3 { --rb-accent: #eab308; --rb-bg: #fefce8; --rb-border: #fde047; --rb-text: #854d0e; }
+    .rb-4 { --rb-accent: #22c55e; --rb-bg: #f0fdf4; --rb-border: #86efac; --rb-text: #15803d; }
+    .rb-5 { --rb-accent: #3b82f6; --rb-bg: #eff6ff; --rb-border: #93c5fd; --rb-text: #1d4ed8; }
+    .rb-6 { --rb-accent: #6366f1; --rb-bg: #eef2ff; --rb-border: #a5b4fc; --rb-text: #4338ca; }
+    .rb-7 { --rb-accent: #9333ea; --rb-bg: #faf5ff; --rb-border: #d8b4fe; --rb-text: #7e22ce; }
+
+    .rainbow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--rb-border, var(--border));
+      background: var(--rb-bg, var(--surface-subtle));
+      color: var(--rb-text, var(--text-secondary));
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .rainbow-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rb-accent, #cbd5e1);
+      flex: none;
+    }
+
+    /* Saved Words rainbow accent */
+    .saved-card.has-rainbow {
+      border-left: 4px solid var(--rb-accent);
+    }
+
+    .saved-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+
+    .saved-title-row .saved-zh { margin-left: 0; }
+
+    .export-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--success-soft);
+      border: 1px solid #a8dab5;
+      color: #135c2b;
+      font-size: 13px;
+    }
+
+    .export-status-bar .btn { padding: 4px 10px; font-size: 12px; }
+
+    /* Practice: rainbow legend */
+    .rainbow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow);
+    }
+
+    .rainbow-legend-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 2px;
+    }
+
+    .rainbow-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rb-bg);
+      border: 1px solid var(--rb-border);
+      color: var(--rb-text);
+      font-weight: 600;
+    }
+
+    /* Practice: Spaced Repetition Due card */
+    .sra-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+      border: 1px solid #c6dafc;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sra-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sra-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sra-title {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .sra-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .sra-schedule {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .sra-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sra-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .sra-stat-pill.due {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    /* Practice: All Batches grid */
+    .batches-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 4px 0 10px;
+    }
+
+    .batches-heading h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .batches-heading span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .batches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .batch-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .batch-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(60, 64, 67, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .batch-card.has-rainbow {
+      border-left: 5px solid var(--rb-accent);
+      background: linear-gradient(180deg, var(--rb-bg) 0%, #ffffff 42%);
+    }
+
+    .batch-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .batch-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .batch-card-range {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .batch-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .batch-due-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .batch-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 2px 0;
+    }
+
+    .batch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      flex: none;
+    }
+
+    .batch-dot.has-rainbow {
+      background: var(--rb-accent);
+      border-color: var(--rb-accent);
+    }
+
+    .batch-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Practice: Inside a 12-word scrolling batch */
+    .batch-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .batch-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .batch-topbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .batch-topbar-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .batch-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .batch-progress-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .batch-words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .batch-word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .batch-word-card.has-rainbow {
+      border-left: 5px solid var(--rb-accent);
+    }
+
+    .batch-word-card.session-done {
+      border-top-color: #a8dab5;
+      border-right-color: #a8dab5;
+      border-bottom-color: #a8dab5;
+    }
+
+    .batch-word-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .batch-word-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-width: 0;
+    }
+
+    .batch-word-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 22px;
+    }
+
+    .batch-word-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .batch-word-phonetic {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .batch-word-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .review-tag.due {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .review-tag.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a8dab5;
+    }
+
+    .batch-reveal-zone {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: #fafbfc;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .batch-reveal-zone:hover {
+      background: #f3f6fb;
+      border-color: #c6dafc;
+    }
+
+    .batch-reveal-zone.revealed {
+      border-style: solid;
+      border-color: #d2e3fc;
+      background: #fcfdff;
+    }
+
+    .batch-reveal-prompt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .batch-word-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .batch-word-actions .btn {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .batch-word-write {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #eceff1;
+    }
+
+    .batch-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
@@ -840,8 +1330,10 @@
             <button class="pill active" id="sort-recent" type="button">Last added</button>
             <button class="pill" id="sort-alpha" type="button">A &ndash; Z</button>
           </div>
+          <button class="btn" id="btn-export-txt" type="button" title="Export saved words to a .txt file">Export (.txt)</button>
           <button class="btn btn-primary" id="btn-import-toggle" type="button" aria-expanded="false">Import Words</button>
         </div>
+        <div class="export-status-bar hidden" id="saved-export-bar" aria-live="polite"></div>
 
         <div class="import-panel hidden" id="import-panel">
           <label for="import-text">Paste your word list</label>
@@ -1512,6 +2004,7 @@
         return;
       }
 
+      const now = Date.now();
       container.innerHTML = saved.map((entry) => {
         const ekey = keyOf(entry);
         const senses = Array.isArray(entry.senses) ? entry.senses : [];
@@ -1523,13 +2016,25 @@
         const pending = entry.pending ? '<span class="pending-note">looking up…</span>' : "";
         const added = formatAdded(entry.savedAt);
         const addedHtml = added ? '<div class="saved-added">Added ' + escapeHtml(added) + "</div>" : "";
+        const pCount = getPracticeCount(entry);
+        const rbLvl = rainbowLevel(pCount);
+        const cardCls = rbLvl > 0 ? "saved-card has-rainbow rb-" + rbLvl : "saved-card";
+        const rbBadge = rbLvl > 0
+          ? '<span class="rainbow-pill rb-' + rbLvl + '" title="Practiced ' + pCount + (pCount === 1 ? " time" : " times") + " · " + escapeHtml(formatReviewTiming(entry, now)) + '">' +
+              '<span class="rainbow-dot"></span>' + pCount + "&times; " + RAINBOW_LEVELS[rbLvl - 1].name +
+            "</span>"
+          : "";
 
         return (
-          '<div class="saved-card">' +
+          '<div class="' + cardCls + '" data-practice-level="' + rbLvl + '">' +
             '<div class="saved-head">' +
               '<div>' +
-                '<span class="saved-word-title" data-open="' + escapeHtml(ekey) + '">' + escapeHtml(entry.word) + "</span>" +
-                '<span class="saved-zh">' + escapeHtml(entry.chinese) + "</span>" + pending +
+                '<div class="saved-title-row">' +
+                  '<span class="saved-word-title" data-open="' + escapeHtml(ekey) + '">' + escapeHtml(entry.word) + "</span>" +
+                  '<span class="saved-zh">' + escapeHtml(entry.chinese) + "</span>" +
+                  rbBadge +
+                  pending +
+                "</div>" +
                 addedHtml +
               "</div>" +
               '<div class="saved-actions">' +
@@ -1776,45 +2281,313 @@
     }
 
     // Practice shows every saved word, oldest saved first (the order they were added to Save).
+    // ---------- Rainbow Practice Levels & Ebbinghaus Spaced Repetition ----------
+    const BATCH_SIZE = 12;
+    const SRA_INTERVAL_DAYS = [1, 3, 7, 14, 30, 60, 120];
+    const DAY_MS = 86400000;
+    const RAINBOW_LEVELS = [
+      { level: 1, name: "Red",    hex: "#ef4444" },
+      { level: 2, name: "Orange", hex: "#f97316" },
+      { level: 3, name: "Yellow", hex: "#eab308" },
+      { level: 4, name: "Green",  hex: "#22c55e" },
+      { level: 5, name: "Blue",   hex: "#3b82f6" },
+      { level: 6, name: "Indigo", hex: "#6366f1" },
+      { level: 7, name: "Purple", hex: "#9333ea" }
+    ];
+
+    function getPracticeCount(entry) {
+      if (!entry || typeof entry !== "object") return 0;
+      if (typeof entry.practiceCount === "number" && isFinite(entry.practiceCount) && entry.practiceCount >= 0) {
+        return Math.floor(entry.practiceCount);
+      }
+      return Array.isArray(entry.practiceSentences) ? entry.practiceSentences.length : 0;
+    }
+
+    function rainbowLevel(count) {
+      const n = Math.floor(Number(count) || 0);
+      if (n <= 0) return 0;
+      return Math.min(n, 7);
+    }
+
+    function sraIntervalDays(count) {
+      if (count <= 0) return 0;
+      return SRA_INTERVAL_DAYS[Math.min(count, SRA_INTERVAL_DAYS.length) - 1];
+    }
+
+    function isWordOverdue(entry, now) {
+      const count = getPracticeCount(entry);
+      if (count <= 0) return false;
+      if (typeof entry.nextReviewAt !== "number" || !isFinite(entry.nextReviewAt)) return true;
+      return entry.nextReviewAt <= now;
+    }
+
+    function sraOverdueScore(entry, now) {
+      const count = getPracticeCount(entry);
+      if (count <= 0) return -1;
+      const intervalMs = sraIntervalDays(count) * DAY_MS;
+      const nextAt = (typeof entry.nextReviewAt === "number" && isFinite(entry.nextReviewAt)) ? entry.nextReviewAt : 0;
+      return (now - nextAt) / Math.max(intervalMs, DAY_MS);
+    }
+
+    function recordPractice(entry) {
+      if (!entry) return;
+      const now = Date.now();
+      const nextCount = getPracticeCount(entry) + 1;
+      entry.practiceCount = nextCount;
+      entry.lastPracticedAt = now;
+      entry.nextReviewAt = now + sraIntervalDays(nextCount) * DAY_MS;
+    }
+
+    function formatDurationShort(ms) {
+      if (ms <= 0) return "now";
+      const hours = Math.round(ms / 3600000);
+      if (hours < 1) return "<1h";
+      if (hours < 24) return hours + "h";
+      const days = Math.round(ms / DAY_MS);
+      return days + "d";
+    }
+
+    function formatReviewTiming(entry, now) {
+      const count = getPracticeCount(entry);
+      if (count <= 0) return "Not practiced yet";
+      if (typeof entry.nextReviewAt !== "number" || !isFinite(entry.nextReviewAt) || entry.nextReviewAt <= now) {
+        return "Due now";
+      }
+      return "Review in " + formatDurationShort(entry.nextReviewAt - now);
+    }
+
+    // ---------- Export Saved Words to .txt (Improvement #6) ----------
+    let lastExportTxt = "";
+    let lastExportFilename = "";
+
+    function buildExportText() {
+      const allSaved = Object.values(store).filter((e) => e && e.saved);
+      const list = allSaved.slice().sort(savedSort === "alpha" ? compareAlpha : compareRecent);
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const dateStr = yyyy + "-" + mm + "-" + dd;
+      const sortLabel = savedSort === "alpha" ? "A - Z" : "Last added";
+
+      const lines = [
+        "Collect Words Like A Writer — Saved Vocabulary Export",
+        "Exported: " + dateStr,
+        "Total saved words: " + list.length,
+        "Sort order: " + sortLabel,
+        "============================================================",
+        ""
+      ];
+
+      list.forEach((entry, i) => {
+        const header = (i + 1) + ". " + (entry.word || "") + (entry.phonetic ? "  " + entry.phonetic : "");
+        lines.push(header);
+        if (entry.chinese) lines.push("Chinese: " + toSimplified(entry.chinese));
+        const pCount = getPracticeCount(entry);
+        const rbLvl = rainbowLevel(pCount);
+        lines.push("Practiced: " + pCount + (pCount === 1 ? " time" : " times") + (rbLvl > 0 ? " (" + RAINBOW_LEVELS[rbLvl - 1].name + ")" : ""));
+
+        const senses = Array.isArray(entry.senses) ? entry.senses : [];
+        if (senses.length) {
+          lines.push("Meanings:");
+          senses.forEach((sn) => {
+            const pos = sn.pos ? "[" + sn.pos + "] " : "";
+            lines.push("  - " + pos + (sn.definition || ""));
+            if (sn.example) lines.push("    Sample: " + sn.example);
+            if (sn.userSentence) lines.push("    Your sentence: " + sn.userSentence);
+          });
+        }
+        if (entry.origin) lines.push("Word origin: " + entry.origin);
+        const prac = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
+        if (prac.length) {
+          lines.push("Practice sentences:");
+          prac.forEach((s) => lines.push("  - " + s));
+        }
+        lines.push("------------------------------------------------------------");
+        lines.push("");
+      });
+
+      return {
+        filename: "collect-words-" + dateStr + ".txt",
+        text: lines.join("\n"),
+        count: list.length
+      };
+    }
+
+    async function copyExportText(feedbackEl) {
+      if (!lastExportTxt) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(lastExportTxt);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = lastExportTxt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (feedbackEl) feedbackEl.textContent = "Copied!";
+      } catch (e) {
+        if (feedbackEl) feedbackEl.textContent = "Copy unavailable";
+      }
+    }
+
+    function exportSavedTxt(source) {
+      const result = buildExportText();
+      lastExportTxt = result.text;
+      lastExportFilename = result.filename;
+      if (result.count === 0) {
+        if (source === "account" && typeof setAccountNotice === "function") {
+          setAccountNotice("No saved words to export yet.", "warn");
+        } else {
+          const bar = document.getElementById("saved-export-bar");
+          if (bar) {
+            bar.classList.remove("hidden");
+            bar.innerHTML = '<span>No saved words to export yet.</span>';
+          }
+        }
+        return;
+      }
+
+      try {
+        const blob = new Blob([result.text], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = result.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      } catch (e) {}
+
+      if (source === "account" && typeof setAccountNotice === "function") {
+        setAccountNotice("Exported " + result.count + " saved words to " + result.filename + ".", "ok");
+      }
+      const bar = document.getElementById("saved-export-bar");
+      if (bar) {
+        bar.classList.remove("hidden");
+        bar.innerHTML =
+          '<span>Exported <strong>' + result.count + '</strong> saved words to <strong>' + escapeHtml(result.filename) + '</strong>.</span>' +
+          '<span style="display:flex;gap:6px;align-items:center;">' +
+            '<button class="btn" id="btn-copy-export-txt" type="button">Copy text</button>' +
+            '<button class="btn" id="btn-dismiss-export-bar" type="button" aria-label="Close">✕</button>' +
+          "</span>";
+        const copyBtn = document.getElementById("btn-copy-export-txt");
+        if (copyBtn) copyBtn.addEventListener("click", () => copyExportText(copyBtn));
+        const closeBtn = document.getElementById("btn-dismiss-export-bar");
+        if (closeBtn) closeBtn.addEventListener("click", () => bar.classList.add("hidden"));
+      }
+    }
+
+    // ---------- Practice: 12-Word Batches & Ebbinghaus Spaced Repetition ----------
     let practiceKey = "";
-    let practiceRevealed = false;
-    let practiceWriteOpen = false;
-    let practiceFeedback = null; // { key, cls, text }
-    let suppressCardTap = false;
+    let practiceViewMode = "overview"; // "overview" | "batch"
+    let practiceActiveBatch = null; // { type: "due" } | { type: "numbered", index: number }
+    let practiceBatchKeys = [];
+    let practiceRevealedSet = new Set();
+    let practiceWritingSet = new Set();
+    let practiceSessionDone = new Set();
+    let practiceCardFeedback = {}; // { [key]: { cls, text } }
+
+    function resetPracticeState() {
+      practiceKey = "";
+      practiceViewMode = "overview";
+      practiceActiveBatch = null;
+      practiceBatchKeys = [];
+      practiceRevealedSet = new Set();
+      practiceWritingSet = new Set();
+      practiceSessionDone = new Set();
+      practiceCardFeedback = {};
+    }
 
     function practiceList() {
-      const list = Object.values(store).filter((e) => e.saved);
+      const list = Object.values(store).filter((e) => e && e.saved);
       list.sort((a, b) => {
         const sa = typeof a.savedSeq === "number" ? a.savedSeq : 0;
         const sb = typeof b.savedSeq === "number" ? b.savedSeq : 0;
         if (sa !== sb) return sa - sb;
         const ta = typeof a.savedAt === "number" ? a.savedAt : 0;
         const tb = typeof b.savedAt === "number" ? b.savedAt : 0;
-        return ta - tb;
+        if (ta !== tb) return ta - tb;
+        return compareAlpha(a, b);
       });
       return list;
     }
 
-    function practicePosition(list) {
-      let idx = practiceKey ? list.findIndex((e) => keyOf(e) === practiceKey) : -1;
-      if (idx < 0) idx = ((practiceIndex % Math.max(list.length, 1)) + Math.max(list.length, 1)) % Math.max(list.length, 1);
-      return idx;
+    function getPracticeBatches(list) {
+      const batches = [];
+      for (let i = 0; i < list.length; i += BATCH_SIZE) {
+        batches.push(list.slice(i, i + BATCH_SIZE));
+      }
+      return batches;
     }
 
-    function practiceGo(step) {
+    function getDueQueue(list, now) {
+      const overdue = list.filter((e) => isWordOverdue(e, now)).sort((a, b) => {
+        const diff = sraOverdueScore(b, now) - sraOverdueScore(a, now);
+        if (Math.abs(diff) > 1e-9) return diff;
+        const na = typeof a.nextReviewAt === "number" ? a.nextReviewAt : 0;
+        const nb = typeof b.nextReviewAt === "number" ? b.nextReviewAt : 0;
+        if (na !== nb) return na - nb;
+        return (a.savedSeq || 0) - (b.savedSeq || 0);
+      });
+      const unpracticed = list.filter((e) => getPracticeCount(e) === 0);
+      const upcoming = list.filter((e) => getPracticeCount(e) > 0 && !isWordOverdue(e, now)).sort((a, b) => {
+        return (a.nextReviewAt || Infinity) - (b.nextReviewAt || Infinity);
+      });
+      const batch = overdue.concat(unpracticed).slice(0, BATCH_SIZE);
+      const fallbackBatch = batch.length > 0 ? batch : upcoming.slice(0, BATCH_SIZE);
+      const nextScheduledAt = upcoming.length > 0 ? upcoming[0].nextReviewAt : null;
+      return { overdue, unpracticed, upcoming, batch: fallbackBatch, nextScheduledAt };
+    }
+
+    function openDueBatch() {
       const list = practiceList();
       if (list.length === 0) return;
-      const idx = practicePosition(list);
-      const next = ((idx + step) % list.length + list.length) % list.length;
-      practiceIndex = next;
-      practiceKey = keyOf(list[next]);
-      practiceRevealed = false;
-      practiceWriteOpen = false;
-      practiceFeedback = null;
+      const q = getDueQueue(list, Date.now());
+      practiceViewMode = "batch";
+      practiceActiveBatch = { type: "due" };
+      practiceBatchKeys = q.batch.map(keyOf);
+      practiceRevealedSet = new Set();
+      practiceWritingSet = new Set();
+      practiceSessionDone = new Set();
+      practiceCardFeedback = {};
       renderPractice();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openNumberedBatch(index) {
+      const batches = getPracticeBatches(practiceList());
+      if (index < 0 || index >= batches.length) return;
+      practiceViewMode = "batch";
+      practiceActiveBatch = { type: "numbered", index };
+      practiceBatchKeys = batches[index].map(keyOf);
+      practiceRevealedSet = new Set();
+      practiceWritingSet = new Set();
+      practiceSessionDone = new Set();
+      practiceCardFeedback = {};
+      renderPractice();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     const SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+
+    function renderRainbowLegendHtml() {
+      return (
+        '<div class="rainbow-legend" aria-label="Practice level rainbow colors">' +
+          '<span class="rainbow-legend-title">Practice level:</span>' +
+          RAINBOW_LEVELS.map((r) =>
+            '<span class="rainbow-legend-item rb-' + r.level + '">' +
+              '<span class="rainbow-dot"></span>' +
+              (r.level === 7 ? "7+ " : r.level + " ") + r.name +
+            "</span>"
+          ).join("") +
+        "</div>"
+      );
+    }
 
     function renderPractice() {
       const stage = document.getElementById("practice-stage");
@@ -1823,186 +2596,378 @@
 
       if (list.length === 0) {
         counter.textContent = "";
-        practiceKey = "";
+        resetPracticeState();
         stage.innerHTML = '<div class="empty-box">No saved words yet. Look up a word and click <strong>Save word</strong>, or import your list on <strong>Saved Words</strong>.</div>';
         return;
       }
 
-      const idx = practicePosition(list);
-      practiceIndex = idx;
-      const entry = list[idx];
-      const ekey = keyOf(entry);
-      practiceKey = ekey;
-      counter.textContent = "Card " + (idx + 1) + " of " + list.length;
+      if (practiceViewMode === "batch" && practiceActiveBatch) {
+        renderPracticeBatchView(stage, counter, list);
+      } else {
+        renderPracticeOverview(stage, counter, list);
+      }
+    }
 
-      const senses = Array.isArray(entry.senses) ? entry.senses : [];
-      let backHtml = "";
-      if (practiceRevealed) {
-        const sensesHtml = senses.map((sn) => {
-          const ex = sn.example ? '<div class="sample-quote">Sample: ' + escapeHtml(sn.example) + "</div>" : "";
-          const us = sn.userSentence
-            ? '<div class="user-sentence-box"><span class="user-sentence-text">Your sentence: ' + escapeHtml(sn.userSentence) + "</span></div>"
-            : "";
-          return (
-            '<div class="flashcard-sense">' +
-              (sn.pos ? '<span class="pos-tag">' + escapeHtml(sn.pos) + "</span>" : "") +
-              '<p class="flashcard-def">' + escapeHtml(sn.definition) + "</p>" +
-              ex + us +
-            "</div>"
-          );
-        }).join("");
-        const prac = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
-        const pracHtml = prac.length
-          ? '<div class="flashcard-label">Your practice sentences</div>' +
-            prac.map((t) => '<div class="user-sentence-box"><span class="user-sentence-text">' + escapeHtml(t) + "</span></div>").join("")
-          : "";
-        backHtml =
-          '<div class="flashcard-back">' +
-            '<h2 class="flashcard-word">' + escapeHtml(entry.word) + "</h2>" +
-            (entry.phonetic ? '<div class="flashcard-phonetic">' + escapeHtml(entry.phonetic) + "</div>" : "") +
-            '<div class="flashcard-label">Meaning</div>' +
-            '<div class="flashcard-zh">' + escapeHtml(entry.chinese || "") + "</div>" +
-            (sensesHtml ? '<div class="flashcard-label">Definitions &amp; sentences</div>' + sensesHtml : "") +
-            pracHtml +
-            (entry.origin ? '<p class="flashcard-origin">' + escapeHtml(entry.origin) + "</p>" : "") +
-            '<div class="flashcard-hint">Tap the card to hide the meaning</div>' +
-          "</div>";
+    function renderPracticeOverview(stage, counter, list) {
+      const now = Date.now();
+      const batches = getPracticeBatches(list);
+      const due = getDueQueue(list, now);
+      counter.textContent = list.length + " saved words · " + batches.length + (batches.length === 1 ? " batch" : " batches") + " of " + BATCH_SIZE;
+
+      let sraTitle, sraDesc, sraBtnText;
+      if (due.overdue.length > 0) {
+        sraTitle = due.overdue.length + (due.overdue.length === 1 ? " word due for review now" : " words due for review now");
+        sraDesc = "Pushed by the Ebbinghaus forgetting curve so you review words right before they fade.";
+        sraBtnText = "Start Due Review Batch (" + due.batch.length + " words)";
+      } else if (due.unpracticed.length > 0) {
+        sraTitle = "Ready for your next 12-word batch";
+        sraDesc = (due.nextScheduledAt
+          ? "No overdue reviews yet (next scheduled review in " + formatDurationShort(due.nextScheduledAt - now) + "). "
+          : "") + due.unpracticed.length + " unpracticed " + (due.unpracticed.length === 1 ? "word" : "words") + " ready to start.";
+        sraBtnText = "Start 12-Word Practice Batch (" + due.batch.length + " words)";
+      } else {
+        sraTitle = "All caught up on spaced repetition!";
+        sraDesc = due.nextScheduledAt
+          ? "Next scheduled review is in " + formatDurationShort(due.nextScheduledAt - now) + ". You can still review your soonest words early."
+          : "Every saved word is scheduled ahead on the forgetting curve.";
+        sraBtnText = "Review Soonest Batch (" + due.batch.length + " words)";
       }
 
-      const frontHtml =
-        '<div class="flashcard-front">' +
-          '<h2 class="flashcard-word">' + escapeHtml(entry.word) + "</h2>" +
-          '<div class="flashcard-phonetic">' + escapeHtml(entry.phonetic || "") + "</div>" +
-          '<div class="flashcard-hint">Tap the card to see the meaning and sentences</div>' +
+      const practicedTotal = list.filter((e) => getPracticeCount(e) > 0).length;
+      const masteredTotal = list.filter((e) => getPracticeCount(e) >= 7).length;
+
+      const sraHtml =
+        '<div class="sra-card" id="sra-due-card">' +
+          '<div class="sra-top">' +
+            '<div style="flex:1;min-width:220px;">' +
+              '<div class="sra-kicker">Spaced Repetition · Ebbinghaus Curve</div>' +
+              '<h2 class="sra-title">' + escapeHtml(sraTitle) + "</h2>" +
+              '<p class="sra-desc">' + escapeHtml(sraDesc) + "</p>" +
+            "</div>" +
+            '<button class="btn btn-primary" id="btn-start-due-batch" type="button">' + escapeHtml(sraBtnText) + "</button>" +
+          "</div>" +
+          '<div class="sra-stats">' +
+            '<span class="sra-stat-pill' + (due.overdue.length > 0 ? " due" : "") + '">Due now: ' + due.overdue.length + "</span>" +
+            '<span class="sra-stat-pill">New: ' + due.unpracticed.length + "</span>" +
+            '<span class="sra-stat-pill">Practiced: ' + practicedTotal + " / " + list.length + "</span>" +
+            '<span class="sra-stat-pill">Level 7 Purple: ' + masteredTotal + "</span>" +
+          "</div>" +
+          '<div class="sra-schedule">Review intervals: 1d &rarr; 3d &rarr; 7d &rarr; 14d &rarr; 30d &rarr; 60d &rarr; 120d</div>' +
         "</div>";
 
-      const myPractice = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
-      const fb = practiceFeedback && practiceFeedback.key === ekey ? practiceFeedback : null;
-      const writeHtml = practiceWriteOpen
-        ? '<div class="practice-write" id="practice-write">' +
-            '<h3>Write your own sentence with &ldquo;' + escapeHtml(entry.word) + '&rdquo;</h3>' +
-            '<div class="sentence-form">' +
-              '<textarea id="prac-input" class="text-input" rows="3" placeholder="Write your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
-              '<button class="btn btn-primary" id="prac-submit" type="button">Save sentence</button>' +
+      const gridHtml = batches.map((words, idx) => {
+        const startNum = idx * BATCH_SIZE + 1;
+        const endNum = startNum + words.length - 1;
+        const counts = words.map(getPracticeCount);
+        const minCount = counts.length ? Math.min.apply(null, counts) : 0;
+        const practicedInBatch = counts.filter((c) => c > 0).length;
+        const dueInBatch = words.filter((w) => isWordOverdue(w, now)).length;
+        const batchRb = rainbowLevel(minCount);
+        const cardCls = batchRb > 0 ? "batch-card has-rainbow rb-" + batchRb : "batch-card";
+
+        let levelBadge = "";
+        if (batchRb > 0) {
+          levelBadge = '<span class="rainbow-pill rb-' + batchRb + '"><span class="rainbow-dot"></span>Level ' + batchRb + " · " + RAINBOW_LEVELS[batchRb - 1].name + "</span>";
+        } else if (practicedInBatch > 0) {
+          levelBadge = '<span class="rainbow-pill">' + practicedInBatch + "/" + words.length + " practiced</span>";
+        } else {
+          levelBadge = '<span class="rainbow-pill">Not started</span>';
+        }
+
+        const dueTag = dueInBatch > 0 ? '<span class="batch-due-tag">' + dueInBatch + " due</span>" : "";
+        const dotsHtml = words.map((w) => {
+          const c = getPracticeCount(w);
+          const lvl = rainbowLevel(c);
+          const tip = w.word + ": " + c + (c === 1 ? " practice" : " practices");
+          return '<span class="batch-dot' + (lvl > 0 ? " has-rainbow rb-" + lvl : "") + '" title="' + escapeHtml(tip) + '"></span>';
+        }).join("");
+        const previewWords = words.slice(0, 4).map((w) => w.word).join(", ") + (words.length > 4 ? "…" : "");
+
+        return (
+          '<button class="' + cardCls + '" type="button" data-open-batch="' + idx + '" data-batch-level="' + batchRb + '">' +
+            '<div class="batch-card-head">' +
+              '<span class="batch-card-title">Batch ' + (idx + 1) + "</span>" +
+              '<span class="batch-card-range">Words ' + startNum + "&ndash;" + endNum + " (" + words.length + ")</span>" +
             "</div>" +
-            '<div id="prac-feedback" class="feedback ' + (fb ? fb.cls : "") + '">' + (fb ? escapeHtml(fb.text) : "") + "</div>" +
-            (myPractice.length
-              ? '<div class="practice-history"><strong>Your practice sentences:</strong>' +
-                myPractice.map((t) => '<div class="user-sentence-box" style="margin-top:8px;"><span class="user-sentence-text">' + escapeHtml(t) + "</span></div>").join("") +
-                "</div>"
-              : "") +
-          "</div>"
-        : "";
+            '<div class="batch-card-badges">' + levelBadge + dueTag + "</div>" +
+            '<div class="batch-dots" aria-label="Word practice levels">' + dotsHtml + "</div>" +
+            '<div class="batch-preview">' + escapeHtml(previewWords) + "</div>" +
+          "</button>"
+        );
+      }).join("");
 
       stage.innerHTML =
-        '<div class="flashcard' + (practiceRevealed ? " revealed" : "") + '" id="flashcard" role="button" tabindex="0" aria-pressed="' + (practiceRevealed ? "true" : "false") + '" aria-label="Flashcard for ' + escapeHtml(entry.word) + '. Tap to ' + (practiceRevealed ? "hide" : "show") + ' the meaning.">' +
-          '<div class="flashcard-top"><span>' + (practiceRevealed ? "Answer" : "Word") + "</span><span>" + (idx + 1) + " / " + list.length + "</span></div>" +
-          (practiceRevealed ? backHtml : frontHtml) +
+        renderRainbowLegendHtml() +
+        sraHtml +
+        '<div class="batches-heading">' +
+          '<h2>All Batches (' + batches.length + ")</h2>" +
+          "<span>" + BATCH_SIZE + " words per batch · tap any batch to practice</span>" +
         "</div>" +
-        '<div class="flash-actions">' +
-          '<button class="btn" id="prac-pronounce" type="button" title="Pronounce word">' + SPEAKER_SVG + "Pronounce</button>" +
-          '<button class="btn' + (practiceWriteOpen ? " btn-saved" : "") + '" id="prac-write-toggle" type="button" aria-expanded="' + (practiceWriteOpen ? "true" : "false") + '">' +
-            (practiceWriteOpen ? "Close writing" : "Write your own sentence") +
-          "</button>" +
-        "</div>" +
-        writeHtml +
-        '<div class="flash-nav">' +
-          '<button class="btn" id="prac-prev" type="button">&larr; Previous</button>' +
-          '<button class="btn" id="prac-next" type="button">Next &rarr;</button>' +
-        "</div>" +
-        '<div class="swipe-hint">Swipe left for the next word, swipe right for the previous word</div>';
+        '<div class="batches-grid" id="batches-grid">' + gridHtml + "</div>";
 
-      const card = document.getElementById("flashcard");
-      const toggleReveal = () => {
-        if (suppressCardTap) { suppressCardTap = false; return; }
-        practiceRevealed = !practiceRevealed;
+      const dueBtn = document.getElementById("btn-start-due-batch");
+      if (dueBtn) dueBtn.addEventListener("click", openDueBatch);
+      stage.querySelectorAll("[data-open-batch]").forEach((btn) => {
+        btn.addEventListener("click", () => openNumberedBatch(Number(btn.dataset.openBatch)));
+      });
+    }
+
+    function renderPracticeBatchView(stage, counter, list) {
+      const now = Date.now();
+      const batches = getPracticeBatches(list);
+      const entries = practiceBatchKeys.map((k) => store[k]).filter((e) => e && e.saved);
+
+      if (entries.length === 0) {
+        practiceViewMode = "overview";
+        renderPracticeOverview(stage, counter, list);
+        return;
+      }
+
+      const isDue = practiceActiveBatch && practiceActiveBatch.type === "due";
+      const batchIdx = !isDue && practiceActiveBatch ? practiceActiveBatch.index : -1;
+      let title, subTitle;
+      if (isDue) {
+        title = "Due for Review · " + entries.length + " words";
+        subTitle = "Scheduled by the Ebbinghaus forgetting curve · scroll down to practice one by one";
+      } else {
+        const startNum = batchIdx * BATCH_SIZE + 1;
+        const endNum = startNum + entries.length - 1;
+        title = "Batch " + (batchIdx + 1) + " · " + entries.length + " words";
+        subTitle = "Words " + startNum + "–" + endNum + " · scroll down to practice one by one";
+      }
+      counter.textContent = title;
+
+      const allRevealed = entries.every((e) => practiceRevealedSet.has(keyOf(e)));
+      const doneCount = entries.filter((e) => practiceSessionDone.has(keyOf(e))).length;
+
+      const cardsHtml = entries.map((entry, idx) => {
+        const ekey = keyOf(entry);
+        const pCount = getPracticeCount(entry);
+        const rbLvl = rainbowLevel(pCount);
+        const revealed = practiceRevealedSet.has(ekey);
+        const writing = practiceWritingSet.has(ekey);
+        const done = practiceSessionDone.has(ekey);
+        const overdue = isWordOverdue(entry, now);
+        const timingText = formatReviewTiming(entry, now);
+        const cardCls = "batch-word-card" + (rbLvl > 0 ? " has-rainbow rb-" + rbLvl : "") + (done ? " session-done" : "");
+
+        const rbPill = rbLvl > 0
+          ? '<span class="rainbow-pill rb-' + rbLvl + '"><span class="rainbow-dot"></span>' + pCount + "&times; " + RAINBOW_LEVELS[rbLvl - 1].name + "</span>"
+          : '<span class="rainbow-pill">0&times; New</span>';
+        const reviewCls = done ? "review-tag done" : (overdue ? "review-tag due" : "review-tag");
+        const reviewPill = '<span class="' + reviewCls + '">' + escapeHtml(done ? "Practiced · " + timingText : timingText) + "</span>";
+
+        const senses = Array.isArray(entry.senses) ? entry.senses : [];
+        const prac = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
+        let revealBody = '<div class="batch-reveal-prompt">Tap to reveal meaning, Chinese translation &amp; sentences</div>';
+        if (revealed) {
+          const sensesHtml = senses.map((sn) => {
+            const ex = sn.example ? '<div class="sample-quote">Sample: ' + escapeHtml(sn.example) + "</div>" : "";
+            const us = sn.userSentence
+              ? '<div class="user-sentence-box"><span class="user-sentence-text">Your sentence: ' + escapeHtml(sn.userSentence) + "</span></div>"
+              : "";
+            return (
+              '<div class="flashcard-sense">' +
+                (sn.pos ? '<span class="pos-tag">' + escapeHtml(sn.pos) + "</span>" : "") +
+                '<p class="flashcard-def">' + escapeHtml(sn.definition) + "</p>" +
+                ex + us +
+              "</div>"
+            );
+          }).join("");
+          const pracHtml = prac.length
+            ? '<div class="flashcard-label">Your practice sentences</div>' +
+              prac.map((t) => '<div class="user-sentence-box"><span class="user-sentence-text">' + escapeHtml(t) + "</span></div>").join("")
+            : "";
+          revealBody =
+            '<div class="flashcard-label" style="margin-top:0;">Chinese</div>' +
+            '<div class="flashcard-zh" style="font-size:22px;margin:4px 0 8px;">' + escapeHtml(entry.chinese || "") + "</div>" +
+            (sensesHtml ? '<div class="flashcard-label">Definitions &amp; sentences</div>' + sensesHtml : "") +
+            pracHtml +
+            (entry.origin ? '<p class="flashcard-origin">' + escapeHtml(entry.origin) + "</p>" : "");
+        }
+
+        const fb = practiceCardFeedback[ekey] || null;
+        const writeHtml = writing
+          ? '<div class="batch-word-write">' +
+              '<div class="sentence-form">' +
+                '<textarea class="text-input" rows="3" data-write-input="' + escapeHtml(ekey) + '" placeholder="Write your own sentence using &quot;' + escapeHtml(entry.word) + '&quot;..."></textarea>' +
+                '<button class="btn btn-primary" type="button" data-save-sentence="' + escapeHtml(ekey) + '">Save sentence</button>' +
+              "</div>" +
+              (fb ? '<div class="feedback ' + fb.cls + '">' + escapeHtml(fb.text) + "</div>" : "") +
+            "</div>"
+          : (fb ? '<div class="feedback ' + fb.cls + '" style="margin-top:8px;">' + escapeHtml(fb.text) + "</div>" : "");
+
+        return (
+          '<article class="' + cardCls + '" data-word-card="' + escapeHtml(ekey) + '" data-practice-level="' + rbLvl + '">' +
+            '<div class="batch-word-top">' +
+              '<div class="batch-word-main">' +
+                '<span class="batch-word-num">#' + (idx + 1) + "</span>" +
+                '<h3 class="batch-word-title">' + escapeHtml(entry.word) + "</h3>" +
+                (entry.phonetic ? '<span class="batch-word-phonetic">' + escapeHtml(entry.phonetic) + "</span>" : "") +
+              "</div>" +
+              '<div class="batch-word-meta">' + rbPill + reviewPill + "</div>" +
+            "</div>" +
+            '<div class="batch-reveal-zone' + (revealed ? " revealed" : "") + '" role="button" tabindex="0" data-toggle-reveal="' + escapeHtml(ekey) + '" aria-expanded="' + (revealed ? "true" : "false") + '">' +
+              revealBody +
+            "</div>" +
+            '<div class="batch-word-actions">' +
+              '<button class="btn" type="button" data-pronounce="' + escapeHtml(ekey) + '" title="Pronounce word">' + SPEAKER_SVG + "Pronounce</button>" +
+              '<button class="btn" type="button" data-toggle-reveal="' + escapeHtml(ekey) + '">' + (revealed ? "Hide meaning" : "Show meaning") + "</button>" +
+              '<button class="btn' + (writing ? " btn-saved" : "") + '" type="button" data-toggle-write="' + escapeHtml(ekey) + '">' + (writing ? "Close writing" : "Write your own sentence") + "</button>" +
+              '<button class="btn btn-primary" type="button" data-mark-practiced="' + escapeHtml(ekey) + '">Mark practiced (+1)</button>' +
+            "</div>" +
+            writeHtml +
+          "</article>"
+        );
+      }).join("");
+
+      let nextBtnHtml = "";
+      if (!isDue && batchIdx >= 0 && batchIdx + 1 < batches.length) {
+        nextBtnHtml = '<button class="btn btn-primary" id="btn-next-batch" type="button">Next Batch (Batch ' + (batchIdx + 2) + ") &rarr;</button>";
+      } else if (isDue) {
+        nextBtnHtml = '<button class="btn btn-primary" id="btn-next-due-batch" type="button">Start Next Due Batch &rarr;</button>';
+      }
+
+      const prevScroll = window.scrollY;
+      stage.innerHTML =
+        renderRainbowLegendHtml() +
+        '<div class="batch-topbar">' +
+          '<div class="batch-topbar-left">' +
+            '<button class="btn" id="btn-back-batches" type="button">&larr; All Batches</button>' +
+            '<div>' +
+              '<h2 class="batch-topbar-title">' + escapeHtml(title) + "</h2>" +
+              '<div class="batch-topbar-sub">' + escapeHtml(subTitle) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="batch-topbar-right">' +
+            '<span class="batch-progress-pill" id="batch-session-progress">' + doneCount + " / " + entries.length + " practiced</span>" +
+            '<button class="btn" id="btn-reveal-all" type="button">' + (allRevealed ? "Hide all" : "Reveal all") + "</button>" +
+          "</div>" +
+        "</div>" +
+        '<div class="batch-words-list" id="batch-words-list">' + cardsHtml + "</div>" +
+        '<div class="batch-bottom-nav">' +
+          '<button class="btn" id="btn-bottom-back" type="button">&larr; Back to All Batches</button>' +
+          nextBtnHtml +
+        "</div>";
+
+      const goBack = () => {
+        practiceViewMode = "overview";
         renderPractice();
-        const c = document.getElementById("flashcard");
-        if (c) c.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      card.addEventListener("click", toggleReveal);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === " " || e.key === "Enter") { e.preventDefault(); practiceRevealed = !practiceRevealed; renderPractice(); const c = document.getElementById("flashcard"); if (c) c.focus({ preventScroll: true }); }
-        else if (e.key === "ArrowRight") { e.preventDefault(); practiceGo(1); }
-        else if (e.key === "ArrowLeft") { e.preventDefault(); practiceGo(-1); }
+      document.getElementById("btn-back-batches").addEventListener("click", goBack);
+      document.getElementById("btn-bottom-back").addEventListener("click", goBack);
+      document.getElementById("btn-reveal-all").addEventListener("click", () => {
+        if (allRevealed) {
+          practiceRevealedSet.clear();
+        } else {
+          entries.forEach((e) => practiceRevealedSet.add(keyOf(e)));
+        }
+        renderPractice();
       });
 
-      // Swipe navigation (touch). Horizontal swipes move between cards and never flip the card.
-      let sx = 0, sy = 0, tracking = false;
-      card.addEventListener("touchstart", (e) => {
-        if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
-        tracking = true;
-        suppressCardTap = false;
-      }, { passive: true });
-      card.addEventListener("touchmove", (e) => {
-        if (!tracking || !e.touches || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - sx;
-        const dy = e.touches[0].clientY - sy;
-        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) suppressCardTap = true;
-      }, { passive: true });
-      card.addEventListener("touchend", (e) => {
-        if (!tracking) return;
-        tracking = false;
-        const t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
-        const dx = t.clientX - sx;
-        const dy = t.clientY - sy;
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          suppressCardTap = true;
-          if (e.cancelable) e.preventDefault();
-          practiceGo(dx < 0 ? 1 : -1);
-        } else if (suppressCardTap) {
-          // Moved sideways but not far enough: don't treat it as a tap.
-          setTimeout(() => { suppressCardTap = false; }, 350);
+      const nextBatchBtn = document.getElementById("btn-next-batch");
+      if (nextBatchBtn) nextBatchBtn.addEventListener("click", () => openNumberedBatch(batchIdx + 1));
+      const nextDueBtn = document.getElementById("btn-next-due-batch");
+      if (nextDueBtn) nextDueBtn.addEventListener("click", openDueBatch);
+
+      stage.querySelectorAll("[data-pronounce]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pronounce(store[btn.dataset.pronounce]);
+        });
+      });
+
+      stage.querySelectorAll("[data-toggle-reveal]").forEach((el) => {
+        const toggle = () => {
+          const k = el.dataset.toggleReveal;
+          if (practiceRevealedSet.has(k)) practiceRevealedSet.delete(k);
+          else practiceRevealedSet.add(k);
+          renderPractice();
+        };
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggle();
+        });
+        if (el.getAttribute("role") === "button") {
+          el.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+          });
         }
       });
-      card.addEventListener("touchcancel", () => { tracking = false; suppressCardTap = false; });
 
-      document.getElementById("prac-pronounce").addEventListener("click", () => pronounce(entry));
-      document.getElementById("prac-prev").addEventListener("click", () => practiceGo(-1));
-      document.getElementById("prac-next").addEventListener("click", () => practiceGo(1));
-      document.getElementById("prac-write-toggle").addEventListener("click", () => {
-        practiceWriteOpen = !practiceWriteOpen;
-        practiceFeedback = null;
-        renderPractice();
-        const inp = document.getElementById("prac-input");
-        if (inp) inp.focus({ preventScroll: true });
+      stage.querySelectorAll("[data-toggle-write]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.toggleWrite;
+          if (practiceWritingSet.has(k)) practiceWritingSet.delete(k);
+          else practiceWritingSet.add(k);
+          renderPractice();
+          if (practiceWritingSet.has(k)) {
+            const ta = stage.querySelector('[data-write-input="' + CSS.escape(k) + '"]');
+            if (ta) ta.focus({ preventScroll: true });
+          }
+        });
       });
 
-      const submitPractice = () => {
-        const inp = document.getElementById("prac-input");
-        if (!inp) return;
-        const val = inp.value.trim();
+      stage.querySelectorAll("[data-mark-practiced]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.markPracticed;
+          const entry = store[k];
+          if (!entry) return;
+          recordPractice(entry);
+          practiceSessionDone.add(k);
+          const lvl = rainbowLevel(entry.practiceCount);
+          practiceCardFeedback[k] = {
+            cls: "ok",
+            text: "Practiced " + entry.practiceCount + (entry.practiceCount === 1 ? " time" : " times") +
+              " (" + RAINBOW_LEVELS[lvl - 1].name + ") · Next review in " + sraIntervalDays(entry.practiceCount) + "d."
+          };
+          saveStore();
+          renderPractice();
+        });
+      });
+
+      const saveSentenceFor = (k) => {
+        const entry = store[k];
+        if (!entry) return;
+        const ta = stage.querySelector('[data-write-input="' + CSS.escape(k) + '"]');
+        if (!ta) return;
+        const val = ta.value.trim();
         if (!val) return;
         const stem = entry.word.toLowerCase().slice(0, Math.max(4, entry.word.length - 2));
         const used = val.toLowerCase().includes(stem);
-        entry.practiceSentences = entry.practiceSentences || [];
+        entry.practiceSentences = Array.isArray(entry.practiceSentences) ? entry.practiceSentences : [];
         entry.practiceSentences.unshift(val);
-        saveStore();
-        practiceFeedback = {
-          key: ekey,
+        recordPractice(entry);
+        practiceSessionDone.add(k);
+        const lvl = rainbowLevel(entry.practiceCount);
+        practiceCardFeedback[k] = {
           cls: used ? "ok" : "warn",
-          text: used
-            ? 'Saved! Great job using "' + entry.word + '" in a new sentence.'
-            : 'Saved — double-check that you included "' + entry.word + '".'
+          text: (used
+            ? 'Saved! Practiced ' + entry.practiceCount + '× (' + RAINBOW_LEVELS[lvl - 1].name + ').'
+            : 'Saved — double-check that you included "' + entry.word + '". Practiced ' + entry.practiceCount + '× (' + RAINBOW_LEVELS[lvl - 1].name + ').') +
+            " Next review in " + sraIntervalDays(entry.practiceCount) + "d."
         };
+        saveStore();
         renderPractice();
-        const again = document.getElementById("prac-input");
+        const again = document.querySelector('[data-write-input="' + CSS.escape(k) + '"]');
         if (again) { again.value = ""; again.focus({ preventScroll: true }); }
       };
 
-      const submitBtn = document.getElementById("prac-submit");
-      if (submitBtn) submitBtn.addEventListener("click", submitPractice);
-      const pracInput = document.getElementById("prac-input");
-      if (pracInput) {
-        pracInput.addEventListener("keydown", (e) => {
+      stage.querySelectorAll("[data-save-sentence]").forEach((btn) => {
+        btn.addEventListener("click", () => saveSentenceFor(btn.dataset.saveSentence));
+      });
+      stage.querySelectorAll("[data-write-input]").forEach((ta) => {
+        ta.addEventListener("keydown", (e) => {
           if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
             e.preventDefault();
-            submitPractice();
+            saveSentenceFor(ta.dataset.writeInput);
           }
         });
+      });
+
+      if (Math.abs(window.scrollY - prevScroll) > 4) {
+        window.scrollTo(0, prevScroll);
       }
     }
 
@@ -2294,6 +3259,21 @@
       merged.practiceSentences = winPrac;
       sentenceListOf(merged).forEach((t) => present.add(t));
 
+      // Keep the higher practice count and latest spaced-repetition schedule across devices.
+      const maxPractice = Math.max(getPracticeCount(local), getPracticeCount(remote), winPrac.length);
+      if (maxPractice > 0) merged.practiceCount = maxPractice;
+      const lpL = typeof local.lastPracticedAt === "number" ? local.lastPracticedAt : 0;
+      const lpR = typeof remote.lastPracticedAt === "number" ? remote.lastPracticedAt : 0;
+      if (lpL > 0 || lpR > 0) {
+        const latestSrc = lpR >= lpL ? remote : local;
+        merged.lastPracticedAt = Math.max(lpL, lpR);
+        if (typeof latestSrc.nextReviewAt === "number") {
+          merged.nextReviewAt = latestSrc.nextReviewAt;
+        } else if (maxPractice > 0) {
+          merged.nextReviewAt = merged.lastPracticedAt + sraIntervalDays(maxPractice) * DAY_MS;
+        }
+      }
+
       // Keep the saved order / date if the newer version does not have one.
       if (typeof merged.savedSeq !== "number" && typeof loser.savedSeq === "number") merged.savedSeq = loser.savedSeq;
       if (typeof merged.savedAt !== "number" && typeof loser.savedAt === "number") merged.savedAt = loser.savedAt;
@@ -2376,6 +3356,16 @@
         } else {
           if (typeof cur.savedSeq !== "number" && typeof src.savedSeq === "number") { cur.savedSeq = src.savedSeq; changed = true; }
           if (typeof cur.savedAt !== "number" && typeof src.savedAt === "number") { cur.savedAt = src.savedAt; changed = true; }
+        }
+        // Keep higher practice count and latest spaced-repetition timing.
+        const mergedCount = Math.max(getPracticeCount(cur), getPracticeCount(src), cur.practiceSentences.length);
+        if (mergedCount > getPracticeCount(cur)) { cur.practiceCount = mergedCount; changed = true; }
+        const srcLast = typeof src.lastPracticedAt === "number" ? src.lastPracticedAt : 0;
+        const curLast = typeof cur.lastPracticedAt === "number" ? cur.lastPracticedAt : 0;
+        if (srcLast > curLast) {
+          cur.lastPracticedAt = srcLast;
+          if (typeof src.nextReviewAt === "number") cur.nextReviewAt = src.nextReviewAt;
+          changed = true;
         }
         // Fill gaps in dictionary details only.
         ["chinese", "phonetic", "audioUrl", "origin"].forEach((f) => {
@@ -2722,7 +3712,7 @@
       writeJSON(userStoreKey(uid), store);
       cloud.applying = false;
       currentWordKey = "";
-      practiceKey = "";
+      resetPracticeState();
       editingSentence = null;
       renderAll();
       setStatus("pending");
@@ -2752,7 +3742,7 @@
       ensureSavedOrder();
       cloud.applying = false;
       currentWordKey = "";
-      practiceKey = "";
+      resetPracticeState();
       renderAll();
       setStatus("signedout");
     }
@@ -2967,6 +3957,7 @@
         '<p id="account-email"></p>' +
         '<div class="account-buttons">' +
           '<button class="btn" id="btn-sync-now" type="button">Sync now</button>' +
+          '<button class="btn" id="btn-account-export-txt" type="button">Export (.txt)</button>' +
           '<button class="btn" id="btn-backup" type="button">Download backup</button>' +
           '<button class="btn" id="btn-restore" type="button">Restore from backup</button>' +
           '<button class="btn" id="btn-sign-out" type="button">Sign out</button>' +
@@ -3021,6 +4012,7 @@
         renderCloudUI();
       });
       document.getElementById("btn-sync-now").addEventListener("click", () => syncNow());
+      document.getElementById("btn-account-export-txt").addEventListener("click", () => exportSavedTxt("account"));
       document.getElementById("btn-backup").addEventListener("click", downloadBackup);
       document.getElementById("btn-restore").addEventListener("click", () => document.getElementById("restore-file").click());
       document.getElementById("restore-file").addEventListener("change", (e) => {
@@ -3242,6 +4234,7 @@
     });
     document.getElementById("sort-recent").addEventListener("click", () => setSavedSort("recent"));
     document.getElementById("sort-alpha").addEventListener("click", () => setSavedSort("alpha"));
+    document.getElementById("btn-export-txt").addEventListener("click", () => exportSavedTxt("saved"));
     document.getElementById("btn-import-toggle").addEventListener("click", () => {
       setImportPanel(document.getElementById("import-panel").classList.contains("hidden"));
     });
